@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice6-20261005-122422/practice6-status.html",
+  "html_sha256": "11dae9c4a85380f818c5593378a76bc9aae121c6081429e47d2839395dbda3bd",
+  "page_title": "Практика 6 · API и отдельный клиент",
+  "started_at": "2026-12-24T15:45:30.519532+03:00",
+  "finished_at": "2026-12-24T15:45:30.736928+03:00",
+  "width": 1440,
+  "height": 1780,
+  "device_scale_factor": 1,
+  "png_file": "practice6-status.png",
+  "png_sha256": "8827a85e521935eec70309d1961058e161af0e4edcafc7b5592e1695dd560689",
+  "original_capture": {
+    "started_at": "2026-10-05T12:24:55.571151+03:00",
+    "finished_at": "2026-10-05T12:24:56.270160+03:00",
+    "verified_worktree_sha": "b438ea1d47b418836390616d67654b9bfcb324e5",
+    "png_sha256": "a228ddf9310667697a9a26a25e0d22c6d3d86f342e4c9a6eb6bcfd6426c0fbca"
+  },
+  "labels": [
+    "Состояния сервисов",
+    "Логи сервисов",
+    "Результат клиента"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

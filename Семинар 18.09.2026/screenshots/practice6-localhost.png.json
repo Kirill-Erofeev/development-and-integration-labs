@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice6-20261005-122422/practice6-localhost.html",
+  "html_sha256": "ba76fe392cb9a727f3fd7f7f5270f73aa79eb4532608ffa4d8e190b8115e5fcd",
+  "page_title": "Практика 6 · localhost внутри клиента",
+  "started_at": "2026-12-24T15:45:30.159934+03:00",
+  "finished_at": "2026-12-24T15:45:30.330401+03:00",
+  "width": 1440,
+  "height": 1032,
+  "device_scale_factor": 1,
+  "png_file": "practice6-localhost.png",
+  "png_sha256": "60818a27d30a9999527187d514e0543bea8be46598ebbff499b0561c0372adec",
+  "original_capture": {
+    "started_at": "2026-10-05T12:24:56.605360+03:00",
+    "finished_at": "2026-10-05T12:24:57.182004+03:00",
+    "verified_worktree_sha": "b438ea1d47b418836390616d67654b9bfcb324e5",
+    "png_sha256": "52498b879f2fa32fec21007c72566d946fe467088f3ee70903aa791ef9f80f14"
+  },
+  "labels": [
+    "Неверный адрес API"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
