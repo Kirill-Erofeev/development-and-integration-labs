@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice9-capture-20261005-124143/practice9-workflow.html",
+  "html_sha256": "4b47a6a45d462d7352054b064f7d7bc6b4ad2245e3d87ebb93696e7b56eaa2b8",
+  "page_title": "Практика 9 · GitHub Pages и опубликованная схема",
+  "started_at": "2026-12-24T15:45:32.228312+03:00",
+  "finished_at": "2026-12-24T15:45:32.465968+03:00",
+  "width": 1440,
+  "height": 1938,
+  "device_scale_factor": 1,
+  "png_file": "practice9-workflow.png",
+  "png_sha256": "ab43850d00755676a52602a5d93204b105a51f4b04b31a678e89ea8e25895159",
+  "original_capture": {
+    "started_at": "2026-10-05T12:42:34.525306+03:00",
+    "finished_at": "2026-10-05T12:42:35.714756+03:00",
+    "verified_worktree_sha": "0450a17c15f163d614b8ca31d40a5dd8868cf8f4",
+    "png_sha256": "f6ec157b91b0426aad12ccc270f9f65b1700861ed5521b6322c1e81c828d6c7d"
+  },
+  "labels": [
+    "Pages workflow main",
+    "HTTP и соответствие опубликованной схемы"
+  ],
+  "description": "Фактические результаты выполненных команд. Время карточки — часы ноутбука; время GitHub — часы runner. Отметки разных часов сохраняются без подгонки.",
+  "tail": null
+}
