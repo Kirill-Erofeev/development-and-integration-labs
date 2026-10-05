@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice5-20261005-122224/practice5-build.html",
+  "html_sha256": "0a113cb86742b7747438cd38dbcc967acb5dab8ae455c0a2528fcb0d966a33b5",
+  "page_title": "Практика 5 · сборка контейнера",
+  "started_at": "2026-12-24T15:45:29.502852+03:00",
+  "finished_at": "2026-12-24T15:45:29.701029+03:00",
+  "width": 1440,
+  "height": 1620,
+  "device_scale_factor": 1,
+  "png_file": "practice5-build.png",
+  "png_sha256": "73f40b83743da466f72ebc565251b58f79ea000ae1d1a4e5b33aeb9c1cc43d4e",
+  "original_capture": {
+    "started_at": "2026-10-05T12:23:04.872648+03:00",
+    "finished_at": "2026-10-05T12:23:07.835734+03:00",
+    "verified_worktree_sha": "a8a0fa9d529b31f40608bf38154b2dccc0e623fe",
+    "png_sha256": "6d44aba02caedcf30eab3940f421ca1b875916d219854fc18dcc4c146c3f2486"
+  },
+  "labels": [
+    "Сборка образа"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": 28
+}
