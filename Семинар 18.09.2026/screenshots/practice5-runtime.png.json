@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice5-20261005-122224/practice5-runtime.html",
+  "html_sha256": "6690c30f948eb9408f4e359020f98a2b52bcb64efc654fd95ece674636c91146",
+  "page_title": "Практика 5 · работа API в Docker",
+  "started_at": "2026-12-24T15:45:29.915654+03:00",
+  "finished_at": "2026-12-24T15:45:30.159934+03:00",
+  "width": 1440,
+  "height": 1918,
+  "device_scale_factor": 1,
+  "png_file": "practice5-runtime.png",
+  "png_sha256": "1733aa0773db70863709e37b7908e448300d4e05c5d60e414ac6113b0a59b0fe",
+  "original_capture": {
+    "started_at": "2026-10-05T12:23:08.191631+03:00",
+    "finished_at": "2026-10-05T12:23:08.876073+03:00",
+    "verified_worktree_sha": "a8a0fa9d529b31f40608bf38154b2dccc0e623fe",
+    "png_sha256": "2b5f5a0c6e858e08f0072a11f539f95d6d17d5d584c35183d500c051bf26dfea"
+  },
+  "labels": [
+    "Готовность",
+    "Состояние контейнера",
+    "Контрольное предсказание",
+    "Логи API"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
