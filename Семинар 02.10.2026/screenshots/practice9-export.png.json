@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice9-capture-20261005-124143/practice9-export.html",
+  "html_sha256": "c32b651aeb17e9709b33c3fe8116551841f745200661cc2c95bdc5d6981951f4",
+  "page_title": "Практика 9 · экспорт OpenAPI без сервера и модели",
+  "started_at": "2026-12-24T15:45:31.596736+03:00",
+  "finished_at": "2026-12-24T15:45:31.796110+03:00",
+  "width": 1440,
+  "height": 1576,
+  "device_scale_factor": 1,
+  "png_file": "practice9-export.png",
+  "png_sha256": "1dcca7b13335fb935175f495c574b48e7bec9a473c0d501fda4a45347bb85cb4",
+  "original_capture": {
+    "started_at": "2026-10-05T12:42:33.099346+03:00",
+    "finished_at": "2026-10-05T12:42:34.069401+03:00",
+    "verified_worktree_sha": "0450a17c15f163d614b8ca31d40a5dd8868cf8f4",
+    "png_sha256": "08d29a9727de5b4d30c35a99fc6e0725ebf46aed206e36f7796dfc3f49cf7ec5"
+  },
+  "labels": [
+    "Тесты экспорта и статики",
+    "Сборка с отсутствующей моделью",
+    "Проверка JSON и контракта"
+  ],
+  "description": "Фактические результаты выполненных команд. Время карточки — часы ноутбука; время GitHub — часы runner. Отметки разных часов сохраняются без подгонки.",
+  "tail": null
+}
