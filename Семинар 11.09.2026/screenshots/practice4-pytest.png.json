@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice4-20261005-122106/practice4-pytest.html",
+  "html_sha256": "640bc5b94ea39e80e2ea9fb26f0858fc39030e22fd10e21afb134c87ab403668",
+  "page_title": "Практика 4 · проверки модели и API",
+  "started_at": "2026-12-24T15:45:29.268935+03:00",
+  "finished_at": "2026-12-24T15:45:29.501843+03:00",
+  "width": 1440,
+  "height": 1620,
+  "device_scale_factor": 1,
+  "png_file": "practice4-pytest.png",
+  "png_sha256": "0a4b97420aad27002ab29905c8e5d06c236393c384177fb479342fa12b3be846",
+  "original_capture": {
+    "started_at": "2026-10-05T12:21:27.717927+03:00",
+    "finished_at": "2026-10-05T12:21:28.748609+03:00",
+    "verified_worktree_sha": "aeb903054c467aa149a42b6f2b6968cd8f99460d",
+    "png_sha256": "a725b29054e1f942946adf22ec3573794b57562fd958a1dffeda41ef4931be45"
+  },
+  "labels": [
+    "pytest"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": 28
+}
