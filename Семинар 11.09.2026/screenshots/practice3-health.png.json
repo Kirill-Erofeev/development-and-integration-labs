@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice3-20261005-121610/practice3-health.html",
+  "html_sha256": "d60a9ae49f84663aed265ccb10ca9868f829c7437e3889345fe8150e826732ca",
+  "page_title": "Практика 3 · готовность модели",
+  "started_at": "2026-12-24T15:45:28.776532+03:00",
+  "finished_at": "2026-12-24T15:45:28.926915+03:00",
+  "width": 1440,
+  "height": 1000,
+  "device_scale_factor": 1,
+  "png_file": "practice3-health.png",
+  "png_sha256": "cc68e437b17eb5d5df97f0e9ca021ad0743b817fbae52d833931c5f58bdcf9d3",
+  "original_capture": {
+    "started_at": "2026-10-05T12:16:31.047918+03:00",
+    "finished_at": "2026-10-05T12:16:31.416407+03:00",
+    "verified_worktree_sha": "8936a2ffea5de9ef4b2071c3b60d9fdf6fa67672",
+    "png_sha256": "8612f876a4b7430c6a0ccf6344599425e5e888f175cd1b84ad12d077c8b1b955"
+  },
+  "labels": [
+    "Готовность модели"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
