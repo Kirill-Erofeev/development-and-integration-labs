@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice7-20261005-122936/practice7-ci.html",
+  "html_sha256": "ba8cfb00709bd401245929453e5fd7b89e283f31b28fccefa228cb36dcb95f92",
+  "page_title": "Практика 7 · GitHub Actions",
+  "started_at": "2026-12-24T15:45:30.927277+03:00",
+  "finished_at": "2026-12-24T15:45:31.128362+03:00",
+  "width": 1440,
+  "height": 1328,
+  "device_scale_factor": 1,
+  "png_file": "practice7-ci.png",
+  "png_sha256": "d4f58371eaef2e62b3a5b0a672b87981638fe25dfb346fc6d4e0be798f099750",
+  "original_capture": {
+    "started_at": "2026-10-05T12:29:46.073479+03:00",
+    "finished_at": "2026-10-05T12:29:47.310906+03:00",
+    "verified_worktree_sha": "1da3537d80f9e0758b60ecf3b6583e4102ef807c",
+    "png_sha256": "c05ccc4779a6185e60f6bb9fc79d29b230f25be560224c490cbd920aecdd37a3"
+  },
+  "labels": [
+    "CI: jobs и steps"
+  ],
+  "description": "Фактические результаты выполненных команд. Время карточки — часы ноутбука; время GitHub — часы runner. Отметки разных часов сохраняются без подгонки.",
+  "tail": null
+}
