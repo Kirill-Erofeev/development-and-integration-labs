@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice2-20261005-121442/practice2-git.html",
+  "html_sha256": "405d3c28f894065018ff7bab82782c37eed7088d659ca8b2e687e0119ab6fd5d",
+  "page_title": "Практика 2 · история и регрессия",
+  "started_at": "2026-12-24T15:45:27.945487+03:00",
+  "finished_at": "2026-12-24T15:45:28.164447+03:00",
+  "width": 1440,
+  "height": 1553,
+  "device_scale_factor": 1,
+  "png_file": "practice2-git.png",
+  "png_sha256": "5fd2ba298b90f4ed5fc460bed7f81320d99778ec646d4760f147bcb1675a7a4b",
+  "original_capture": {
+    "started_at": "2026-10-05T12:15:06.606304+03:00",
+    "finished_at": "2026-10-05T12:15:07.055822+03:00",
+    "verified_worktree_sha": "adc79831a6c5c205d9071603b290dd1e30583872",
+    "png_sha256": "f9efaed3787799607d99ad45188c8349b9682611a9712b6400da9fe28a700c37"
+  },
+  "labels": [
+    "Граф Git",
+    "pytest"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

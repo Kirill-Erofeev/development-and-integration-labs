@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice2-conflict-20261005-121436/practice2-conflict.html",
+  "html_sha256": "dfbace07e779d056ae8c1da99f41f5157bdbaef15e44008c3de1bee0da0e09b5",
+  "page_title": "Практика 2 · настоящий конфликт README",
+  "started_at": "2026-12-24T15:45:28.165448+03:00",
+  "finished_at": "2026-12-24T15:45:28.405907+03:00",
+  "width": 1440,
+  "height": 1927,
+  "device_scale_factor": 1,
+  "png_file": "practice2-conflict.png",
+  "png_sha256": "f4361573697f82716b21d918518929ab566b20279458315c9582a776c6746f6e",
+  "original_capture": {
+    "started_at": "2026-10-05T12:14:40.408356+03:00",
+    "finished_at": "2026-10-05T12:14:40.958753+03:00",
+    "verified_worktree_sha": null,
+    "png_sha256": "11a69a631c475fa2c6256e5ba33f9b3d9fabb905984563b1c627c1ffb2b43d5b"
+  },
+  "labels": [
+    "Попытка merge",
+    "Состояние конфликта",
+    "Конфликтная строка"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
