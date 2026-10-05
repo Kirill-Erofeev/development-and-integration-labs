@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice8-20261005-123523/practice8-delivery.html",
+  "html_sha256": "a2099179a8316341c889ed7d2e16623b532c38a98fe368fa47e8c39c8a58f916",
+  "page_title": "Практика 8 · учебная доставка из main",
+  "started_at": "2026-12-24T15:45:31.335315+03:00",
+  "finished_at": "2026-12-24T15:45:31.595841+03:00",
+  "width": 1440,
+  "height": 2291,
+  "device_scale_factor": 1,
+  "png_file": "practice8-delivery.png",
+  "png_sha256": "63e0f4c8b4ae98f31f46aedbca4a2a98db396c650fc4e3bdf397ee95f588095a",
+  "original_capture": {
+    "started_at": "2026-10-05T12:35:36.307114+03:00",
+    "finished_at": "2026-10-05T12:35:39.246808+03:00",
+    "verified_worktree_sha": "dd9884de606fb2f8804a198b4f1f6d8f818a6fa6",
+    "png_sha256": "e95d0678bb80382881b57bb468f174445169e6dda5cb7ac5061bf8a02346cb43"
+  },
+  "labels": [
+    "Workflow main",
+    "Доставка, smoke и rollback"
+  ],
+  "description": "Фактические результаты выполненных команд. Время карточки — часы ноутбука; время GitHub — часы runner. Отметки разных часов сохраняются без подгонки.",
+  "tail": null
+}
