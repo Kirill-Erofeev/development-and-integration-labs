@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice6-20261005-122422/practice6-persistence.html",
+  "html_sha256": "293e71e66561c0355c9080a8da9444970f6e8a5155cbcd217d45f9f57bf0acec",
+  "page_title": "Практика 6 · результат после остановки",
+  "started_at": "2026-12-24T15:45:30.331331+03:00",
+  "finished_at": "2026-12-24T15:45:30.518476+03:00",
+  "width": 1440,
+  "height": 1347,
+  "device_scale_factor": 1,
+  "png_file": "practice6-persistence.png",
+  "png_sha256": "997799474b13b8d0a41c1a545892fa25a16e91910b9c6b9726b8253d94c2d916",
+  "original_capture": {
+    "started_at": "2026-10-05T12:24:57.578118+03:00",
+    "finished_at": "2026-10-05T12:24:58.101305+03:00",
+    "verified_worktree_sha": "b438ea1d47b418836390616d67654b9bfcb324e5",
+    "png_sha256": "6e35ecf5a9f8d2fc0b91eadfe4fe95a19f80a92d1ad2a276ec270cad84052ef7"
+  },
+  "labels": [
+    "Остановка Compose",
+    "Сохранность результата"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
