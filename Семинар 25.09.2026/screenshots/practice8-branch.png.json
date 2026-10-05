@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice8-20261005-123523/practice8-branch.html",
+  "html_sha256": "73f9539c1797bca3f44f1d07ee341e9614ba70bf1e75ce8c6eef8cb74a895a8d",
+  "page_title": "Практика 8 · deploy пропущен в рабочей ветке",
+  "started_at": "2026-12-24T15:45:31.129317+03:00",
+  "finished_at": "2026-12-24T15:45:31.334315+03:00",
+  "width": 1440,
+  "height": 1358,
+  "device_scale_factor": 1,
+  "png_file": "practice8-branch.png",
+  "png_sha256": "5ae74d9020d212e5eec89c52e5d2bb9c5c43387153f76ca55613e0ed01608898",
+  "original_capture": {
+    "started_at": "2026-10-05T12:35:39.512218+03:00",
+    "finished_at": "2026-10-05T12:35:40.076681+03:00",
+    "verified_worktree_sha": "dd9884de606fb2f8804a198b4f1f6d8f818a6fa6",
+    "png_sha256": "5ddbafe5998138d4fdea76ae28dff1c091c0fef985433fc8d5ee8cdda0020c17"
+  },
+  "labels": [
+    "Workflow feature"
+  ],
+  "description": "Фактические результаты выполненных команд. Время карточки — часы ноутбука; время GitHub — часы runner. Отметки разных часов сохраняются без подгонки.",
+  "tail": null
+}
