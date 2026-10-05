@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/exam4-20261005-124521/exam4-tests.html",
+  "html_sha256": "766521c77a1f7e175adca0d967641d594989c1df829ac28d8d8c42e80ea38799",
+  "page_title": "Зачёт · автоматические проверки",
+  "started_at": "2026-12-24T15:45:33.295823+03:00",
+  "finished_at": "2026-12-24T15:45:33.469440+03:00",
+  "width": 1440,
+  "height": 1347,
+  "device_scale_factor": 1,
+  "png_file": "exam4-tests.png",
+  "png_sha256": "3de232c45e7003dc2cdea0cb1b2c10665906b086ccd6b37173a8e718eb011e30",
+  "original_capture": {
+    "started_at": "2026-10-05T12:46:06.622890+03:00",
+    "finished_at": "2026-10-05T12:46:07.627599+03:00",
+    "verified_worktree_sha": "d0e4c43c6a7eb3cded52ffbf6dcdef861185f835",
+    "png_sha256": "bab4c9081e367ce36851f8d72024ed9ce55835a844c761dddd01330c9e2662e9"
+  },
+  "labels": [
+    "Notebook варианта 4",
+    "pytest"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

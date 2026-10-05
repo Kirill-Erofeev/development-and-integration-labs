@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/exam4-containers-20261005-124609/exam4-containers.html",
+  "html_sha256": "68b55d392fdb4efbe654337cd4ac95fb463ab15f31cf71f4dbd3d4409dc3f3cc",
+  "page_title": "Зачёт · обновлённые API и клиент",
+  "started_at": "2026-12-24T15:45:33.470441+03:00",
+  "finished_at": "2026-12-24T15:45:33.717721+03:00",
+  "width": 1440,
+  "height": 2242,
+  "device_scale_factor": 1,
+  "png_file": "exam4-containers.png",
+  "png_sha256": "124eb99d60b32e98fbe30bdfe11f4a16f1bfa50ac157c3798d9eee6aee97a29d",
+  "original_capture": {
+    "started_at": "2026-10-05T12:50:17.411083+03:00",
+    "finished_at": "2026-10-05T12:50:28.610232+03:00",
+    "verified_worktree_sha": "d0e4c43c6a7eb3cded52ffbf6dcdef861185f835",
+    "png_sha256": "859657d914401e99c4f24a08150e599acce6abf9d10a98d7cbb6499106ce6bec"
+  },
+  "labels": [
+    "Состояния сервисов",
+    "Логи сервисов",
+    "Результат клиента",
+    "Сохранность результата"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
