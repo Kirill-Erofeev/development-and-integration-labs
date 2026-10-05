@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice2-20261005-121442/practice2-cli.html",
+  "html_sha256": "be2a5500b39a9e7aaebe7587377341784fa0cef163f58b832ae6493d46c3b9b5",
+  "page_title": "Практика 2 · форматы вывода CLI",
+  "started_at": "2026-12-24T15:45:27.773158+03:00",
+  "finished_at": "2026-12-24T15:45:27.944448+03:00",
+  "width": 1440,
+  "height": 1023,
+  "device_scale_factor": 1,
+  "png_file": "practice2-cli.png",
+  "png_sha256": "23cfbf37908df7eb1fe588c00d1de4f411296a314ae2b7df4cf96181227402ee",
+  "original_capture": {
+    "started_at": "2026-10-05T12:15:05.840932+03:00",
+    "finished_at": "2026-10-05T12:15:06.286379+03:00",
+    "verified_worktree_sha": "adc79831a6c5c205d9071603b290dd1e30583872",
+    "png_sha256": "9b10f539bd06562673c2c0bce18a721ab0cda781539b78f6583a616be577b5e8"
+  },
+  "labels": [
+    "Формат JSON",
+    "Формат text"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
