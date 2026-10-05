@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice7-20261005-122936/practice7-build.html",
+  "html_sha256": "81d1ed915c54609e3eb466618bd3b0fa25dc329df5e0305c80ccb3180861f37f",
+  "page_title": "Практика 7 · тесты и две сборки Docker",
+  "started_at": "2026-12-24T15:45:30.737930+03:00",
+  "finished_at": "2026-12-24T15:45:30.926312+03:00",
+  "width": 1440,
+  "height": 1416,
+  "device_scale_factor": 1,
+  "png_file": "practice7-build.png",
+  "png_sha256": "659278eaa3f6dab3f94e02868537b970242fa28d3275b9d495c7ce6004be911f",
+  "original_capture": {
+    "started_at": "2026-10-05T12:29:47.702749+03:00",
+    "finished_at": "2026-10-05T12:29:48.156289+03:00",
+    "verified_worktree_sha": "1da3537d80f9e0758b60ecf3b6583e4102ef807c",
+    "png_sha256": "337fc129c827259db4350df3afadc11782c5aace801aad23ea455c112d77b289"
+  },
+  "labels": [
+    "Журнал CI"
+  ],
+  "description": "Фактические результаты выполненных команд. Время карточки — часы ноутбука; время GitHub — часы runner. Отметки разных часов сохраняются без подгонки.",
+  "tail": null
+}
