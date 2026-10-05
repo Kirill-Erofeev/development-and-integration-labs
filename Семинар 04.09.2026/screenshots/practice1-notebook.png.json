@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice1-20261005-121138/practice1-notebook.html",
+  "html_sha256": "d5f228aa696080945969b14e6197381c14456a975ac4105fa74f63e839386252",
+  "page_title": "Практика 1 · исходный эксперимент",
+  "started_at": "2026-12-24T15:45:27.412593+03:00",
+  "finished_at": "2026-12-24T15:45:27.578028+03:00",
+  "width": 1440,
+  "height": 1149,
+  "device_scale_factor": 1,
+  "png_file": "practice1-notebook.png",
+  "png_sha256": "6b27484b80df82f440a4b62b1a6844a4b7bddd02fd3cd1a4f9833d0d251c3a47",
+  "original_capture": {
+    "started_at": "2026-10-05T12:12:09.234227+03:00",
+    "finished_at": "2026-10-05T12:12:09.824291+03:00",
+    "verified_worktree_sha": "801a764910322ce0e3d64ae61e6ee4c18c717098",
+    "png_sha256": "6951a58365a41ab1800cd06ecbfaabee625cb66121bbd32c1eb2a335f86dc13a"
+  },
+  "labels": [
+    "Notebook и модель"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
