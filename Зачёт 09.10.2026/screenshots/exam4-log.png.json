@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/exam4-20261005-124521/exam4-log.html",
+  "html_sha256": "fed9618bf3d1c04e7253b2410823262a7f2289d72c723e5e11ac6f960ea01f57",
+  "page_title": "Зачёт · UUID ответа и журнала",
+  "started_at": "2026-12-24T15:45:32.675454+03:00",
+  "finished_at": "2026-12-24T15:45:32.930083+03:00",
+  "width": 1440,
+  "height": 1877,
+  "device_scale_factor": 1,
+  "png_file": "exam4-log.png",
+  "png_sha256": "55d4822be7afa5b51d7ed8f596f5e5a2fd26cde5edaef41c641752689c349622",
+  "original_capture": {
+    "started_at": "2026-10-05T12:46:05.367355+03:00",
+    "finished_at": "2026-10-05T12:46:05.999469+03:00",
+    "verified_worktree_sha": "d0e4c43c6a7eb3cded52ffbf6dcdef861185f835",
+    "png_sha256": "94a00b3117a35e6c3937c6eb55c5f5f65a7888a8c251503a8514d664bbcd8e28"
+  },
+  "labels": [
+    "UUID и журнал",
+    "Журнал Uvicorn"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
