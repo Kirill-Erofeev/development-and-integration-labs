@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice1-20261005-121138/practice1-tests.html",
+  "html_sha256": "2a9b6fdabd295cc0914b9daf5e389ac49789db631f2e8072ffea5659d0663f1b",
+  "page_title": "Практика 1 · автоматические проверки",
+  "started_at": "2026-12-24T15:45:27.579137+03:00",
+  "finished_at": "2026-12-24T15:45:27.773158+03:00",
+  "width": 1440,
+  "height": 1456,
+  "device_scale_factor": 1,
+  "png_file": "practice1-tests.png",
+  "png_sha256": "0201f01bee093ca1ce39b04054fcb8307cfa0f81e477b31fe3f2158145f9d070",
+  "original_capture": {
+    "started_at": "2026-10-05T12:12:10.764462+03:00",
+    "finished_at": "2026-10-05T12:12:11.179324+03:00",
+    "verified_worktree_sha": "801a764910322ce0e3d64ae61e6ee4c18c717098",
+    "png_sha256": "177552e8ed1f51cf5b6528faef707fc65c81b41c2a4455827ba8cd68c360b557"
+  },
+  "labels": [
+    "pytest",
+    "Чистый клон",
+    "CLI из клона"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
