@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice3-20261005-121610/practice3-predict.html",
+  "html_sha256": "1556376a26691a28611528a5ad39b6eda6ba740ea74d15929fc7a19216ee0634",
+  "page_title": "Практика 3 · прогноз и валидация",
+  "started_at": "2026-12-24T15:45:28.927911+03:00",
+  "finished_at": "2026-12-24T15:45:29.097906+03:00",
+  "width": 1440,
+  "height": 1200,
+  "device_scale_factor": 1,
+  "png_file": "practice3-predict.png",
+  "png_sha256": "7d0a7ac8fdfb2a378ed80a1fff801dfda9c72a163855dc5556edad7f888eb750",
+  "original_capture": {
+    "started_at": "2026-10-05T12:16:31.693843+03:00",
+    "finished_at": "2026-10-05T12:16:32.090031+03:00",
+    "verified_worktree_sha": "8936a2ffea5de9ef4b2071c3b60d9fdf6fa67672",
+    "png_sha256": "e38f1d0f9058531be3bd2007ddd0a2610962c7f3de95f1ac3b4f327fb584c553"
+  },
+  "labels": [
+    "Контрольный прогноз",
+    "Ошибка валидации"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

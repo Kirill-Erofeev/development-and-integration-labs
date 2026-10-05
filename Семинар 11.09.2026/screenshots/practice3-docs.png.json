@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice3-20261005-121610/practice3-docs-frame.html",
+  "html_sha256": "3bbd40fc14d43556976a4dbcf596d499524a5afbb65523e80f8086b2029446d7",
+  "page_title": "Практика 3 · Swagger UI",
+  "started_at": "2026-12-24T15:45:28.406907+03:00",
+  "finished_at": "2026-12-24T15:45:28.775527+03:00",
+  "width": 1440,
+  "height": 2482,
+  "device_scale_factor": 1,
+  "png_file": "practice3-docs.png",
+  "png_sha256": "35c45780bfd3a74906643d3266764726564da6699613c226a8d8d4bf336fa639",
+  "original_capture": {
+    "started_at": "2026-10-05T12:16:27.173311+03:00",
+    "finished_at": "2026-10-05T12:16:27.922894+03:00",
+    "verified_worktree_sha": "8936a2ffea5de9ef4b2071c3b60d9fdf6fa67672",
+    "png_sha256": "c6e59e53c2464cdb2cf72428759bb54e159fff15bf36a39e6703522757272c15"
+  },
+  "browser_png": "practice3-docs-browser.png"
+}

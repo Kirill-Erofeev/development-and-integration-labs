@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice3-20261005-121610/practice3-startup.html",
+  "html_sha256": "404cb73e33cc4a901d16e2b0d02cf7f5c0a81af1506550bd3950bb47efab930e",
+  "page_title": "Практика 3 · запуск API",
+  "started_at": "2026-12-24T15:45:29.098937+03:00",
+  "finished_at": "2026-12-24T15:45:29.268935+03:00",
+  "width": 1440,
+  "height": 1091,
+  "device_scale_factor": 1,
+  "png_file": "practice3-startup.png",
+  "png_sha256": "c0154b062c739db3689ebba955b421f06a424509aa51594fb26e49f438ca4bb0",
+  "original_capture": {
+    "started_at": "2026-10-05T12:16:30.377675+03:00",
+    "finished_at": "2026-10-05T12:16:30.787995+03:00",
+    "verified_worktree_sha": "8936a2ffea5de9ef4b2071c3b60d9fdf6fa67672",
+    "png_sha256": "ccf26b7d3a639bde614e5ef4965b0a137499ec997f10030aea9f57dbd016f838"
+  },
+  "labels": [
+    "Журнал Uvicorn"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
