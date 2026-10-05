@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice1-20261005-121138/practice1-cli.html",
+  "html_sha256": "94fafbf302ff5677d89f430395edee118a0160e19f506a0c34071d11f9af0b91",
+  "page_title": "Практика 1 · обучение и предсказание",
+  "started_at": "2026-12-24T15:45:27.170679+03:00",
+  "finished_at": "2026-12-24T15:45:27.411599+03:00",
+  "width": 1440,
+  "height": 1082,
+  "device_scale_factor": 1,
+  "png_file": "practice1-cli.png",
+  "png_sha256": "1a6788e79cfb9595cbf50d20313f9630724165b0f9fcbae55071d45de390a468",
+  "original_capture": {
+    "started_at": "2026-10-05T12:12:10.070874+03:00",
+    "finished_at": "2026-10-05T12:12:10.449267+03:00",
+    "verified_worktree_sha": "801a764910322ce0e3d64ae61e6ee4c18c717098",
+    "png_sha256": "9013db991dcf07fc25247569d09a92d1b9182c8e0a728371c75084d51da143c3"
+  },
+  "labels": [
+    "Обучение",
+    "Предсказание"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
