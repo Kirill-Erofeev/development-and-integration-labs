@@ -55,3 +55,13 @@
 ![exam4-log](screenshots/exam4-log.png)
 
 ![exam4-tests](screenshots/exam4-tests.png)
+
+## GitHub после интеграции зачёта
+
+После слияния зачётной работы в `main` сохранены результаты двух запусков GitHub Actions.
+
+- [CI: pytest и сборка двух образов](https://github.com/Kirill-Erofeev/development-and-integration-labs/actions/runs/37293482130) — success.
+- [Pages: сборка и публикация](https://github.com/Kirill-Erofeev/development-and-integration-labs/actions/runs/37293482108) — success.
+- Опубликованная схема сопоставлена с локальным экспортом; HTML, JSON, CSS и JS доступны по HTTP 200.
+
+Метаданные сохранены в [docs/evidence/final](../docs/evidence/final/).
