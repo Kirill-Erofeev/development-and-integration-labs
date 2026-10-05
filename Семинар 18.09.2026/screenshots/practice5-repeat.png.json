@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/practice5-20261005-122224/practice5-repeat.html",
+  "html_sha256": "01135a99b49935423030c03248b54be301ca18983cd734aff11788ca39a40681",
+  "page_title": "Практика 5 · повторный запуск",
+  "started_at": "2026-12-24T15:45:29.701995+03:00",
+  "finished_at": "2026-12-24T15:45:29.914672+03:00",
+  "width": 1440,
+  "height": 1338,
+  "device_scale_factor": 1,
+  "png_file": "practice5-repeat.png",
+  "png_sha256": "6fd2fa60bbba5424b004a458e95a72d505d071daea46102060f78e3c3308c03b",
+  "original_capture": {
+    "started_at": "2026-10-05T12:23:09.210826+03:00",
+    "finished_at": "2026-10-05T12:23:09.725074+03:00",
+    "verified_worktree_sha": "a8a0fa9d529b31f40608bf38154b2dccc0e623fe",
+    "png_sha256": "e0164d6664a2fc52222718c0d63e1964794ca6b8116ad52f5ddd9213fc7dee3d"
+  },
+  "labels": [
+    "Повторный старт",
+    "Повторная готовность",
+    "Повторное предсказание"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
