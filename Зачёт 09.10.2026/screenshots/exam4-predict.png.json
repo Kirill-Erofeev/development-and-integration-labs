@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/exam4-20261005-124521/exam4-predict-frame.html",
+  "html_sha256": "cb958ac1327bb9f8405ff086353f02c7a364e740d696109734a98600f268257c",
+  "page_title": "Зачёт · предсказание и UUID",
+  "started_at": "2026-12-24T15:45:33.106363+03:00",
+  "finished_at": "2026-12-24T15:45:33.294814+03:00",
+  "width": 1440,
+  "height": 1293,
+  "device_scale_factor": 1,
+  "png_file": "exam4-predict.png",
+  "png_sha256": "44a9113696c75a4f4d42483ce058a535cc32e444485eb215615d46c4e491a97d",
+  "original_capture": {
+    "started_at": "2026-10-05T12:45:38.580391+03:00",
+    "finished_at": "2026-10-05T12:45:38.998836+03:00",
+    "verified_worktree_sha": "d0e4c43c6a7eb3cded52ffbf6dcdef861185f835",
+    "png_sha256": "9ee4e65cb54855263ea2ff21b6078f1a41dcf1e42c771ed4837c00d8371b846e"
+  },
+  "browser_png": "exam4-success-browser.png"
+}

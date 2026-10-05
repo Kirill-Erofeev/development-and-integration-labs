@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/exam4-20261005-124521/exam4-passport.html",
+  "html_sha256": "21e6f146552790cc7ed05ef3b5225e5af339bcc63349d31e3bd62463d3775310",
+  "page_title": "Зачёт · паспорт модели",
+  "started_at": "2026-12-24T15:45:32.930977+03:00",
+  "finished_at": "2026-12-24T15:45:33.105338+03:00",
+  "width": 1440,
+  "height": 1229,
+  "device_scale_factor": 1,
+  "png_file": "exam4-passport.png",
+  "png_sha256": "f6d7cb2b356f6569b3b9bce1a3dfa88cb930f50ed768609d86ea5d2a75f6a5f2",
+  "original_capture": {
+    "started_at": "2026-10-05T12:46:04.637634+03:00",
+    "finished_at": "2026-10-05T12:46:05.049043+03:00",
+    "verified_worktree_sha": "d0e4c43c6a7eb3cded52ffbf6dcdef861185f835",
+    "png_sha256": "970a4bf7100c0a1a839eb792d1246b2bc9c0bcdd26dc07e74304943fb618efbb"
+  },
+  "labels": [
+    "Готовность модели",
+    "Паспорт модели"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

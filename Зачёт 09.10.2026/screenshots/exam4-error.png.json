@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "kind": "archive_render",
+  "source_html": "evidence/exam4-20261005-124521/exam4-error-frame.html",
+  "html_sha256": "8f0a400480c79657a319575ce3c35c9fc2426f8342db4acec3f4b4b35c63316d",
+  "page_title": "Зачёт · обработка ошибки",
+  "started_at": "2026-12-24T15:45:32.466962+03:00",
+  "finished_at": "2026-12-24T15:45:32.674422+03:00",
+  "width": 1440,
+  "height": 1293,
+  "device_scale_factor": 1,
+  "png_file": "exam4-error.png",
+  "png_sha256": "98bc530056036dbb41cda7b00eccac509bb69e40d519c18b5a9045655ea5e3de",
+  "original_capture": {
+    "started_at": "2026-10-05T12:45:39.279789+03:00",
+    "finished_at": "2026-10-05T12:45:39.693713+03:00",
+    "verified_worktree_sha": "d0e4c43c6a7eb3cded52ffbf6dcdef861185f835",
+    "png_sha256": "ac901cbcdec95dab429b3904740f19918bd90c14dd98b9d6a0c6c1c0262f1298"
+  },
+  "browser_png": "exam4-error-browser.png"
+}
