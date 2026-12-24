@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2007.12.2026/evidence/practice16-20261225-013142/practice16-predict.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2007.12.2026/evidence/practice16-20261225-013142/practice16-predict.html",
+  "page_title": "Практика 16 · прогноз и новое уведомление",
+  "started_at": "2026-12-25T01:38:56.285117+03:00",
+  "finished_at": "2026-12-25T01:38:56.754118+03:00",
+  "width": 1440,
+  "height": 1441,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice16-predict.png",
+  "png_sha256": "0bddb4627462adb915591ad81cca69ef0ff876f33c43e215a2dd0413ec18f018",
+  "provenance_before": {
+    "head_sha": "e123ed75eb4ff2ec2740da9b4ff23972c89a2da1",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "e123ed75eb4ff2ec2740da9b4ff23972c89a2da1",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "e123ed75eb4ff2ec2740da9b4ff23972c89a2da1",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice16-20261225-013142/practice16-predict.html",
+  "html_sha256": "8e548e627278ac899459984f761bd9c871932beec77651928ba5ab0a62bbd352",
+  "labels": [
+    "До прогноза",
+    "Прогноз",
+    "После прогноза"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
