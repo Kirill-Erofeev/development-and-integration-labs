@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice19-20261225-015305/practice19-apply.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice19-20261225-015305/practice19-apply.html",
+  "page_title": "Практика 19 · применение и ресурсы Docker",
+  "started_at": "2026-12-25T01:55:15.321427+03:00",
+  "finished_at": "2026-12-25T01:55:15.791755+03:00",
+  "width": 1440,
+  "height": 1588,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice19-apply.png",
+  "png_sha256": "0ee185b6059318b32959e05a7f4429d9ddeb3195acbc62ec5100492f8724c97e",
+  "provenance_before": {
+    "head_sha": "3e00902c7040233c6cbd1377431c696120d58d23",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "3e00902c7040233c6cbd1377431c696120d58d23",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "3e00902c7040233c6cbd1377431c696120d58d23",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice19-20261225-015305/practice19-apply.html",
+  "html_sha256": "c5449f2786ea9bc5413c67bd9a5bb6968aa491705142eaf0ba00f270e5008b1b",
+  "labels": [
+    "Применение проверенного плана",
+    "Выходные параметры",
+    "Сеть проекта"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": 15
+}
