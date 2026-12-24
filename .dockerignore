@@ -9,6 +9,7 @@ app/**
 !app/notifications/
 !app/notifications/*.py
 !app/prediction.py
+!app/notification_client.py
 !app/schemas.py
 !src/
 src/**
