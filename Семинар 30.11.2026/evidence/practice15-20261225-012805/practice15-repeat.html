@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 15 · повтор без изменений</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 15 · повтор без изменений</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T01:28:05.677324+03:00 — 2026-12-25T01:29:34.746611+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 1 из 22</div><section><h2>Повторное применение</h2><pre>&gt; docker run --rm --memory 256m --cpus 0.75 -v .\.verification\practice15-20261225-012805\ansible:/work -v /var/run/docker.sock:/var/run/docker.sock -w /work ansible-lab:7 ansible-playbook -i inventory.ini site.yml
+Код завершения: 0; ожидаемый: 0; длительность: 12.406 с
+
+stdout:
+Показаны последние 23 из 24 строк; полный вывод — commands.log.
+
+PLAY [Deploy the configured p15 environment] ***********************************
+
+TASK [runtime : Create the application network without detaching existing peers] ***
+ok: [localhost]
+
+TASK [runtime : Create persistent notification storage] ************************
+ok: [localhost]
+
+TASK [notify : Create the generated configuration directory on the controller] ***
+ok: [localhost]
+
+TASK [notify : Render notification settings] ***********************************
+ok: [localhost]
+
+TASK [notify : Start the notification service with the rendered environment] ***
+ok: [localhost]
+
+TASK [predict : Start the prediction service using Docker DNS] *****************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+
+stderr:
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Host &#x27;localhost&#x27; is using the discovered Python interpreter at &#x27;/usr/local/bin/python3.12&#x27;, but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2030.11.2026/evidence/practice15-20261225-012805/practice15-build-api.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2030.11.2026/evidence/practice15-20261225-012805/practice15-build-api.html",
+  "page_title": "Практика 15 · сборка образа предсказаний",
+  "started_at": "2026-12-25T01:29:40.973368+03:00",
+  "finished_at": "2026-12-25T01:29:41.409372+03:00",
+  "width": 1440,
+  "height": 1047,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice15-build-api.png",
+  "png_sha256": "4d396a17ca33d7943fda1fb8f71f6b3a672c5af95b461dd09a6359e5e02f558c",
+  "provenance_before": {
+    "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice15-20261225-012805/practice15-build-api.html",
+  "html_sha256": "12ebae482715c2f6cd87312585271f4c2ca8200a4070b0ad03b158f9392d1c18",
+  "labels": [
+    "Образ предсказаний"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": 12
+}
