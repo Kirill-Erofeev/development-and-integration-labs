@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 14 · контроллер и окружение</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 14 · контроллер и окружение</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T00:55:27.857561+03:00 — 2026-12-25T00:56:44.206023+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 3 из 13</div><section><h2>Docker Engine</h2><pre>&gt; docker version --format &quot;Client {{.Client.Version}}, server {{.Server.Version}}&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.313 с
+
+stdout:
+Client 27.1.1, server 27.1.1
+</pre></section><section><h2>Ansible</h2><pre>&gt; docker run --rm ansible-lab:7 ansible --version
+Код завершения: 0; ожидаемый: 0; длительность: 6.156 с
+
+stdout:
+ansible [core 2.20.11]
+  config file = None
+  configured module search path = [&#x27;/root/.ansible/plugins/modules&#x27;, &#x27;/usr/share/ansible/plugins/modules&#x27;]
+  ansible python module location = /usr/local/lib/python3.12/site-packages/ansible
+  ansible collection location = /root/.ansible/collections:/usr/share/ansible/collections
+  executable location = /usr/local/bin/ansible
+  python version = 3.12.16 (main, Dec 19 2026, 03:02:40) [GCC 14.2.0] (/usr/local/bin/python)
+  jinja version = 3.1.6
+  pyyaml version = 6.0.5 (with libyaml v0.2.6)
+
+
+stderr:
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+</pre></section><section><h2>Коллекция Docker</h2><pre>&gt; docker run --rm ansible-lab:7 ansible-galaxy collection list community.docker
+Код завершения: 0; ожидаемый: 0; длительность: 5.766 с
+
+stdout:
+
+# /root/.ansible/collections/ansible_collections
+Collection       Version
+---------------- -------
+community.docker 5.4.2  
+
+
+stderr:
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

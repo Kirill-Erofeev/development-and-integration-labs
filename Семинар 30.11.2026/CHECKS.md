@@ -1,0 +1,37 @@
+# Протоколы проверок
+
+## Практика 14 — Развёртывание через Ansible
+
+Начало проверки — 2026-12-25T00:55:27.857561+03:00.
+
+| Проверка | Код | Результат |
+| --- | --- | --- |
+| Docker Engine | 0 | succeeded |
+| Ansible | 0 | succeeded |
+| Коллекция Docker | 0 | succeeded |
+| Образ предсказаний | 0 | succeeded |
+| Образ уведомлений | 0 | succeeded |
+| Локальные образы | 0 | succeeded |
+| Первое применение | 0 | succeeded |
+| Повторное применение | 0 | succeeded |
+| Контейнеры стенда | 0 | succeeded |
+| Прогноз — готовность | 0 | succeeded |
+| Уведомления — готовность | 0 | succeeded |
+| Прогноз, создание, повтор и проверка тома | 0 | succeeded |
+| Файлы в томе | 0 | succeeded |
+
+[Журнал](evidence/practice14-20261225-005527/commands.log), [манифест](evidence/practice14-20261225-005527/manifest.json).
+
+![контроллер и окружение](screenshots/practice14-tools.png)
+
+![сборка образа предсказаний](screenshots/practice14-build-api.png)
+
+![сборка образа уведомлений](screenshots/practice14-build-notify.png)
+
+![первое применение playbook](screenshots/practice14-apply.png)
+
+![повтор без изменений](screenshots/practice14-repeat.png)
+
+![контейнеры и готовность](screenshots/practice14-status.png)
+
+![идемпотентность и данные тома](screenshots/practice14-volume.png)
