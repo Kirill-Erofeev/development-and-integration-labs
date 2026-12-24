@@ -1,0 +1,5 @@
+INFO:     Started server process [11324]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18100 (Press CTRL+C to quit)
+{"event": "prediction_completed", "request_id": "7c823eee-f571-49d7-bde2-856691c1ae4c", "class_name": "setosa"}
