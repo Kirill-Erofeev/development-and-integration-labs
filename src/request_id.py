@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import json
 import logging
 from uuid import UUID, uuid4
@@ -6,12 +7,27 @@ from uuid import UUID, uuid4
 prediction_logger = logging.getLogger("iris.predictions")
 
 
+class EventFormatter(logging.Formatter):
+    """Preserve the domain event contract and enrich its serialized form."""
+
+    def format(self, record):
+        event = json.loads(record.getMessage())
+        if "status_code" in event:
+            event["error_type"] = "user" if event["status_code"] < 500 else "system"
+            event["reason"] = "prediction_rejected" if event["status_code"] < 500 else "prediction_failed"
+        return json.dumps({
+            "timestamp": datetime.fromtimestamp(record.created, timezone.utc).isoformat(),
+            "level": "ERROR" if "status_code" in event else record.levelname,
+            "service": "predict", **event,
+        }, ensure_ascii=False)
+
+
 def configure_prediction_logging() -> None:
     """Send safe JSON events to stderr once per process."""
     prediction_logger.setLevel(logging.INFO)
     if not any(getattr(handler, "iris_events", False) for handler in prediction_logger.handlers):
         handler = logging.StreamHandler()
-        handler.setFormatter(logging.Formatter("%(message)s"))
+        handler.setFormatter(EventFormatter())
         handler.iris_events = True
         prediction_logger.addHandler(handler)
 
@@ -40,7 +56,7 @@ def log_prediction(request_id: str, class_name: str) -> None:
 
 
 def log_prediction_error(request_id: str, status_code: int) -> None:
-    prediction_logger.warning(json.dumps({
+    prediction_logger.error(json.dumps({
         "event": "prediction_rejected" if status_code < 500 else "prediction_failed",
         "request_id": request_id,
         "status_code": status_code,
