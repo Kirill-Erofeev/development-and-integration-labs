@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 10 · проверка модуля и проекта</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 10 · проверка модуля и проекта</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-24T22:54:52.487935+03:00 — 2026-12-24T22:55:17.069245+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 2 из 5</div><section><h2>Тесты модуля уведомлений</h2><pre>&gt; py -3.11 -B -m pytest -q -p no:cacheprovider --tb=short tests/test_notifications.py -v
+Код завершения: 0; ожидаемый: 0; длительность: 2.765 с
+
+stdout:
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.5.0
+rootdir: .
+configfile: pytest.ini
+plugins: anyio-4.9.0
+collected 8 items
+
+tests\test_notifications.py ........                                     [100%]
+
+============================== 8 passed in 0.08s ==============================
+</pre></section><section><h2>Полный набор тестов</h2><pre>&gt; py -3.11 -B -m pytest -q -p no:cacheprovider --tb=short
+Код завершения: 0; ожидаемый: 0; длительность: 15.312 с
+
+stdout:
+........................................................................ [ 45%]
+........................................................................ [ 91%]
+.............                                                            [100%]
+157 passed in 12.55s
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

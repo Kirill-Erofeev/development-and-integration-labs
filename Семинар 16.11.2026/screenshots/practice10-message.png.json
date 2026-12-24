@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2016.11.2026/evidence/practice10-20261224-225452/practice10-message.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2016.11.2026/evidence/practice10-20261224-225452/practice10-message.html",
+  "page_title": "Практика 10 · созданное уведомление",
+  "started_at": "2026-12-24T22:55:30.423106+03:00",
+  "finished_at": "2026-12-24T22:55:30.740364+03:00",
+  "width": 1440,
+  "height": 1000,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice10-message.png",
+  "png_sha256": "e7b6e1c6ac0daa19f213d5052cce1961dd12bb427e233f82c6f777e3cea9ccd3",
+  "provenance_before": {
+    "head_sha": "21806c00cabcd9324061c291652b8d67042598e2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "21806c00cabcd9324061c291652b8d67042598e2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "21806c00cabcd9324061c291652b8d67042598e2",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice10-20261224-225452/practice10-message.html",
+  "html_sha256": "acd889bb22ea035a70c6afeee570212a0c0d3095c6e2ce15969448e521f691be",
+  "labels": [
+    "Список файлов и текст сообщения"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
