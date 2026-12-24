@@ -99,7 +99,7 @@ def verify(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("lab", choices=("p14",))
+    parser.add_argument("lab", choices=("p14", "p15"))
     parser.add_argument("--message-id", type=UUID)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--expected-count", type=int)

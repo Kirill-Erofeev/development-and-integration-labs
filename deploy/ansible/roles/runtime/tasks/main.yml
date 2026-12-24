@@ -1,0 +1,11 @@
+---
+- name: Create the application network without detaching existing peers
+  community.docker.docker_network:
+    name: "{{ app_network }}"
+    state: present
+    appends: true
+
+- name: Create persistent notification storage
+  community.docker.docker_volume:
+    name: "{{ data_volume }}"
+    state: present

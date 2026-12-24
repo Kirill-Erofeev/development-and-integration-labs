@@ -1,0 +1,24 @@
+---
+- name: Create the generated configuration directory on the controller
+  ansible.builtin.file:
+    path: "{{ playbook_dir }}/generated"
+    state: directory
+
+- name: Render notification settings
+  ansible.builtin.template:
+    src: notify.env.j2
+    dest: "{{ playbook_dir }}/generated/notify.env"
+
+- name: Start the notification service with the rendered environment
+  community.docker.docker_container:
+    name: "{{ notify_name }}"
+    image: "{{ notify_image }}"
+    pull: never
+    state: started
+    env_file: "{{ playbook_dir }}/generated/notify.env"
+    networks:
+      - name: "{{ app_network }}"
+    volumes:
+      - "{{ data_volume }}:{{ data_dir }}"
+    published_ports:
+      - "127.0.0.1:{{ notify_host_port }}:8001"

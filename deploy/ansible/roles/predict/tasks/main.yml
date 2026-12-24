@@ -1,0 +1,13 @@
+---
+- name: Start the prediction service using Docker DNS
+  community.docker.docker_container:
+    name: "{{ predict_name }}"
+    image: "{{ predict_image }}"
+    pull: never
+    state: started
+    env:
+      NOTIFICATION_URL: "http://{{ notify_name }}:8001"
+    networks:
+      - name: "{{ app_network }}"
+    published_ports:
+      - "127.0.0.1:{{ predict_host_port }}:8000"

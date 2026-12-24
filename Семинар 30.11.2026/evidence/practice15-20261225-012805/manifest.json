@@ -1,0 +1,1099 @@
+{
+  "schema_version": 1,
+  "title": "Роли Ansible и шаблоны Jinja2",
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+  "started_at": "2026-12-25T01:28:05.677324+03:00",
+  "finished_at": "2026-12-25T01:29:34.746611+03:00",
+  "status": "succeeded",
+  "log_file": "commands.log",
+  "commands": [
+    {
+      "sequence": 1,
+      "label": "Роли и переменные",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-c",
+        "from pathlib import Path; p=Path('deploy/ansible'); print(*[str(x) for x in p.rglob('*') if x.is_file()],sep='\\n'); print((p/'group_vars/local.yml').read_text())"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:28:05.962538+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:28:06.107196+03:00",
+      "duration_seconds": 0.156,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 239,
+        "length": 702,
+        "sha256": "25a1b045e4c6f866b8c87ce1dd167f6000d0deed19094cfbddf74b4aa85ad6c2",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 957,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 2,
+      "label": "Образ предсказаний",
+      "argv": [
+        "docker",
+        "build",
+        "--progress=plain",
+        "-t",
+        "ri-predict:p15",
+        "."
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:28:06.533425+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:28:11.788306+03:00",
+      "duration_seconds": 5.25,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 1071,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 1087,
+        "length": 1221,
+        "sha256": "b514825d162a5a680eeb8f8b1485f21e7c0dc20fc78bfc3db723642c8ae9829e",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 3,
+      "label": "Образ уведомлений",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-c",
+        "import os,subprocess; subprocess.run(['docker','build','--progress=plain','-t','ri-notify:p15','.'],cwd=os.environ['CHECK_NOTIFY_REPO'],check=True)"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:28:12.304302+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:28:13.369323+03:00",
+      "duration_seconds": 1.063,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 2535,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 2551,
+        "length": 1010,
+        "sha256": "66f9d907d72fd36cf8cf981a28119197d2d1bd814ed8f0a77f2fe7cbb93c49f5",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 4,
+      "label": "Локальные образы",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{{.RepoTags}} {{.Id}}",
+        "ri-predict:p15",
+        "ri-notify:p15"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:28:13.879882+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:28:13.968045+03:00",
+      "duration_seconds": 0.093,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 3704,
+        "length": 206,
+        "sha256": "a0cfdf7dfe245cd8209c36a7ec60c50940534ee6f8c1986002f231dd19cdfe23",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 3926,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 5,
+      "label": "Первое применение",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--memory",
+        "256m",
+        "--cpus",
+        "0.75",
+        "-v",
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project\\.verification\\practice15-20261225-012805\\ansible:/work",
+        "-v",
+        "/var/run/docker.sock:/var/run/docker.sock",
+        "-w",
+        "/work",
+        "ansible-lab:7",
+        "ansible-playbook",
+        "-i",
+        "inventory.ini",
+        "site.yml"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:28:14.364430+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:28:40.554508+03:00",
+      "duration_seconds": 26.187,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 4257,
+        "length": 887,
+        "sha256": "d36aff98ace3c81bc6afd4a5f4963c8dfc100d0630d0aa13c546df41b0f8f70a",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 5160,
+        "length": 609,
+        "sha256": "07bc2181d7201c5d274734d6e331d8a67f0c8e9a9b2e785a42c627663fda62b2",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 6,
+      "label": "Повторное применение",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--memory",
+        "256m",
+        "--cpus",
+        "0.75",
+        "-v",
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project\\.verification\\practice15-20261225-012805\\ansible:/work",
+        "-v",
+        "/var/run/docker.sock:/var/run/docker.sock",
+        "-w",
+        "/work",
+        "ansible-lab:7",
+        "ansible-playbook",
+        "-i",
+        "inventory.ini",
+        "site.yml"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:28:41.398660+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:28:53.798214+03:00",
+      "duration_seconds": 12.406,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 6106,
+        "length": 877,
+        "sha256": "8369cb4602aba3959e284402900436a01ab754d492567e17e4e80eceeaa87166",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 6999,
+        "length": 609,
+        "sha256": "07bc2181d7201c5d274734d6e331d8a67f0c8e9a9b2e785a42c627663fda62b2",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 7,
+      "label": "Контейнеры стенда",
+      "argv": [
+        "docker",
+        "ps",
+        "--filter",
+        "name=ri-.*-p1[45]",
+        "--format",
+        "table {{.Names}}\\t{{.Status}}\\t{{.Ports}}"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:28:54.460404+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:28:54.562921+03:00",
+      "duration_seconds": 0.109,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 7760,
+        "length": 275,
+        "sha256": "109db53fb7b6396ecf9899021cb5d074ca0ae33cfcde9a9566fc707854806092",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 8051,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 8,
+      "label": "Прогноз — готовность",
+      "argv": [
+        "curl.exe",
+        "-fsS",
+        "--max-time",
+        "12",
+        "--retry",
+        "5",
+        "--retry-connrefused",
+        "-w",
+        " HTTP %{http_code}",
+        "http://127.0.0.1:28080/ready"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:28:54.994296+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:28:56.546024+03:00",
+      "duration_seconds": 1.562,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 8230,
+        "length": 27,
+        "sha256": "2d69954092f18437fefee44a71b2e859d975d3edc27265bfaf69c9436fd0a033",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 8273,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 9,
+      "label": "Уведомления — готовность",
+      "argv": [
+        "curl.exe",
+        "-fsS",
+        "--max-time",
+        "12",
+        "--retry",
+        "5",
+        "--retry-connrefused",
+        "-w",
+        " HTTP %{http_code}",
+        "http://127.0.0.1:28081/ready"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:28:56.963758+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:28:57.017759+03:00",
+      "duration_seconds": 0.062,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 8460,
+        "length": 27,
+        "sha256": "2d69954092f18437fefee44a71b2e859d975d3edc27265bfaf69c9436fd0a033",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 8503,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 10,
+      "label": "Прогноз, создание, повтор и проверка тома",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--memory",
+        "128m",
+        "--network",
+        "ri-p15",
+        "-v",
+        "ri-notify-data-p15:/app/var:ro",
+        "-v",
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project\\.verification\\practice15-20261225-012805\\ansible:/work:ro",
+        "ansible-lab:7",
+        "python",
+        "/work/verify.py",
+        "p15",
+        "--message-id",
+        "e1ad1a17-f490-48e8-83c0-eb3d9bb82444"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:28:57.405899+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:28:59.275208+03:00",
+      "duration_seconds": 1.859,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 8899,
+        "length": 550,
+        "sha256": "9621789925a3a19a779beed450245ccdeeb96f21752fd02b3cc2b313416550eb",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 9465,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 11,
+      "label": "Файлы в томе",
+      "argv": [
+        "docker",
+        "exec",
+        "ri-notify-p15",
+        "ls",
+        "-1",
+        "/app/var/messages"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:28:59.932783+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:29:00.129052+03:00",
+      "duration_seconds": 0.204,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 9567,
+        "length": 123,
+        "sha256": "db21a70c2533488a7c1cd137e099022682447172975eff6c04625925e324d01e",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 9706,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 12,
+      "label": "Шаблон и файл INFO",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-c",
+        "from pathlib import Path; import sys; p=Path(sys.argv[1]); print((p/'roles/notify/templates/notify.env.j2').read_text()); print('generated/notify.env'); print((p/'generated/notify.env').read_text())",
+        ".verification\\practice15-20261225-012805\\ansible"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:29:00.530439+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:29:00.679957+03:00",
+      "duration_seconds": 0.14,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 10030,
+        "length": 219,
+        "sha256": "c0168a807adf16d45f4e962f0ef6a5e3881e3ddb3e821133aa24bd01ffc8a67b",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 10265,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 13,
+      "label": "Значение в контейнере INFO",
+      "argv": [
+        "docker",
+        "exec",
+        "ri-notify-p15",
+        "printenv",
+        "LOG_LEVEL"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:29:01.079548+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:29:01.228987+03:00",
+      "duration_seconds": 0.14,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 10385,
+        "length": 5,
+        "sha256": "7a476ed2de351263755bacf6ec58c4c1123b3b5ee22e558468fad4bdbf0be60f",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 10406,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 14,
+      "label": "Идентификатор и хранилище INFO",
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Id}} {{range .Mounts}}{{.Name}} {{.Destination}}{{end}}",
+        "ri-notify-p15"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:29:01.793138+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:29:01.879629+03:00",
+      "duration_seconds": 0.079,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 10588,
+        "length": 93,
+        "sha256": "68ba138e4a14b50d68733432ca4eaf534901ba8f817e05199ac2ff829b532ae8",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 10697,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 15,
+      "label": "Изменение переменной в копии group_vars",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-c",
+        "from pathlib import Path; import sys; p=Path(sys.argv[1]); text=p.read_text(); assert 'log_level: INFO' in text; p.write_text(text.replace('log_level: INFO','log_level: DEBUG')); print(p.read_text().splitlines()[-1])",
+        ".verification\\practice15-20261225-012805\\ansible\\group_vars\\local.yml"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:29:02.461276+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:29:02.664455+03:00",
+      "duration_seconds": 0.203,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 11095,
+        "length": 18,
+        "sha256": "2748f2e4ecc6bc7ba92a3a9fa51cf957c755bceed0648ee0c6a83538221fd3ab",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 11129,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 16,
+      "label": "Применение DEBUG",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--memory",
+        "256m",
+        "--cpus",
+        "0.75",
+        "-v",
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project\\.verification\\practice15-20261225-012805\\ansible:/work",
+        "-v",
+        "/var/run/docker.sock:/var/run/docker.sock",
+        "-w",
+        "/work",
+        "ansible-lab:7",
+        "ansible-playbook",
+        "-i",
+        "inventory.ini",
+        "site.yml"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:29:03.171305+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:29:18.769859+03:00",
+      "duration_seconds": 15.594,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 11454,
+        "length": 887,
+        "sha256": "77b9d31e517dd5fb9e9252d6f706d8d0e40d8e815cbdbfeeb649822d40f06684",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 12357,
+        "length": 609,
+        "sha256": "07bc2181d7201c5d274734d6e331d8a67f0c8e9a9b2e785a42c627663fda62b2",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 17,
+      "label": "Шаблон и файл DEBUG",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-c",
+        "from pathlib import Path; import sys; p=Path(sys.argv[1]); print((p/'roles/notify/templates/notify.env.j2').read_text()); print('generated/notify.env'); print((p/'generated/notify.env').read_text())",
+        ".verification\\practice15-20261225-012805\\ansible"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:29:19.478528+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:29:19.647094+03:00",
+      "duration_seconds": 0.172,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 13291,
+        "length": 220,
+        "sha256": "94bf0a4248455dbe3b98c494fd3934be0aeabe4205434dc3fb5c2f6ede5d688a",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 13527,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 18,
+      "label": "Значение в контейнере DEBUG",
+      "argv": [
+        "docker",
+        "exec",
+        "ri-notify-p15",
+        "printenv",
+        "LOG_LEVEL"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:29:20.108190+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:29:20.275371+03:00",
+      "duration_seconds": 0.156,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 13648,
+        "length": 6,
+        "sha256": "90625c030a2afba09dc99ea31403b4b4b6880d0b9fce7d93b34ebefd4c6e69c3",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 13670,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 19,
+      "label": "Идентификатор и хранилище DEBUG",
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{.Id}} {{range .Mounts}}{{.Name}} {{.Destination}}{{end}}",
+        "ri-notify-p15"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:29:20.864723+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:29:20.960936+03:00",
+      "duration_seconds": 0.094,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 13853,
+        "length": 93,
+        "sha256": "d646d21355984bbc5ff943aab0d96391494f0676d27befc06618eeb753ff27e9",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 13962,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 20,
+      "label": "Повтор после изменения конфигурации",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--memory",
+        "128m",
+        "--network",
+        "ri-p15",
+        "-v",
+        "ri-notify-data-p15:/app/var:ro",
+        "-v",
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project\\.verification\\practice15-20261225-012805\\ansible:/work:ro",
+        "ansible-lab:7",
+        "python",
+        "/work/verify.py",
+        "p15",
+        "--resume",
+        "--message-id",
+        "e1ad1a17-f490-48e8-83c0-eb3d9bb82444",
+        "--expected-count",
+        "3"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:29:21.371534+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:29:22.569006+03:00",
+      "duration_seconds": 1.187,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 14378,
+        "length": 368,
+        "sha256": "31fe70eb1e8d50ac540cc575cfcdb986999b0d6b034fba8277c1314496a820ef",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 14762,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 21,
+      "label": "Сохранённые сообщения",
+      "argv": [
+        "docker",
+        "exec",
+        "ri-notify-p15",
+        "ls",
+        "-1",
+        "/app/var/messages"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:29:23.275399+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:29:23.479678+03:00",
+      "duration_seconds": 0.203,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 14883,
+        "length": 123,
+        "sha256": "db21a70c2533488a7c1cd137e099022682447172975eff6c04625925e324d01e",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 15022,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 22,
+      "label": "Контрольный повтор DEBUG",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--memory",
+        "256m",
+        "--cpus",
+        "0.75",
+        "-v",
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project\\.verification\\practice15-20261225-012805\\ansible:/work",
+        "-v",
+        "/var/run/docker.sock:/var/run/docker.sock",
+        "-w",
+        "/work",
+        "ansible-lab:7",
+        "ansible-playbook",
+        "-i",
+        "inventory.ini",
+        "site.yml"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:29:24.213034+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:29:34.382436+03:00",
+      "duration_seconds": 10.172,
+      "provenance_after": {
+        "head_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "a0d70649c419fe9c2b1bd474bb06beb02bdf2f50",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 15362,
+        "length": 877,
+        "sha256": "8369cb4602aba3959e284402900436a01ab754d492567e17e4e80eceeaa87166",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 16255,
+        "length": 609,
+        "sha256": "07bc2181d7201c5d274734d6e331d8a67f0c8e9a9b2e785a42c627663fda62b2",
+        "utf8_lossless": true
+      }
+    }
+  ]
+}
