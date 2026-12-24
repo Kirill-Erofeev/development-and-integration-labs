@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ri-notify
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ri-notify
+  template:
+    metadata:
+      labels:
+        app: ri-notify
+    spec:
+      containers:
+        - name: notify
+          image: ri-notify:p16
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8001
+          env:
+            - name: NOTIFICATION_STORAGE_MODE
+              value: "normal"
+            - name: NOTIFICATION_DATA_DIR
+              value: "/app/var"

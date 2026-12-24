@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 16 · образы внутри kind</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 16 · образы внутри kind</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T01:31:42.981301+03:00 — 2026-12-25T01:38:37.549547+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 1 из 25</div><section><h2>Загрузка локальных образов</h2><pre>&gt; kind load docker-image ri-predict:p16 ri-notify:p16 --name ri-lab
+Код завершения: 0; ожидаемый: 0; длительность: 343.031 с
+
+stderr:
+Image: &quot;ri-predict:p16&quot; with ID &quot;sha256:5489be0edc2f6ca56ce52432130c44ca9558ac66dcf95cb76ecd2dcdb312669e&quot; not yet present on node &quot;ri-lab-control-plane&quot;, loading...
+Image: &quot;ri-notify:p16&quot; with ID &quot;sha256:7d40fea26986b964490603498f3767a18d82954aabf533ec1c0e8dc40f655eaa&quot; not yet present on node &quot;ri-lab-control-plane&quot;, loading...
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>
