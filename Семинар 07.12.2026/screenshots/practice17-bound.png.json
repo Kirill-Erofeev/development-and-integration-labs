@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2007.12.2026/evidence/practice17-20261225-014055/practice17-bound.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2007.12.2026/evidence/practice17-20261225-014055/practice17-bound.html",
+  "page_title": "Практика 17 · привязанный том, ConfigMap и пробы",
+  "started_at": "2026-12-25T01:41:48.071703+03:00",
+  "finished_at": "2026-12-25T01:41:48.516038+03:00",
+  "width": 1440,
+  "height": 1618,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice17-bound.png",
+  "png_sha256": "0ab84b629f8fb1ac5cf1e79e004ca86639609993524c02196321cad3493f51a8",
+  "provenance_before": {
+    "head_sha": "93e655038fc31c266623c5fc2a016fd4a4ba357d",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "93e655038fc31c266623c5fc2a016fd4a4ba357d",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "93e655038fc31c266623c5fc2a016fd4a4ba357d",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice17-20261225-014055/practice17-bound.html",
+  "html_sha256": "95a62cd3201886a772c0ebb72d81f98698a6d0c5562c435467ef5949272f60ab",
+  "labels": [
+    "Том и готовность Pod",
+    "Настройки",
+    "Пробы"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
