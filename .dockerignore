@@ -6,6 +6,9 @@
 app/**
 !app/__init__.py
 !app/api.py
+!app/notifications/
+!app/notifications/*.py
+!app/prediction.py
 !app/schemas.py
 !src/
 src/**
