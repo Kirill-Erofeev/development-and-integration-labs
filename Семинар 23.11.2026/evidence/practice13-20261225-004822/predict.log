@@ -1,0 +1,13 @@
+INFO:     Started server process [21500]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18100 (Press CTRL+C to quit)
+{"timestamp": "2026-12-24T21:48:32.340685+00:00", "level": "INFO", "service": "predict", "event": "request_finished", "request_id": "8ae96368-d0e7-4b97-8753-cbfa66b776f3", "method": "GET", "path": "/health", "status": 200, "duration_ms": 14.761}
+{"timestamp": "2026-12-24T21:48:33.418374+00:00", "level": "INFO", "service": "predict", "event": "request_finished", "request_id": "8ae96368-d0e7-4b97-8753-cbfa66b776f3", "method": "GET", "path": "/ready", "status": 200, "duration_ms": 609.483}
+{"timestamp": "2026-12-24T21:48:36.642692+00:00", "level": "INFO", "service": "predict", "event": "prediction_completed", "request_id": "18287fb4-e827-46e7-a197-1ef85f0a4758", "class_name": "setosa"}
+{"timestamp": "2026-12-24T21:48:36.660259+00:00", "level": "INFO", "service": "predict", "event": "request_finished", "request_id": "18287fb4-e827-46e7-a197-1ef85f0a4758", "method": "POST", "path": "/predict", "status": 200, "duration_ms": 788.383}
+{"timestamp": "2026-12-24T21:48:42.019492+00:00", "level": "INFO", "service": "predict", "event": "request_finished", "request_id": "45871c52-d7d7-48b6-8eef-78ff917cb002", "method": "GET", "path": "/health", "status": 200, "duration_ms": 0.984}
+{"timestamp": "2026-12-24T21:48:42.896494+00:00", "level": "ERROR", "service": "predict", "event": "request_finished", "request_id": "45871c52-d7d7-48b6-8eef-78ff917cb002", "method": "GET", "path": "/ready", "status": 503, "duration_ms": 443.165, "error_type": "integration", "reason": "notification_service_unavailable"}
+{"timestamp": "2026-12-24T21:48:45.844077+00:00", "level": "ERROR", "service": "predict", "event": "prediction_failed", "request_id": "9e37f476-b279-478f-b5ec-3810ca038d35", "status_code": 503, "error_type": "system", "reason": "prediction_failed"}
+{"timestamp": "2026-12-24T21:48:45.844077+00:00", "level": "ERROR", "service": "predict", "event": "request_finished", "request_id": "9e37f476-b279-478f-b5ec-3810ca038d35", "method": "POST", "path": "/predict", "status": 503, "duration_ms": 501.554, "error_type": "integration", "reason": "notification_service_unavailable"}
+{"timestamp": "2026-12-24T21:48:48.648852+00:00", "level": "INFO", "service": "predict", "event": "request_finished", "request_id": "f2ac97ab-fcee-442e-93a3-53d10abdf680", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 5.226}
