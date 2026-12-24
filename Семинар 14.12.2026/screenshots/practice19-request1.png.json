@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice19-20261225-015305/practice19-request1.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice19-20261225-015305/practice19-request1.html",
+  "page_title": "Практика 19 · первое сообщение",
+  "started_at": "2026-12-25T01:55:16.872555+03:00",
+  "finished_at": "2026-12-25T01:55:17.392443+03:00",
+  "width": 1440,
+  "height": 1639,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice19-request1.png",
+  "png_sha256": "cb808b1727dec1a00e47758abcaacce5ac62bf1119e4e5d9b288e85009a13b70",
+  "provenance_before": {
+    "head_sha": "3e00902c7040233c6cbd1377431c696120d58d23",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "3e00902c7040233c6cbd1377431c696120d58d23",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "3e00902c7040233c6cbd1377431c696120d58d23",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice19-20261225-015305/practice19-request1.html",
+  "html_sha256": "65ca3becd2ba64269c0deb7965ad4ea712ada16b2e781b69477b100d1959d5eb",
+  "labels": [
+    "Готовность HTTP",
+    "До отправки",
+    "Запрос 1",
+    "Файлы после запроса 1"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

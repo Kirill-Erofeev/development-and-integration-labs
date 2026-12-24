@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 19 · первое сообщение</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 19 · первое сообщение</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T01:53:06.223186+03:00 — 2026-12-25T01:54:10.963942+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 4 из 17</div><section><h2>Готовность HTTP</h2><pre>&gt; curl.exe -fsS --max-time 12 --retry 5 --retry-connrefused -w &quot; HTTP %{http_code}&quot; http://127.0.0.1:18091/ready
+Код завершения: 0; ожидаемый: 0; длительность: 0.109 с
+
+stdout:
+{&quot;status&quot;:&quot;ready&quot;} HTTP 200</pre></section><section><h2>До отправки</h2><pre>&gt; docker exec ri-tf-notify python -c &quot;from pathlib import Path; files=list(Path(&#x27;/app/var/messages&#x27;).glob(&#x27;*.txt&#x27;)); print(&#x27;files:&#x27;,len(files),*[p.name for p in files])&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.75 с
+
+stdout:
+files: 0
+</pre></section><section><h2>Запрос 1</h2><pre>&gt; py -3.11 -B -c &quot;import httpx; body={&#x27;message_id&#x27;:&#x27;543940f2-8628-43a1-a14c-1a97e55c70a2&#x27;,&#x27;text&#x27;:&#x27;Terraform 19&#x27;}; r=httpx.post(&#x27;http://127.0.0.1:18091/notifications&#x27;,json=body,trust_env=False); print(&#x27;POST&#x27;,r.url,body); print(r.status_code,r.json()); assert r.status_code==201&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 1.625 с
+
+stdout:
+POST http://127.0.0.1:18091/notifications {&#x27;message_id&#x27;: &#x27;543940f2-8628-43a1-a14c-1a97e55c70a2&#x27;, &#x27;text&#x27;: &#x27;Terraform 19&#x27;}
+201 {&#x27;status&#x27;: &#x27;created&#x27;, &#x27;filename&#x27;: &#x27;543940f2-8628-43a1-a14c-1a97e55c70a2.txt&#x27;, &#x27;message_id&#x27;: &#x27;543940f2-8628-43a1-a14c-1a97e55c70a2&#x27;}
+</pre></section><section><h2>Файлы после запроса 1</h2><pre>&gt; docker exec ri-tf-notify python -c &quot;from pathlib import Path; files=list(Path(&#x27;/app/var/messages&#x27;).glob(&#x27;*.txt&#x27;)); print(&#x27;files:&#x27;,len(files),*[p.name for p in files])&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.39 с
+
+stdout:
+files: 1 543940f2-8628-43a1-a14c-1a97e55c70a2.txt
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

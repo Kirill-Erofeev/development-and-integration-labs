@@ -1,0 +1,349 @@
+
+=== 1: Файлы конфигурации ===
+py -3.11 -B -c "from pathlib import Path; p=Path('terraform-lab'); print(*[x.name+'\n'+x.read_text() for x in sorted(p.glob('*.tf'))],sep='\n')"
+--- stdout ---
+main.tf
+resource "docker_network" "project" {
+  name = var.network_name
+}
+
+resource "docker_volume" "notify_data" {
+  name = "ri-tf-notify-data"
+}
+
+resource "docker_container" "notify" {
+  name  = "ri-tf-notify"
+  image = var.notify_image
+
+  env = [
+    "NOTIFICATION_STORAGE_MODE=normal",
+    "NOTIFICATION_DATA_DIR=/app/var",
+  ]
+
+  ports {
+    internal = 8001
+    external = 18091
+    ip       = "127.0.0.1"
+  }
+
+  networks_advanced {
+    name = docker_network.project.name
+  }
+
+  volumes {
+    volume_name    = docker_volume.notify_data.name
+    container_path = "/app/var"
+  }
+}
+
+outputs.tf
+output "network_name" {
+  value = docker_network.project.name
+}
+
+variables.tf
+variable "network_name" {
+  description = "Имя учебной сети Docker"
+  type        = string
+  default     = "ri-terraform-lab"
+}
+
+variable "notify_image" {
+  description = "Полный локальный ID образа ri-notify:tf19"
+  type        = string
+
+  validation {
+    condition     = can(regex("^sha256:[0-9a-f]{64}$", var.notify_image))
+    error_message = "Укажите полный идентификатор sha256 из docker image inspect."
+  }
+}
+
+versions.tf
+terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "= 4.2.0"
+    }
+  }
+}
+
+provider "docker" {
+  host = "npipe:////.//pipe//docker_engine"
+}
+
+
+--- stderr ---
+
+
+=== 2: Образ уведомлений ===
+py -3.11 -B -c "import os,subprocess; subprocess.run(['docker','build','--progress=plain','-t','ri-notify:tf19','.'],cwd=os.environ['CHECK_NOTIFY_REPO'],check=True)"
+--- stdout ---
+
+--- stderr ---
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 486B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 96B 0.0s done
+#3 DONE 0.1s
+
+#4 [1/5] FROM docker.io/library/python:3.11-slim
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 200B done
+#5 DONE 0.0s
+
+#6 [4/5] RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt
+#6 CACHED
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt ./
+#8 CACHED
+
+#9 [5/5] COPY app ./app
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 writing image sha256:7d40fea26986b964490603498f3767a18d82954aabf533ec1c0e8dc40f655eaa 0.0s done
+#10 naming to docker.io/library/ri-notify:tf19
+#10 naming to docker.io/library/ri-notify:tf19 0.0s done
+#10 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/ybgbq8mcoczmh555a6wh2s196
+
+
+=== 3: Локальные образы ===
+docker image inspect --format "{{.RepoTags}} {{.Id}}" ri-notify:tf19
+--- stdout ---
+[ri-notify:p14 ri-notify:p15 ri-notify:p16 ri-notify:tf19] sha256:7d40fea26986b964490603498f3767a18d82954aabf533ec1c0e8dc40f655eaa
+
+--- stderr ---
+
+
+=== 4: Форматирование ===
+cmd.exe /d /c terraform -chdir=terraform-lab fmt -check
+--- stdout ---
+
+--- stderr ---
+
+
+=== 5: Валидация ===
+cmd.exe /d /c terraform -chdir=terraform-lab validate -no-color
+--- stdout ---
+Success! The configuration is valid.
+
+
+--- stderr ---
+
+
+=== 6: План изменений ===
+cmd.exe /d /c terraform -chdir=terraform-lab plan -out=p19.tfplan -no-color -input=false -var=notify_image=sha256:7d40fea26986b964490603498f3767a18d82954aabf533ec1c0e8dc40f655eaa
+--- stdout ---
+docker_network.project: Refreshing state... [id=c36c8bcaa58bf331d4625d81fa56899d075806d09da971d4b10d89a9e3fe64c3]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_container.notify will be created
+  + resource "docker_container" "notify" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "NOTIFICATION_DATA_DIR=/app/var",
+          + "NOTIFICATION_STORAGE_MODE=normal",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = "sha256:7d40fea26986b964490603498f3767a18d82954aabf533ec1c0e8dc40f655eaa"
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "ri-tf-notify"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + platform                                    = (known after apply)
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "no"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels (known after apply)
+
+      + networks_advanced {
+          + aliases        = []
+          + driver_opts    = []
+          + link_local_ips = []
+          + name           = "ri-terraform-lab"
+            # (3 unchanged attributes hidden)
+        }
+
+      + ports {
+          + external = 18091
+          + internal = 8001
+          + ip       = "127.0.0.1"
+          + protocol = "tcp"
+        }
+
+      + volumes {
+          + container_path  = "/app/var"
+          + volume_name     = "ri-tf-notify-data"
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_volume.notify_data will be created
+  + resource "docker_volume" "notify_data" {
+      + driver     = (known after apply)
+      + id         = (known after apply)
+      + mountpoint = (known after apply)
+      + name       = "ri-tf-notify-data"
+    }
+
+Plan: 2 to add, 0 to change, 0 to destroy.
+
+--- stderr ---
+
+
+=== 7: Применение проверенного плана ===
+cmd.exe /d /c terraform -chdir=terraform-lab apply -no-color -input=false p19.tfplan
+--- stdout ---
+docker_volume.notify_data: Creating...
+docker_volume.notify_data: Creation complete after 1s [id=ri-tf-notify-data]
+docker_container.notify: Creating...
+docker_container.notify: Still creating... [10s elapsed]
+docker_container.notify: Still creating... [20s elapsed]
+docker_container.notify: Still creating... [30s elapsed]
+docker_container.notify: Creation complete after 33s [id=3c9c64c66aef8a0058a4b92f24c9f25b1e74286331cb822bd2a50500e9406dea]
+
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+network_name = "ri-terraform-lab"
+
+--- stderr ---
+
+
+=== 8: Выходные параметры ===
+cmd.exe /d /c terraform -chdir=terraform-lab output -no-color
+--- stdout ---
+network_name = "ri-terraform-lab"
+
+--- stderr ---
+
+
+=== 9: Сеть проекта ===
+docker network ls --filter name=ri-terraform-lab
+--- stdout ---
+NETWORK ID     NAME               DRIVER    SCOPE
+c36c8bcaa58b   ri-terraform-lab   bridge    local
+
+--- stderr ---
+
+
+=== 10: Контейнер уведомлений ===
+docker ps --filter name=ri-tf-notify --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+--- stdout ---
+NAMES          STATUS          PORTS
+ri-tf-notify   Up 34 seconds   127.0.0.1:18091->8001/tcp
+
+--- stderr ---
+
+
+=== 11: Повторный план ===
+cmd.exe /d /c terraform -chdir=terraform-lab plan -input=false -detailed-exitcode -no-color -var=notify_image=sha256:7d40fea26986b964490603498f3767a18d82954aabf533ec1c0e8dc40f655eaa
+--- stdout ---
+docker_volume.notify_data: Refreshing state... [id=ri-tf-notify-data]
+docker_network.project: Refreshing state... [id=c36c8bcaa58bf331d4625d81fa56899d075806d09da971d4b10d89a9e3fe64c3]
+docker_container.notify: Refreshing state... [id=3c9c64c66aef8a0058a4b92f24c9f25b1e74286331cb822bd2a50500e9406dea]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+
+--- stderr ---
+
+
+=== 12: Готовность HTTP ===
+curl.exe -fsS --max-time 12 --retry 5 --retry-connrefused -w " HTTP %{http_code}" http://127.0.0.1:18091/ready
+--- stdout ---
+{"status":"ready"} HTTP 200
+--- stderr ---
+
+
+=== 13: До отправки ===
+docker exec ri-tf-notify python -c "from pathlib import Path; files=list(Path('/app/var/messages').glob('*.txt')); print('files:',len(files),*[p.name for p in files])"
+--- stdout ---
+files: 0
+
+--- stderr ---
+
+
+=== 14: Запрос 1 ===
+py -3.11 -B -c "import httpx; body={'message_id':'543940f2-8628-43a1-a14c-1a97e55c70a2','text':'Terraform 19'}; r=httpx.post('http://127.0.0.1:18091/notifications',json=body,trust_env=False); print('POST',r.url,body); print(r.status_code,r.json()); assert r.status_code==201"
+--- stdout ---
+POST http://127.0.0.1:18091/notifications {'message_id': '543940f2-8628-43a1-a14c-1a97e55c70a2', 'text': 'Terraform 19'}
+201 {'status': 'created', 'filename': '543940f2-8628-43a1-a14c-1a97e55c70a2.txt', 'message_id': '543940f2-8628-43a1-a14c-1a97e55c70a2'}
+
+--- stderr ---
+
+
+=== 15: Файлы после запроса 1 ===
+docker exec ri-tf-notify python -c "from pathlib import Path; files=list(Path('/app/var/messages').glob('*.txt')); print('files:',len(files),*[p.name for p in files])"
+--- stdout ---
+files: 1 543940f2-8628-43a1-a14c-1a97e55c70a2.txt
+
+--- stderr ---
+
+
+=== 16: Запрос 2 ===
+py -3.11 -B -c "import httpx; body={'message_id':'543940f2-8628-43a1-a14c-1a97e55c70a2','text':'Terraform 19'}; r=httpx.post('http://127.0.0.1:18091/notifications',json=body,trust_env=False); print('POST',r.url,body); print(r.status_code,r.json()); assert r.status_code==200"
+--- stdout ---
+POST http://127.0.0.1:18091/notifications {'message_id': '543940f2-8628-43a1-a14c-1a97e55c70a2', 'text': 'Terraform 19'}
+200 {'status': 'duplicate', 'filename': '543940f2-8628-43a1-a14c-1a97e55c70a2.txt', 'message_id': '543940f2-8628-43a1-a14c-1a97e55c70a2'}
+
+--- stderr ---
+
+
+=== 17: Файлы после запроса 2 ===
+docker exec ri-tf-notify python -c "from pathlib import Path; files=list(Path('/app/var/messages').glob('*.txt')); print('files:',len(files),*[p.name for p in files])"
+--- stdout ---
+files: 1 543940f2-8628-43a1-a14c-1a97e55c70a2.txt
+
+--- stderr ---
+

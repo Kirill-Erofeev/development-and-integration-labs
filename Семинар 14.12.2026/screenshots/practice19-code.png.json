@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice19-20261225-015305/practice19-code.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice19-20261225-015305/practice19-code.html",
+  "page_title": "Практика 19 · описание инфраструктуры",
+  "started_at": "2026-12-25T01:54:14.443088+03:00",
+  "finished_at": "2026-12-25T01:55:12.073814+03:00",
+  "width": 1440,
+  "height": 2725,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice19-code.png",
+  "png_sha256": "cf65b886b1ef8c96505a7327d375e59a6f898aac063a832979e62b3fb8efe4b8",
+  "provenance_before": {
+    "head_sha": "3e00902c7040233c6cbd1377431c696120d58d23",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "3e00902c7040233c6cbd1377431c696120d58d23",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "3e00902c7040233c6cbd1377431c696120d58d23",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice19-20261225-015305/practice19-code.html",
+  "html_sha256": "8f7e1096f5a0d5047b812d4fbf24cbb370576a76c305569a6828f2bfbf1f7088",
+  "labels": [
+    "Файлы конфигурации"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
