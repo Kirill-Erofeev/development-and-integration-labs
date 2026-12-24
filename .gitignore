@@ -23,3 +23,8 @@ Thumbs.db
 /Зачёт 09.10.2026/Зачёт_мод_5.zip
 ~$*.docx
 /var/
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan

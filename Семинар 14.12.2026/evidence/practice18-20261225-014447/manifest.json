@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "title": "Сеть Docker в Terraform",
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+  "started_at": "2026-12-25T01:44:47.997867+03:00",
+  "finished_at": "2026-12-25T01:45:42.396783+03:00",
+  "status": "succeeded",
+  "log_file": "commands.log",
+  "commands": [
+    {
+      "sequence": 1,
+      "label": "Файлы конфигурации",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-c",
+        "from pathlib import Path; p=Path('terraform-lab'); print(*[x.name+'\\n'+x.read_text() for x in sorted(p.glob('*.tf'))],sep='\\n')"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:44:48.322191+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:44:48.551995+03:00",
+      "duration_seconds": 0.234,
+      "provenance_after": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "730732ced282205c09eab59661f19a7c38b65747",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 208,
+        "length": 543,
+        "sha256": "3b528909aed88c680c1d41dfaa3deb1cf13d7b902ac890e3f3a3eb622b2b74ed",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 767,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 2,
+      "label": "Версия Terraform",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "terraform",
+        "-chdir=terraform-lab",
+        "version"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:44:49.118654+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:44:49.471451+03:00",
+      "duration_seconds": 0.359,
+      "provenance_after": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "730732ced282205c09eab59661f19a7c38b65747",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 871,
+        "length": 94,
+        "sha256": "b43f49d5a35443dccd5b503cd66ba44d4e4e7b6f12df1bad9695d876532e8b41",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 981,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 3,
+      "label": "Инициализация",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "terraform",
+        "-chdir=terraform-lab",
+        "init",
+        "-no-color",
+        "-input=false",
+        "-lockfile=readonly"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:44:50.338974+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:44:52.330764+03:00",
+      "duration_seconds": 2.0,
+      "provenance_after": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "730732ced282205c09eab59661f19a7c38b65747",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 1128,
+        "length": 241,
+        "sha256": "ecdfcc1c69e83c03fb388cb1b5081e92d1e9ae9d2bff01e63975b7d546aa436d",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 1385,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 4,
+      "label": "Форматирование",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "terraform",
+        "-chdir=terraform-lab",
+        "fmt",
+        "-check"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:44:52.929638+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:44:53.199017+03:00",
+      "duration_seconds": 0.282,
+      "provenance_after": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "730732ced282205c09eab59661f19a7c38b65747",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 1498,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 1514,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 5,
+      "label": "Валидация",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "terraform",
+        "-chdir=terraform-lab",
+        "validate",
+        "-no-color"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:44:53.754421+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:44:54.808658+03:00",
+      "duration_seconds": 1.062,
+      "provenance_after": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "730732ced282205c09eab59661f19a7c38b65747",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 1625,
+        "length": 38,
+        "sha256": "f7997225125835fdd14060ac776d273f394b874f9a481b9e2122c83dc8adc5c1",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 1679,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 6,
+      "label": "План изменений",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "terraform",
+        "-chdir=terraform-lab",
+        "plan",
+        "-out=p18.tfplan",
+        "-no-color",
+        "-input=false"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:44:55.354416+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:44:58.101785+03:00",
+      "duration_seconds": 2.75,
+      "provenance_after": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "730732ced282205c09eab59661f19a7c38b65747",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 1824,
+        "length": 717,
+        "sha256": "fe312bc6eff31ccfc6c6f305351eb474b7ad610fbc11339e22afd5739c8826ff",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 2557,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 7,
+      "label": "Применение проверенного плана",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "terraform",
+        "-chdir=terraform-lab",
+        "apply",
+        "-no-color",
+        "-input=false",
+        "p18.tfplan"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:45:00.769861+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:45:33.271786+03:00",
+      "duration_seconds": 32.5,
+      "provenance_after": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "730732ced282205c09eab59661f19a7c38b65747",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 2727,
+        "length": 432,
+        "sha256": "96c47a88e856389f823e21c048add6360eb68d55c8cfaa6557f5bfc854248dce",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 3175,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 8,
+      "label": "Выходные параметры",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "terraform",
+        "-chdir=terraform-lab",
+        "output",
+        "-no-color"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:45:34.157570+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:45:35.335932+03:00",
+      "duration_seconds": 1.172,
+      "provenance_after": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "730732ced282205c09eab59661f19a7c38b65747",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 3301,
+        "length": 34,
+        "sha256": "62173a547971554339b84dc80ae50bee2ac53cf02e55bb6f0003cb3338d23e04",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 3351,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 9,
+      "label": "Сеть проекта",
+      "argv": [
+        "docker",
+        "network",
+        "ls",
+        "--filter",
+        "name=ri-terraform-lab"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:45:35.895277+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:45:36.110275+03:00",
+      "duration_seconds": 0.219,
+      "provenance_after": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "730732ced282205c09eab59661f19a7c38b65747",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 3452,
+        "length": 100,
+        "sha256": "6ecb990cad6a669852f77a30b966e145db54408804489c46acf6f82cb64714c9",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 3568,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 10,
+      "label": "Повторный план",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "terraform",
+        "-chdir=terraform-lab",
+        "plan",
+        "-input=false",
+        "-detailed-exitcode",
+        "-no-color"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T01:45:36.904984+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T01:45:42.006505+03:00",
+      "duration_seconds": 5.094,
+      "provenance_after": {
+        "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "730732ced282205c09eab59661f19a7c38b65747",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 3717,
+        "length": 302,
+        "sha256": "ad2f9867f6ae2fafc458b191b273346b6cb1c3d4f7172b759b110512d5694b1b",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 4035,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    }
+  ]
+}

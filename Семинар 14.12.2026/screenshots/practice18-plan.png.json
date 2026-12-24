@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice18-20261225-014447/practice18-plan.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice18-20261225-014447/practice18-plan.html",
+  "page_title": "Практика 18 · план до применения",
+  "started_at": "2026-12-25T01:47:50.747571+03:00",
+  "finished_at": "2026-12-25T01:47:51.319276+03:00",
+  "width": 1440,
+  "height": 1341,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice18-plan.png",
+  "png_sha256": "cb49dd57906485dc70d32a2a08177cbf0b885b5e3f18868bdcade285f7785eed",
+  "provenance_before": {
+    "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "730732ced282205c09eab59661f19a7c38b65747",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice18-20261225-014447/practice18-plan.html",
+  "html_sha256": "4237f33ee56cca9cf40da10d81faca2e1f535c44ad9c61de508328883496e362",
+  "labels": [
+    "План изменений"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": 22
+}

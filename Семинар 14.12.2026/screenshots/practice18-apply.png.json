@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice18-20261225-014447/practice18-apply.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice18-20261225-014447/practice18-apply.html",
+  "page_title": "Практика 18 · применение и ресурсы Docker",
+  "started_at": "2026-12-25T01:47:51.653539+03:00",
+  "finished_at": "2026-12-25T01:47:52.093595+03:00",
+  "width": 1440,
+  "height": 1530,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice18-apply.png",
+  "png_sha256": "cab831fb784b40512569c9181e8f6905a37b1748b4883ba05fe9318e6fe53c54",
+  "provenance_before": {
+    "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "730732ced282205c09eab59661f19a7c38b65747",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice18-20261225-014447/practice18-apply.html",
+  "html_sha256": "9dc150697d0a2e08b6bceb61e756de000d07a876d26d0158c4bbf23bfe53d6f9",
+  "labels": [
+    "Применение проверенного плана",
+    "Выходные параметры",
+    "Сеть проекта"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": 15
+}
