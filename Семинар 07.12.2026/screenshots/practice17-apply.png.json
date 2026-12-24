@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2007.12.2026/evidence/practice17-20261225-014055/practice17-apply.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2007.12.2026/evidence/practice17-20261225-014055/practice17-apply.html",
+  "page_title": "Практика 17 · применение манифестов и готовность",
+  "started_at": "2026-12-25T01:41:46.558256+03:00",
+  "finished_at": "2026-12-25T01:41:47.115345+03:00",
+  "width": 1440,
+  "height": 2080,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice17-apply.png",
+  "png_sha256": "a4285a610a5c09e24eeb0735d71464e47af060291a7ca711705c0b56b517be08",
+  "provenance_before": {
+    "head_sha": "93e655038fc31c266623c5fc2a016fd4a4ba357d",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "93e655038fc31c266623c5fc2a016fd4a4ba357d",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "93e655038fc31c266623c5fc2a016fd4a4ba357d",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice17-20261225-014055/practice17-apply.html",
+  "html_sha256": "8430612c670f25e64331dcb4f51c79a97eb81937b1675f1e9d398775132b014d",
+  "labels": [
+    "Сборка манифестов",
+    "Применение ресурсов",
+    "Готовность notify",
+    "Готовность predict"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": 9
+}

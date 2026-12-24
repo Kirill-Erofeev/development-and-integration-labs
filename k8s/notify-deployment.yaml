@@ -4,6 +4,8 @@ metadata:
   name: ri-notify
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: ri-notify
@@ -24,3 +26,25 @@ spec:
               value: "normal"
             - name: NOTIFICATION_DATA_DIR
               value: "/app/var"
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8001
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          volumeMounts:
+            - name: messages
+              mountPath: /app/var
+      volumes:
+        - name: messages
+          persistentVolumeClaim:
+            claimName: ri-notify-data

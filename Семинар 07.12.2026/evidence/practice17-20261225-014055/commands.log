@@ -1,0 +1,417 @@
+
+=== 1: Доступные классы хранения ===
+kubectl get storageclass
+--- stdout ---
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  33m
+
+--- stderr ---
+
+
+=== 2: Состояние до обновления ===
+kubectl -n ri-p16 get pods,svc
+--- stdout ---
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/ri-notify-b56695f5c-7glk5     1/1     Running   0          2m58s
+pod/ri-predict-85d99f89f4-mjkv9   1/1     Running   0          2m58s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/ri-notify    ClusterIP   10.96.114.15    <none>        8001/TCP   3m17s
+service/ri-predict   ClusterIP   10.96.235.121   <none>        8000/TCP   3m17s
+
+--- stderr ---
+
+
+=== 3: Сборка манифестов ===
+kubectl kustomize k8s
+--- stdout ---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ri-p16
+---
+apiVersion: v1
+data:
+  LOG_LEVEL: INFO
+  NOTIFICATION_URL: http://ri-notify:8001
+kind: ConfigMap
+metadata:
+  name: ri-predict-config
+  namespace: ri-p16
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ri-notify
+  namespace: ri-p16
+spec:
+  ports:
+  - name: http
+    port: 8001
+    targetPort: 8001
+  selector:
+    app: ri-notify
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ri-predict
+  namespace: ri-p16
+spec:
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000
+  selector:
+    app: ri-predict
+  type: ClusterIP
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ri-notify-data
+  namespace: ri-p16
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ri-notify
+  namespace: ri-p16
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ri-notify
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: ri-notify
+    spec:
+      containers:
+      - env:
+        - name: NOTIFICATION_STORAGE_MODE
+          value: normal
+        - name: NOTIFICATION_DATA_DIR
+          value: /app/var
+        image: ri-notify:p16
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: 8001
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 2
+        name: notify
+        ports:
+        - containerPort: 8001
+          name: http
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /ready
+            port: 8001
+          periodSeconds: 5
+          timeoutSeconds: 2
+        volumeMounts:
+        - mountPath: /app/var
+          name: messages
+      volumes:
+      - name: messages
+        persistentVolumeClaim:
+          claimName: ri-notify-data
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ri-predict
+  namespace: ri-p16
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ri-predict
+  template:
+    metadata:
+      labels:
+        app: ri-predict
+    spec:
+      containers:
+      - envFrom:
+        - configMapRef:
+            name: ri-predict-config
+        image: ri-predict:p16
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 2
+        name: predict
+        ports:
+        - containerPort: 8000
+          name: http
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /ready
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 2
+        startupProbe:
+          failureThreshold: 24
+          httpGet:
+            path: /health
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 2
+
+--- stderr ---
+
+
+=== 4: Применение ресурсов ===
+kubectl apply -k k8s
+--- stdout ---
+namespace/ri-p16 unchanged
+configmap/ri-predict-config created
+service/ri-notify unchanged
+service/ri-predict unchanged
+persistentvolumeclaim/ri-notify-data created
+deployment.apps/ri-notify configured
+deployment.apps/ri-predict configured
+
+--- stderr ---
+
+
+=== 5: Готовность notify ===
+kubectl -n ri-p16 rollout status deployment/ri-notify --timeout=240s
+--- stdout ---
+Waiting for deployment "ri-notify" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "ri-notify" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "ri-notify" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "ri-notify" rollout to finish: 0 of 1 updated replicas are available...
+deployment "ri-notify" successfully rolled out
+
+--- stderr ---
+
+
+=== 6: Готовность predict ===
+kubectl -n ri-p16 rollout status deployment/ri-predict --timeout=240s
+--- stdout ---
+Waiting for deployment "ri-predict" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "ri-predict" rollout to finish: 1 old replicas are pending termination...
+deployment "ri-predict" successfully rolled out
+
+--- stderr ---
+
+
+=== 7: Объекты пространства имён ===
+kubectl -n ri-p16 get deployments,pods,services
+--- stdout ---
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/ri-notify    1/1     1            1           3m36s
+deployment.apps/ri-predict   1/1     1            1           3m36s
+
+NAME                              READY   STATUS        RESTARTS   AGE
+pod/ri-notify-77759b5666-2wl5z    1/1     Running       0          13s
+pod/ri-predict-849597dc6d-4p4zd   1/1     Running       0          17s
+pod/ri-predict-85d99f89f4-mjkv9   1/1     Terminating   0          3m17s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/ri-notify    ClusterIP   10.96.114.15    <none>        8001/TCP   3m36s
+service/ri-predict   ClusterIP   10.96.235.121   <none>        8000/TCP   3m36s
+
+--- stderr ---
+
+
+=== 8: Адрес сервиса уведомлений ===
+kubectl -n ri-p16 exec deployment/ri-predict -- printenv NOTIFICATION_URL
+--- stdout ---
+http://ri-notify:8001
+
+--- stderr ---
+
+
+=== 9: Том и готовность Pod ===
+kubectl -n ri-p16 get pvc,pods
+--- stdout ---
+NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/ri-notify-data   Bound    pvc-6a16dadc-4b25-48e7-b2e5-00dafe645dc0   1Gi        RWO            standard       <unset>                 19s
+
+NAME                              READY   STATUS        RESTARTS   AGE
+pod/ri-notify-77759b5666-2wl5z    1/1     Running       0          15s
+pod/ri-predict-849597dc6d-4p4zd   1/1     Running       0          19s
+pod/ri-predict-85d99f89f4-mjkv9   1/1     Terminating   0          3m19s
+
+--- stderr ---
+
+
+=== 10: Настройки ===
+kubectl -n ri-p16 get configmaps -o custom-columns=NAME:.metadata.name,URL:.data.NOTIFICATION_URL,LEVEL:.data.LOG_LEVEL
+--- stdout ---
+NAME                URL                     LEVEL
+kube-root-ca.crt    <none>                  <none>
+ri-predict-config   http://ri-notify:8001   INFO
+
+--- stderr ---
+
+
+=== 11: Пробы ===
+kubectl -n ri-p16 get deployments -o custom-columns=NAME:.metadata.name,READY:.spec.template.spec.containers[0].readinessProbe.httpGet.path,LIVE:.spec.template.spec.containers[0].livenessProbe.httpGet.path
+--- stdout ---
+NAME         READY    LIVE
+ri-notify    /ready   /health
+ri-predict   /ready   /health
+
+--- stderr ---
+
+
+=== 12: Готовность HTTP ri-notify 1 ===
+curl.exe -fsS --max-time 10 -w " HTTP %{http_code}" http://127.0.0.1:18081/ready
+--- stdout ---
+{"status":"ready"} HTTP 200
+--- stderr ---
+
+
+=== 13: Pod уведомлений 1 ===
+kubectl -n ri-p16 get pods -l app=ri-notify
+--- stdout ---
+NAME                         READY   STATUS    RESTARTS   AGE
+ri-notify-77759b5666-2wl5z   1/1     Running   0          19s
+
+--- stderr ---
+
+
+=== 14: Уведомление 1 ===
+py -3.11 -B -c "import httpx; data={'message_id': '616a9fdc-a854-44f2-bf0f-7c20bac608b0', 'text': 'practice-17'}; r=httpx.post('http://127.0.0.1:18081/notifications',json=data,trust_env=False,timeout=15); print('POST',r.url,data); print(r.status_code,r.json()); assert r.status_code==201 and r.json()['status']=='created'"
+--- stdout ---
+POST http://127.0.0.1:18081/notifications {'message_id': '616a9fdc-a854-44f2-bf0f-7c20bac608b0', 'text': 'practice-17'}
+201 {'status': 'created', 'filename': '616a9fdc-a854-44f2-bf0f-7c20bac608b0.txt', 'message_id': '616a9fdc-a854-44f2-bf0f-7c20bac608b0'}
+
+--- stderr ---
+
+
+=== 15: После запроса 1 ===
+kubectl -n ri-p16 exec deployment/ri-notify -- python -c "from pathlib import Path; files=sorted(p.name for p in Path('/app/var/messages').glob('*.txt')); print('files:',len(files),*files,sep='\n')"
+--- stdout ---
+files:
+1
+616a9fdc-a854-44f2-bf0f-7c20bac608b0.txt
+
+--- stderr ---
+
+
+=== 16: Проверка реестра 1 ===
+kubectl -n ri-p16 exec deployment/ri-notify -- python -c "from pathlib import Path; k='616a9fdc-a854-44f2-bf0f-7c20bac608b0'; assert k in Path('/app/var/processed_ids.json').read_text(); print('processed_ids.json:',k,'OK')"
+--- stdout ---
+processed_ids.json: 616a9fdc-a854-44f2-bf0f-7c20bac608b0 OK
+
+--- stderr ---
+
+
+=== 17: До перезапуска ===
+kubectl -n ri-p16 get pods -l app=ri-notify -o name
+--- stdout ---
+pod/ri-notify-77759b5666-2wl5z
+
+--- stderr ---
+
+
+=== 18: Замена Pod ===
+kubectl -n ri-p16 rollout restart deployment/ri-notify
+--- stdout ---
+deployment.apps/ri-notify restarted
+
+--- stderr ---
+
+
+=== 19: Готовность notify после перезапуска ===
+kubectl -n ri-p16 rollout status deployment/ri-notify --timeout=240s
+--- stdout ---
+Waiting for deployment "ri-notify" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "ri-notify" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "ri-notify" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "ri-notify" rollout to finish: 0 of 1 updated replicas are available...
+deployment "ri-notify" successfully rolled out
+
+--- stderr ---
+
+
+=== 20: После перезапуска ===
+kubectl -n ri-p16 get pvc,pods
+--- stdout ---
+NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/ri-notify-data   Bound    pvc-6a16dadc-4b25-48e7-b2e5-00dafe645dc0   1Gi        RWO            standard       <unset>                 38s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/ri-notify-7f6d5bdc67-f2z9k    1/1     Running   0          9s
+pod/ri-predict-849597dc6d-4p4zd   1/1     Running   0          38s
+
+--- stderr ---
+
+
+=== 21: Файлы до повтора ===
+kubectl -n ri-p16 exec deployment/ri-notify -- python -c "from pathlib import Path; files=sorted(p.name for p in Path('/app/var/messages').glob('*.txt')); print('files:',len(files),*files,sep='\n')"
+--- stdout ---
+files:
+1
+616a9fdc-a854-44f2-bf0f-7c20bac608b0.txt
+
+--- stderr ---
+
+
+=== 22: Готовность HTTP ri-notify 2 ===
+curl.exe -fsS --max-time 10 -w " HTTP %{http_code}" http://127.0.0.1:18081/ready
+--- stdout ---
+{"status":"ready"} HTTP 200
+--- stderr ---
+
+
+=== 23: Pod уведомлений 2 ===
+kubectl -n ri-p16 get pods -l app=ri-notify
+--- stdout ---
+NAME                         READY   STATUS    RESTARTS   AGE
+ri-notify-7f6d5bdc67-f2z9k   1/1     Running   0          12s
+
+--- stderr ---
+
+
+=== 24: Уведомление 2 ===
+py -3.11 -B -c "import httpx; data={'message_id': '616a9fdc-a854-44f2-bf0f-7c20bac608b0', 'text': 'practice-17'}; r=httpx.post('http://127.0.0.1:18081/notifications',json=data,trust_env=False,timeout=15); print('POST',r.url,data); print(r.status_code,r.json()); assert r.status_code==200 and r.json()['status']=='duplicate'"
+--- stdout ---
+POST http://127.0.0.1:18081/notifications {'message_id': '616a9fdc-a854-44f2-bf0f-7c20bac608b0', 'text': 'practice-17'}
+200 {'status': 'duplicate', 'filename': '616a9fdc-a854-44f2-bf0f-7c20bac608b0.txt', 'message_id': '616a9fdc-a854-44f2-bf0f-7c20bac608b0'}
+
+--- stderr ---
+
+
+=== 25: После запроса 2 ===
+kubectl -n ri-p16 exec deployment/ri-notify -- python -c "from pathlib import Path; files=sorted(p.name for p in Path('/app/var/messages').glob('*.txt')); print('files:',len(files),*files,sep='\n')"
+--- stdout ---
+files:
+1
+616a9fdc-a854-44f2-bf0f-7c20bac608b0.txt
+
+--- stderr ---
+
+
+=== 26: Проверка реестра 2 ===
+kubectl -n ri-p16 exec deployment/ri-notify -- python -c "from pathlib import Path; k='616a9fdc-a854-44f2-bf0f-7c20bac608b0'; assert k in Path('/app/var/processed_ids.json').read_text(); print('processed_ids.json:',k,'OK')"
+--- stdout ---
+processed_ids.json: 616a9fdc-a854-44f2-bf0f-7c20bac608b0 OK
+
+--- stderr ---
+
