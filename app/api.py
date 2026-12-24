@@ -17,6 +17,7 @@ from src.request_id import (
     resolve_request_id,
 )
 
+from .prediction import predict_and_notify
 from .schemas import (
     HealthResponse, ModelInfoErrorResponse, ModelInfoResponse,
     PredictErrorResponse, PredictRequest, PredictResponse,
@@ -36,6 +37,8 @@ def create_app(model_path: Path | None = None) -> FastAPI:
         if model_path is not None
         else Path(os.environ.get("ML_MODEL_PATH") or DEFAULT_MODEL_PATH)
     )
+
+    notification_dir = Path(os.environ.get("NOTIFICATIONS_DIR") or PROJECT_ROOT / "var" / "notifications")
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
@@ -149,7 +152,7 @@ def create_app(model_path: Path | None = None) -> FastAPI:
             raise HTTPException(status_code=503, detail="Модель не готова к предсказанию")
         features = [[getattr(payload, column) for column in FEATURE_COLUMNS]]
         try:
-            result = service.predict(features)[0]
+            result = predict_and_notify(service, features, request.state.request_id, notification_dir)
             response = PredictResponse(
                 class_id=result["predicted_class"],
                 class_name=result["predicted_name"],

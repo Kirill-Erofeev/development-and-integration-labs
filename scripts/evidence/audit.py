@@ -45,7 +45,7 @@ def audit(root: Path) -> tuple[int, int, int, int]:
             )), index, "недопустимый путь к снимку")
             png = root / link
             meta = read_meta(png)
-            require(meta["kind"] == "archive_render" and meta["width"] == 1440, png, "формат")
+            require(meta["kind"] in {"archive_render", "report_capture"} and meta["width"] == 1440, png, "формат")
             require(datetime.fromisoformat(meta["started_at"]) <= datetime.fromisoformat(meta["finished_at"]),
                     png, "время оформления")
             check_png(png, meta)

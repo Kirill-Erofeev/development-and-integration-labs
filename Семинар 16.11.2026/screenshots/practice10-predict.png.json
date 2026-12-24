@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2016.11.2026/evidence/practice10-20261224-225452/practice10-predict.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2016.11.2026/evidence/practice10-20261224-225452/practice10-predict.html",
+  "page_title": "Практика 10 · запуск API и успешное предсказание",
+  "started_at": "2026-12-24T22:55:29.868832+03:00",
+  "finished_at": "2026-12-24T22:55:30.224907+03:00",
+  "width": 1440,
+  "height": 1156,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice10-predict.png",
+  "png_sha256": "7e34eb0055d92e94575f0a7668b6028999a1693ce7e27f2ece825093b0c56e0a",
+  "provenance_before": {
+    "head_sha": "21806c00cabcd9324061c291652b8d67042598e2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "21806c00cabcd9324061c291652b8d67042598e2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "21806c00cabcd9324061c291652b8d67042598e2",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice10-20261224-225452/practice10-predict.html",
+  "html_sha256": "c420e5d963e11f558cc287c6ca5bb669c5aac413555a72de12bb5c4bd8c4ddb7",
+  "labels": [
+    "Запуск Uvicorn",
+    "Прогноз Iris"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
