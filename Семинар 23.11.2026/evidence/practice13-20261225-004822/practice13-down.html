@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 13 · отключение хранилища</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 13 · отключение хранилища</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T00:48:22.699524+03:00 — 2026-12-25T00:49:14.058896+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 2 из 9</div><section><h2>NOTIFICATION_STORAGE_MODE=unavailable</h2><pre>&gt; py -3.11 -B -m scripts.labs.check_metrics down 45871c52-d7d7-48b6-8eef-78ff917cb002
+Код завершения: 0; ожидаемый: 0; длительность: 2.922 с
+
+stdout:
+GET http://127.0.0.1:18100/health 200 {&#x27;status&#x27;: &#x27;ok&#x27;, &#x27;model_loaded&#x27;: True}
+GET http://127.0.0.1:18100/ready 503 {&#x27;status&#x27;: &#x27;not_ready&#x27;, &#x27;reason&#x27;: &#x27;notification_service_unavailable&#x27;}
+GET http://127.0.0.1:18101/health 200 {&#x27;status&#x27;: &#x27;ok&#x27;}
+GET http://127.0.0.1:18101/ready 503 {&#x27;status&#x27;: &#x27;not_ready&#x27;, &#x27;reason&#x27;: &#x27;storage_unavailable&#x27;}
+</pre></section><section><h2>Ошибка зависимости</h2><pre>&gt; py -3.11 -B -m scripts.labs.check_metrics rejected 9e37f476-b279-478f-b5ec-3810ca038d35
+Код завершения: 0; ожидаемый: 0; длительность: 1.656 с
+
+stdout:
+POST http://127.0.0.1:18100/predict X-Request-ID: 9e37f476-b279-478f-b5ec-3810ca038d35
+503 {&#x27;detail&#x27;: &#x27;notification_service_unavailable&#x27;, &#x27;request_id&#x27;: &#x27;9e37f476-b279-478f-b5ec-3810ca038d35&#x27;}
+Новых файлов: 0
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

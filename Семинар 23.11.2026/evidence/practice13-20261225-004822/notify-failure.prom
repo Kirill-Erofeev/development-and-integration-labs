@@ -1,0 +1,86 @@
+# HELP api_http_requests_total Completed HTTP requests.
+# TYPE api_http_requests_total counter
+api_http_requests_total{method="GET",route="/ready",service="notify",status_class="5xx"} 2.0
+api_http_requests_total{method="GET",route="/health",service="notify",status_class="2xx"} 1.0
+api_http_requests_total{method="POST",route="/notifications",service="notify",status_class="5xx"} 1.0
+# HELP api_http_requests_created Completed HTTP requests.
+# TYPE api_http_requests_created gauge
+api_http_requests_created{method="GET",route="/ready",service="notify",status_class="5xx"} 1.798148922895495e+09
+api_http_requests_created{method="GET",route="/health",service="notify",status_class="2xx"} 1.7981489233455045e+09
+api_http_requests_created{method="POST",route="/notifications",service="notify",status_class="5xx"} 1.7981489258420792e+09
+# HELP api_http_request_duration_seconds HTTP request duration in seconds.
+# TYPE api_http_request_duration_seconds histogram
+api_http_request_duration_seconds_bucket{le="0.005",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="0.01",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="0.025",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="0.05",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="0.075",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="0.1",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="0.25",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="0.5",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="0.75",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="1.0",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="2.5",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="5.0",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="7.5",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="10.0",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_bucket{le="+Inf",method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_count{method="GET",route="/ready",service="notify"} 2.0
+api_http_request_duration_seconds_sum{method="GET",route="/ready",service="notify"} 0.0022612999891862273
+api_http_request_duration_seconds_bucket{le="0.005",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.01",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.025",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.05",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.075",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.1",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.25",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.5",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.75",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="1.0",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="2.5",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="5.0",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="7.5",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="10.0",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="+Inf",method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_count{method="GET",route="/health",service="notify"} 1.0
+api_http_request_duration_seconds_sum{method="GET",route="/health",service="notify"} 0.0007107000565156341
+api_http_request_duration_seconds_bucket{le="0.005",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.01",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.025",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.05",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.075",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.1",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.25",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.5",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="0.75",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="1.0",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="2.5",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="5.0",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="7.5",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="10.0",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_bucket{le="+Inf",method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_count{method="POST",route="/notifications",service="notify"} 1.0
+api_http_request_duration_seconds_sum{method="POST",route="/notifications",service="notify"} 0.0023524999851360917
+# HELP api_http_request_duration_seconds_created HTTP request duration in seconds.
+# TYPE api_http_request_duration_seconds_created gauge
+api_http_request_duration_seconds_created{method="GET",route="/ready",service="notify"} 1.798148922895495e+09
+api_http_request_duration_seconds_created{method="GET",route="/health",service="notify"} 1.7981489233455045e+09
+api_http_request_duration_seconds_created{method="POST",route="/notifications",service="notify"} 1.7981489258420792e+09
+# HELP notification_requests_total Notification processing attempts.
+# TYPE notification_requests_total counter
+notification_requests_total{outcome="created"} 0.0
+notification_requests_total{outcome="duplicate"} 0.0
+notification_requests_total{outcome="conflict"} 0.0
+notification_requests_total{outcome="error"} 1.0
+# HELP notification_requests_created Notification processing attempts.
+# TYPE notification_requests_created gauge
+notification_requests_created{outcome="created"} 1.7981489200442674e+09
+notification_requests_created{outcome="duplicate"} 1.7981489200442674e+09
+notification_requests_created{outcome="conflict"} 1.7981489200442674e+09
+notification_requests_created{outcome="error"} 1.7981489200442674e+09
+# HELP notification_files_created_total Published message files.
+# TYPE notification_files_created_total counter
+notification_files_created_total 0.0
+# HELP notification_files_created_created Published message files.
+# TYPE notification_files_created_created gauge
+notification_files_created_created 1.7981489200442674e+09

@@ -1,0 +1,11 @@
+{"timestamp": "2026-12-24T21:48:30.020225+00:00", "level": "INFO", "service": "notify", "event": "service_started", "request_id": "ba8a81fc-221d-4447-a8a8-19b303cd9c12", "log_level": "INFO"}
+INFO:     Started server process [7308]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18101 (Press CTRL+C to quit)
+{"timestamp": "2026-12-24T21:48:33.415396+00:00", "level": "INFO", "service": "notify", "event": "request_finished", "request_id": "8ae96368-d0e7-4b97-8753-cbfa66b776f3", "method": "GET", "path": "/ready", "status": 200, "duration_ms": 2.96}
+{"timestamp": "2026-12-24T21:48:33.858670+00:00", "level": "INFO", "service": "notify", "event": "request_finished", "request_id": "8ae96368-d0e7-4b97-8753-cbfa66b776f3", "method": "GET", "path": "/health", "status": 200, "duration_ms": 0.73}
+{"timestamp": "2026-12-24T21:48:34.330302+00:00", "level": "INFO", "service": "notify", "event": "request_finished", "request_id": "8ae96368-d0e7-4b97-8753-cbfa66b776f3", "method": "GET", "path": "/ready", "status": 200, "duration_ms": 1.524}
+{"timestamp": "2026-12-24T21:48:36.623989+00:00", "level": "INFO", "service": "notify", "event": "notification_created", "request_id": "18287fb4-e827-46e7-a197-1ef85f0a4758", "method": "POST", "path": "/notifications", "status": 201, "duration_ms": 313.083, "message_id": "6423c31e-5981-48a8-8103-2e8092911127"}
+{"timestamp": "2026-12-24T21:48:38.514072+00:00", "level": "WARNING", "service": "notify", "event": "notification_duplicate", "request_id": "e321d6c4-54fe-4294-adce-d9374d1f9352", "method": "POST", "path": "/notifications", "status": 200, "duration_ms": 1.566, "message_id": "6423c31e-5981-48a8-8103-2e8092911127"}
+{"timestamp": "2026-12-24T21:48:38.955754+00:00", "level": "ERROR", "service": "notify", "event": "notification_conflict", "request_id": "a47dca91-f713-422a-9907-3c532b1c0bec", "method": "POST", "path": "/notifications", "status": 409, "duration_ms": 2.032, "message_id": "6423c31e-5981-48a8-8103-2e8092911127", "error_type": "user", "reason": "message_conflict"}
