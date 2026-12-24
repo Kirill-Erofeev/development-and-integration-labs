@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 17 · создание сообщения</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 17 · создание сообщения</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T01:40:55.900489+03:00 — 2026-12-25T01:41:44.208998+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 5 из 26</div><section><h2>Готовность HTTP ri-notify 1</h2><pre>&gt; curl.exe -fsS --max-time 10 -w &quot; HTTP %{http_code}&quot; http://127.0.0.1:18081/ready
+Код завершения: 0; ожидаемый: 0; длительность: 0.062 с
+
+stdout:
+{&quot;status&quot;:&quot;ready&quot;} HTTP 200</pre></section><section><h2>Pod уведомлений 1</h2><pre>&gt; kubectl -n ri-p16 get pods -l app=ri-notify
+Код завершения: 0; ожидаемый: 0; длительность: 0.14 с
+
+stdout:
+NAME                         READY   STATUS    RESTARTS   AGE
+ri-notify-77759b5666-2wl5z   1/1     Running   0          19s
+</pre></section><section><h2>Уведомление 1</h2><pre>&gt; py -3.11 -B -c &quot;import httpx; data={&#x27;message_id&#x27;: &#x27;616a9fdc-a854-44f2-bf0f-7c20bac608b0&#x27;, &#x27;text&#x27;: &#x27;practice-17&#x27;}; r=httpx.post(&#x27;http://127.0.0.1:18081/notifications&#x27;,json=data,trust_env=False,timeout=15); print(&#x27;POST&#x27;,r.url,data); print(r.status_code,r.json()); assert r.status_code==201 and r.json()[&#x27;status&#x27;]==&#x27;created&#x27;&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 1.375 с
+
+stdout:
+POST http://127.0.0.1:18081/notifications {&#x27;message_id&#x27;: &#x27;616a9fdc-a854-44f2-bf0f-7c20bac608b0&#x27;, &#x27;text&#x27;: &#x27;practice-17&#x27;}
+201 {&#x27;status&#x27;: &#x27;created&#x27;, &#x27;filename&#x27;: &#x27;616a9fdc-a854-44f2-bf0f-7c20bac608b0.txt&#x27;, &#x27;message_id&#x27;: &#x27;616a9fdc-a854-44f2-bf0f-7c20bac608b0&#x27;}
+</pre></section><section><h2>После запроса 1</h2><pre>&gt; kubectl -n ri-p16 exec deployment/ri-notify -- python -c &quot;from pathlib import Path; files=sorted(p.name for p in Path(&#x27;/app/var/messages&#x27;).glob(&#x27;*.txt&#x27;)); print(&#x27;files:&#x27;,len(files),*files,sep=&#x27;\n&#x27;)&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.343 с
+
+stdout:
+files:
+1
+616a9fdc-a854-44f2-bf0f-7c20bac608b0.txt
+</pre></section><section><h2>Проверка реестра 1</h2><pre>&gt; kubectl -n ri-p16 exec deployment/ri-notify -- python -c &quot;from pathlib import Path; k=&#x27;616a9fdc-a854-44f2-bf0f-7c20bac608b0&#x27;; assert k in Path(&#x27;/app/var/processed_ids.json&#x27;).read_text(); print(&#x27;processed_ids.json:&#x27;,k,&#x27;OK&#x27;)&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.343 с
+
+stdout:
+processed_ids.json: 616a9fdc-a854-44f2-bf0f-7c20bac608b0 OK
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

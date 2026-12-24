@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 17 · применение манифестов и готовность</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 17 · применение манифестов и готовность</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T01:40:55.900489+03:00 — 2026-12-25T01:41:44.208998+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 4 из 26</div><section><h2>Сборка манифестов</h2><pre>&gt; kubectl kustomize k8s
+Код завершения: 0; ожидаемый: 0; длительность: 0.141 с
+
+stdout:
+Показаны последние 9 из 153 строк; полный вывод — commands.log.
+
+          periodSeconds: 5
+          timeoutSeconds: 2
+        startupProbe:
+          failureThreshold: 24
+          httpGet:
+            path: /health
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 2
+</pre></section><section><h2>Применение ресурсов</h2><pre>&gt; kubectl apply -k k8s
+Код завершения: 0; ожидаемый: 0; длительность: 0.984 с
+
+stdout:
+namespace/ri-p16 unchanged
+configmap/ri-predict-config created
+service/ri-notify unchanged
+service/ri-predict unchanged
+persistentvolumeclaim/ri-notify-data created
+deployment.apps/ri-notify configured
+deployment.apps/ri-predict configured
+</pre></section><section><h2>Готовность notify</h2><pre>&gt; kubectl -n ri-p16 rollout status deployment/ri-notify --timeout=240s
+Код завершения: 0; ожидаемый: 0; длительность: 12.437 с
+
+stdout:
+Waiting for deployment &quot;ri-notify&quot; rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment &quot;ri-notify&quot; rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment &quot;ri-notify&quot; rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment &quot;ri-notify&quot; rollout to finish: 0 of 1 updated replicas are available...
+deployment &quot;ri-notify&quot; successfully rolled out
+</pre></section><section><h2>Готовность predict</h2><pre>&gt; kubectl -n ri-p16 rollout status deployment/ri-predict --timeout=240s
+Код завершения: 0; ожидаемый: 0; длительность: 2.203 с
+
+stdout:
+Waiting for deployment &quot;ri-predict&quot; rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment &quot;ri-predict&quot; rollout to finish: 1 old replicas are pending termination...
+deployment &quot;ri-predict&quot; successfully rolled out
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>
