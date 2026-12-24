@@ -42,3 +42,10 @@ def payload() -> dict[str, float]:
         "petal_length": 1.4,
         "petal_width": 0.2,
     }
+
+
+@pytest.fixture(autouse=True)
+def isolated_notifications(tmp_path, monkeypatch):
+    directory = tmp_path / "notifications"
+    monkeypatch.setenv("NOTIFICATIONS_DIR", str(directory))
+    return directory
