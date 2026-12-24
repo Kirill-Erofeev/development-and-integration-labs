@@ -1,0 +1,63 @@
+
+=== 1: Запуск Uvicorn ===
+py -3.11 -B -c "from pathlib import Path; import sys; print(Path(sys.argv[1]).read_text(encoding='utf-8'))" "Семинар 16.11.2026\evidence\practice10-20261224-225452\server.log"
+--- stdout ---
+INFO:     Started server process [11324]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18100 (Press CTRL+C to quit)
+
+
+--- stderr ---
+
+
+=== 2: Прогноз Iris ===
+py -3.11 -B -m scripts.labs.check_10 predict
+--- stdout ---
+GET http://127.0.0.1:18100/health 200 {'status': 'ok', 'model_loaded': True}
+POST http://127.0.0.1:18100/predict {'sepal_length': 5.1, 'sepal_width': 3.5, 'petal_length': 1.4, 'petal_width': 0.2}
+200 {'class_id': 0, 'class_name': 'setosa', 'request_id': '7c823eee-f571-49d7-bde2-856691c1ae4c'}
+
+--- stderr ---
+
+
+=== 3: Список файлов и текст сообщения ===
+py -3.11 -B -m scripts.labs.check_10 file
+--- stdout ---
+.verification\practice10-20261224-225452\notifications — файлов: 1
+541bdae8-8d52-4cd9-bc0c-88982c06a5d2.txt
+ID: 541bdae8-8d52-4cd9-bc0c-88982c06a5d2
+UTC: 2026-12-24T19:54:57.376983+00:00
+Запрос 7c823eee-f571-49d7-bde2-856691c1ae4c. Прогноз Iris — setosa.
+
+
+--- stderr ---
+
+
+=== 4: Тесты модуля уведомлений ===
+py -3.11 -B -m pytest -q -p no:cacheprovider --tb=short tests/test_notifications.py -v
+--- stdout ---
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.5.0
+rootdir: C:\Users\user\AppData\Local\Temp\ri-labs-f392bd6b\project
+configfile: pytest.ini
+plugins: anyio-4.9.0
+collected 8 items
+
+tests\test_notifications.py ........                                     [100%]
+
+============================== 8 passed in 0.08s ==============================
+
+--- stderr ---
+
+
+=== 5: Полный набор тестов ===
+py -3.11 -B -m pytest -q -p no:cacheprovider --tb=short
+--- stdout ---
+........................................................................ [ 45%]
+........................................................................ [ 91%]
+.............                                                            [100%]
+157 passed in 12.55s
+
+--- stderr ---
+
