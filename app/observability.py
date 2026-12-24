@@ -51,6 +51,7 @@ def install_observability(api: FastAPI) -> None:
         started = perf_counter()
         trace = resolve_request_id(request.headers.get("X-Request-ID"))
         predict = request.method == "POST" and request.url.path == "/predict"
+        request.state.trace = trace
         if predict:
             request.state.request_id = trace
         method = request.method if request.method in METHODS else "OTHER"
