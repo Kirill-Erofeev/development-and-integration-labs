@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 16 · повторное применение без замены Pod</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 16 · повторное применение без замены Pod</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T01:31:42.981301+03:00 — 2026-12-25T01:38:37.549547+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 2 из 25</div><section><h2>Применение без изменений</h2><pre>&gt; kubectl apply -k k8s
+Код завершения: 0; ожидаемый: 0; длительность: 0.719 с
+
+stdout:
+namespace/ri-p16 unchanged
+service/ri-notify unchanged
+service/ri-predict unchanged
+deployment.apps/ri-notify unchanged
+deployment.apps/ri-predict unchanged
+</pre></section><section><h2>Состояние после повторного применения</h2><pre>&gt; kubectl -n ri-p16 get deployments,pods,services
+Код завершения: 0; ожидаемый: 0; длительность: 0.235 с
+
+stdout:
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/ri-notify    1/1     1            1           38s
+deployment.apps/ri-predict   1/1     1            1           38s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/ri-notify-b56695f5c-7glk5     1/1     Running   0          20s
+pod/ri-predict-85d99f89f4-mjkv9   1/1     Running   0          20s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/ri-notify    ClusterIP   10.96.114.15    &lt;none&gt;        8001/TCP   39s
+service/ri-predict   ClusterIP   10.96.235.121   &lt;none&gt;        8000/TCP   39s
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

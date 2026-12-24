@@ -1,0 +1,422 @@
+
+=== 1: Репозитории и манифесты ===
+py -3.11 -B -c "import subprocess as sp,os; sp.run(['git','remote','get-url','github'],check=True); sp.run(['git','remote','get-url','origin'],cwd=os.environ['CHECK_NOTIFY_REPO'],check=True); sp.run(['git','ls-files','k8s'],check=True)"
+--- stdout ---
+https://github.com/Kirill-Erofeev/development-and-integration-labs.git
+https://github.com/Kirill-Erofeev/development-and-integration-notifications.git
+k8s/kustomization.yaml
+k8s/namespace.yaml
+k8s/notify-deployment.yaml
+k8s/notify-service.yaml
+k8s/predict-deployment.yaml
+k8s/predict-service.yaml
+
+--- stderr ---
+
+
+=== 2: Кластеры ===
+kind get clusters
+--- stdout ---
+ri-lab
+
+--- stderr ---
+
+
+=== 3: Контекст ===
+kubectl config current-context
+--- stdout ---
+kind-ri-lab
+
+--- stderr ---
+
+
+=== 4: Узлы ===
+kubectl get nodes
+--- stdout ---
+NAME                   STATUS   ROLES           AGE   VERSION
+ri-lab-control-plane   Ready    control-plane   25m   v1.34.0
+
+--- stderr ---
+
+
+=== 5: Образ предсказаний ===
+docker build --progress=plain -t ri-predict:p16 .
+--- stdout ---
+
+--- stderr ---
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 606B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 479B 0.0s done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.11-slim
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 705B 0.0s done
+#5 DONE 0.0s
+
+#6 [4/8] RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt
+#6 CACHED
+
+#7 [7/8] COPY static ./static
+#7 CACHED
+
+#8 [5/8] COPY app ./app
+#8 CACHED
+
+#9 [6/8] COPY src ./src
+#9 CACHED
+
+#10 [3/8] COPY requirements.txt ./
+#10 CACHED
+
+#11 [2/8] WORKDIR /app
+#11 CACHED
+
+#12 [8/8] COPY models/model.pkl ./models/model.pkl
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 writing image sha256:5489be0edc2f6ca56ce52432130c44ca9558ac66dcf95cb76ecd2dcdb312669e done
+#13 naming to docker.io/library/ri-predict:p16 0.0s done
+#13 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/wigo6t5tmp8mfs6merqkaebod
+
+
+=== 6: Образ уведомлений ===
+py -3.11 -B -c "import os,subprocess; subprocess.run(['docker','build','--progress=plain','-t','ri-notify:p16','.'],cwd=os.environ['CHECK_NOTIFY_REPO'],check=True)"
+--- stdout ---
+
+--- stderr ---
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 486B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 96B 0.0s done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/python:3.11-slim
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 200B done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt ./
+#7 CACHED
+
+#8 [4/5] RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt
+#8 CACHED
+
+#9 [5/5] COPY app ./app
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 writing image sha256:7d40fea26986b964490603498f3767a18d82954aabf533ec1c0e8dc40f655eaa 0.0s done
+#10 naming to docker.io/library/ri-notify:p16 0.0s done
+#10 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/yvn9bfaq8zc4ya148xuo6d814
+
+
+=== 7: Локальные образы ===
+docker image inspect --format "{{.RepoTags}} {{.Id}}" ri-predict:p16 ri-notify:p16
+--- stdout ---
+[ri-predict:p14 ri-predict:p15 ri-predict:p16] sha256:5489be0edc2f6ca56ce52432130c44ca9558ac66dcf95cb76ecd2dcdb312669e
+[ri-notify:p14 ri-notify:p15 ri-notify:p16] sha256:7d40fea26986b964490603498f3767a18d82954aabf533ec1c0e8dc40f655eaa
+
+--- stderr ---
+
+
+=== 8: Загрузка локальных образов ===
+kind load docker-image ri-predict:p16 ri-notify:p16 --name ri-lab
+--- stdout ---
+
+--- stderr ---
+Image: "ri-predict:p16" with ID "sha256:5489be0edc2f6ca56ce52432130c44ca9558ac66dcf95cb76ecd2dcdb312669e" not yet present on node "ri-lab-control-plane", loading...
+Image: "ri-notify:p16" with ID "sha256:7d40fea26986b964490603498f3767a18d82954aabf533ec1c0e8dc40f655eaa" not yet present on node "ri-lab-control-plane", loading...
+
+
+=== 9: Сборка манифестов ===
+kubectl kustomize k8s
+--- stdout ---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ri-p16
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ri-notify
+  namespace: ri-p16
+spec:
+  ports:
+  - name: http
+    port: 8001
+    targetPort: 8001
+  selector:
+    app: ri-notify
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ri-predict
+  namespace: ri-p16
+spec:
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000
+  selector:
+    app: ri-predict
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ri-notify
+  namespace: ri-p16
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ri-notify
+  template:
+    metadata:
+      labels:
+        app: ri-notify
+    spec:
+      containers:
+      - env:
+        - name: NOTIFICATION_STORAGE_MODE
+          value: normal
+        - name: NOTIFICATION_DATA_DIR
+          value: /app/var
+        image: ri-notify:p16
+        imagePullPolicy: IfNotPresent
+        name: notify
+        ports:
+        - containerPort: 8001
+          name: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ri-predict
+  namespace: ri-p16
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ri-predict
+  template:
+    metadata:
+      labels:
+        app: ri-predict
+    spec:
+      containers:
+      - env:
+        - name: NOTIFICATION_URL
+          value: http://ri-notify:8001
+        image: ri-predict:p16
+        imagePullPolicy: IfNotPresent
+        name: predict
+        ports:
+        - containerPort: 8000
+          name: http
+
+--- stderr ---
+
+
+=== 10: Применение ресурсов ===
+kubectl apply -k k8s
+--- stdout ---
+namespace/ri-p16 created
+service/ri-notify created
+service/ri-predict created
+deployment.apps/ri-notify created
+deployment.apps/ri-predict created
+
+--- stderr ---
+
+
+=== 11: Готовность notify ===
+kubectl -n ri-p16 rollout status deployment/ri-notify --timeout=240s
+--- stdout ---
+Waiting for deployment spec update to be observed...
+Waiting for deployment spec update to be observed...
+Waiting for deployment "ri-notify" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "ri-notify" rollout to finish: 0 of 1 updated replicas are available...
+deployment "ri-notify" successfully rolled out
+
+--- stderr ---
+
+
+=== 12: Готовность predict ===
+kubectl -n ri-p16 rollout status deployment/ri-predict --timeout=240s
+--- stdout ---
+deployment "ri-predict" successfully rolled out
+
+--- stderr ---
+
+
+=== 13: Объекты пространства имён ===
+kubectl -n ri-p16 get deployments,pods,services
+--- stdout ---
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/ri-notify    1/1     1            1           35s
+deployment.apps/ri-predict   1/1     1            1           35s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/ri-notify-b56695f5c-7glk5     1/1     Running   0          16s
+pod/ri-predict-85d99f89f4-mjkv9   1/1     Running   0          16s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/ri-notify    ClusterIP   10.96.114.15    <none>        8001/TCP   35s
+service/ri-predict   ClusterIP   10.96.235.121   <none>        8000/TCP   35s
+
+--- stderr ---
+
+
+=== 14: Адрес сервиса уведомлений ===
+kubectl -n ri-p16 exec deployment/ri-predict -- printenv NOTIFICATION_URL
+--- stdout ---
+http://ri-notify:8001
+
+--- stderr ---
+
+
+=== 15: Применение без изменений ===
+kubectl apply -k k8s
+--- stdout ---
+namespace/ri-p16 unchanged
+service/ri-notify unchanged
+service/ri-predict unchanged
+deployment.apps/ri-notify unchanged
+deployment.apps/ri-predict unchanged
+
+--- stderr ---
+
+
+=== 16: Состояние после повторного применения ===
+kubectl -n ri-p16 get deployments,pods,services
+--- stdout ---
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/ri-notify    1/1     1            1           38s
+deployment.apps/ri-predict   1/1     1            1           38s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/ri-notify-b56695f5c-7glk5     1/1     Running   0          20s
+pod/ri-predict-85d99f89f4-mjkv9   1/1     Running   0          20s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/ri-notify    ClusterIP   10.96.114.15    <none>        8001/TCP   39s
+service/ri-predict   ClusterIP   10.96.235.121   <none>        8000/TCP   39s
+
+--- stderr ---
+
+
+=== 17: Готовность HTTP ri-predict ===
+curl.exe -fsS --max-time 10 -w " HTTP %{http_code}" http://127.0.0.1:18080/ready
+--- stdout ---
+{"status":"ready"} HTTP 200
+--- stderr ---
+
+
+=== 18: Готовность HTTP ri-notify ===
+curl.exe -fsS --max-time 10 -w " HTTP %{http_code}" http://127.0.0.1:18081/ready
+--- stdout ---
+{"status":"ready"} HTTP 200
+--- stderr ---
+
+
+=== 19: До прогноза ===
+kubectl -n ri-p16 exec deployment/ri-notify -- python -c "from pathlib import Path; files=sorted(p.name for p in Path('/app/var/messages').glob('*.txt')); print('files:',len(files),*files,sep='\n')"
+--- stdout ---
+files:
+0
+
+--- stderr ---
+
+
+=== 20: Прогноз ===
+py -3.11 -B -c "import httpx; data={'sepal_length': 5.1, 'sepal_width': 3.5, 'petal_length': 1.4, 'petal_width': 0.2}; r=httpx.post('http://127.0.0.1:18080/predict',json=data,trust_env=False,timeout=15); print('POST',r.url,data); print(r.status_code,r.json()); assert r.status_code==200 and 'request_id' in r.json()"
+--- stdout ---
+POST http://127.0.0.1:18080/predict {'sepal_length': 5.1, 'sepal_width': 3.5, 'petal_length': 1.4, 'petal_width': 0.2}
+200 {'class_id': 0, 'class_name': 'setosa', 'request_id': 'dddfc39e-1a58-479c-8549-188e062bec9a'}
+
+--- stderr ---
+
+
+=== 21: После прогноза ===
+kubectl -n ri-p16 exec deployment/ri-notify -- python -c "from pathlib import Path; files=sorted(p.name for p in Path('/app/var/messages').glob('*.txt')); print('files:',len(files),*files,sep='\n')"
+--- stdout ---
+files:
+1
+d1c8a5f0-1d32-4b7d-bf38-97a7fd34c8b0.txt
+
+--- stderr ---
+
+
+=== 22: Уведомление 1 ===
+py -3.11 -B -c "import httpx; data={'message_id': '1daf42c7-8f4e-463e-a2b8-f5102a3e8d2a', 'text': 'practice-16'}; r=httpx.post('http://127.0.0.1:18081/notifications',json=data,trust_env=False,timeout=15); print('POST',r.url,data); print(r.status_code,r.json()); assert r.status_code==201 and r.json()['status']=='created'"
+--- stdout ---
+POST http://127.0.0.1:18081/notifications {'message_id': '1daf42c7-8f4e-463e-a2b8-f5102a3e8d2a', 'text': 'practice-16'}
+201 {'status': 'created', 'filename': '1daf42c7-8f4e-463e-a2b8-f5102a3e8d2a.txt', 'message_id': '1daf42c7-8f4e-463e-a2b8-f5102a3e8d2a'}
+
+--- stderr ---
+
+
+=== 23: После запроса 1 ===
+kubectl -n ri-p16 exec deployment/ri-notify -- python -c "from pathlib import Path; files=sorted(p.name for p in Path('/app/var/messages').glob('*.txt')); print('files:',len(files),*files,sep='\n')"
+--- stdout ---
+files:
+2
+1daf42c7-8f4e-463e-a2b8-f5102a3e8d2a.txt
+d1c8a5f0-1d32-4b7d-bf38-97a7fd34c8b0.txt
+
+--- stderr ---
+
+
+=== 24: Уведомление 2 ===
+py -3.11 -B -c "import httpx; data={'message_id': '1daf42c7-8f4e-463e-a2b8-f5102a3e8d2a', 'text': 'practice-16'}; r=httpx.post('http://127.0.0.1:18081/notifications',json=data,trust_env=False,timeout=15); print('POST',r.url,data); print(r.status_code,r.json()); assert r.status_code==200 and r.json()['status']=='duplicate'"
+--- stdout ---
+POST http://127.0.0.1:18081/notifications {'message_id': '1daf42c7-8f4e-463e-a2b8-f5102a3e8d2a', 'text': 'practice-16'}
+200 {'status': 'duplicate', 'filename': '1daf42c7-8f4e-463e-a2b8-f5102a3e8d2a.txt', 'message_id': '1daf42c7-8f4e-463e-a2b8-f5102a3e8d2a'}
+
+--- stderr ---
+
+
+=== 25: После запроса 2 ===
+kubectl -n ri-p16 exec deployment/ri-notify -- python -c "from pathlib import Path; files=sorted(p.name for p in Path('/app/var/messages').glob('*.txt')); print('files:',len(files),*files,sep='\n')"
+--- stdout ---
+files:
+2
+1daf42c7-8f4e-463e-a2b8-f5102a3e8d2a.txt
+d1c8a5f0-1d32-4b7d-bf38-97a7fd34c8b0.txt
+
+--- stderr ---
+
