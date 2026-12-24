@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2023.11.2026/evidence/practice13-20261225-004822/practice13-down.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2023.11.2026/evidence/practice13-20261225-004822/practice13-down.html",
+  "page_title": "Практика 13 · отключение хранилища",
+  "started_at": "2026-12-25T00:49:19.898550+03:00",
+  "finished_at": "2026-12-25T00:49:20.307760+03:00",
+  "width": 1440,
+  "height": 1067,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice13-down.png",
+  "png_sha256": "074e585b9ea25304232f45af2c73d7baed530ea1542c266312070fe4336bd8b6",
+  "provenance_before": {
+    "head_sha": "e6af0b1eb905f1ec1b329eb5dc320e196e92383f",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "e6af0b1eb905f1ec1b329eb5dc320e196e92383f",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "e6af0b1eb905f1ec1b329eb5dc320e196e92383f",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice13-20261225-004822/practice13-down.html",
+  "html_sha256": "f0ccb01f0eca21ca4406efae9c6c0c52e7d398df586e8c5c0e2e923054c57a21",
+  "labels": [
+    "NOTIFICATION_STORAGE_MODE=unavailable",
+    "Ошибка зависимости"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

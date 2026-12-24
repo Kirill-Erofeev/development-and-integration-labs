@@ -104,6 +104,18 @@ def create_app(model_path: Path | None = None) -> FastAPI:
             model_loaded=application.state.model_service is not None,
         )
 
+    @application.get("/ready", summary="Проверить зависимости", responses={503: {"description": "Сервис не готов"}})
+    def ready(request: Request) -> JSONResponse:
+        reason = None
+        if application.state.model_service is None:
+            reason = "model_unavailable"
+        elif notifications is not None and not notifications.ready(request.state.trace):
+            reason = "notification_service_unavailable"
+            request.state.delivery_error = reason
+        if reason:
+            return JSONResponse({"status": "not_ready", "reason": reason}, status_code=503)
+        return JSONResponse({"status": "ready"})
+
     @application.get(
         "/model-info",
         response_model=ModelInfoResponse,
