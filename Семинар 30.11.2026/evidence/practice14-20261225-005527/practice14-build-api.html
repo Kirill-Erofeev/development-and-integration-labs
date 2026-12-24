@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 14 · сборка образа предсказаний</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 14 · сборка образа предсказаний</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T00:55:27.857561+03:00 — 2026-12-25T00:56:44.206023+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 1 из 13</div><section><h2>Образ предсказаний</h2><pre>&gt; docker build --progress=plain -t ri-predict:p14 .
+Код завершения: 0; ожидаемый: 0; длительность: 1.454 с
+
+stderr:
+Показаны последние 12 из 49 строк; полный вывод — commands.log.
+
+#11 CACHED
+
+#12 [8/8] COPY models/model.pkl ./models/model.pkl
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 writing image sha256:5489be0edc2f6ca56ce52432130c44ca9558ac66dcf95cb76ecd2dcdb312669e 0.0s done
+#13 naming to docker.io/library/ri-predict:p14 done
+#13 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/fqnn3svbnz7ualpl4s8bxwmg2
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>
