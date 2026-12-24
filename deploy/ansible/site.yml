@@ -1,48 +1,8 @@
 ---
-- name: Deploy the independent p14 environment
+- name: Deploy the configured p15 environment
   hosts: local
   gather_facts: false
-  vars:
-    app_network: ri-p14
-    data_volume: ri-notify-data-p14
-  tasks:
-    - name: Create the p14 Docker network without detaching existing peers
-      community.docker.docker_network:
-        name: "{{ app_network }}"
-        state: present
-        appends: true
-
-    - name: Create persistent notification storage
-      community.docker.docker_volume:
-        name: "{{ data_volume }}"
-        state: present
-
-    - name: Start the p14 notification service
-      community.docker.docker_container:
-        name: ri-notify-p14
-        image: ri-notify:p14
-        pull: never
-        state: started
-        env:
-          NOTIFICATION_DATA_DIR: /app/var
-          NOTIFICATION_STORAGE_MODE: normal
-          LOG_LEVEL: INFO
-        networks:
-          - name: "{{ app_network }}"
-        volumes:
-          - "{{ data_volume }}:/app/var"
-        published_ports:
-          - "127.0.0.1:18081:8001"
-
-    - name: Start the p14 prediction service
-      community.docker.docker_container:
-        name: ri-predict-p14
-        image: ri-predict:p14
-        pull: never
-        state: started
-        env:
-          NOTIFICATION_URL: http://ri-notify-p14:8001
-        networks:
-          - name: "{{ app_network }}"
-        published_ports:
-          - "127.0.0.1:18080:8000"
+  roles:
+    - runtime
+    - notify
+    - predict
