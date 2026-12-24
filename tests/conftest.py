@@ -46,6 +46,7 @@ def payload() -> dict[str, float]:
 
 @pytest.fixture(autouse=True)
 def isolated_notifications(tmp_path, monkeypatch):
+    monkeypatch.setenv("NOTIFICATION_MODE", "local")
     directory = tmp_path / "notifications"
     monkeypatch.setenv("NOTIFICATIONS_DIR", str(directory))
     return directory
