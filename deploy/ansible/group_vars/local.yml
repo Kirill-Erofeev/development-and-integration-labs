@@ -1,0 +1,12 @@
+---
+app_network: ri-p15
+data_volume: ri-notify-data-p15
+notify_image: ri-notify:p15
+predict_image: ri-predict:p15
+notify_name: ri-notify-p15
+predict_name: ri-predict-p15
+notify_host_port: 28081
+predict_host_port: 28080
+data_dir: /app/var
+storage_mode: normal
+log_level: INFO

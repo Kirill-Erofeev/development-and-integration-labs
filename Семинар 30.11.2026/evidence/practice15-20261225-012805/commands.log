@@ -1,0 +1,426 @@
+
+=== 1: Роли и переменные ===
+py -3.11 -B -c "from pathlib import Path; p=Path('deploy/ansible'); print(*[str(x) for x in p.rglob('*') if x.is_file()],sep='\n'); print((p/'group_vars/local.yml').read_text())"
+--- stdout ---
+deploy\ansible\.dockerignore
+deploy\ansible\.gitignore
+deploy\ansible\Dockerfile
+deploy\ansible\inventory.ini
+deploy\ansible\p14.yml
+deploy\ansible\site.yml
+deploy\ansible\verify.py
+deploy\ansible\group_vars\local.yml
+deploy\ansible\roles\notify\tasks\main.yml
+deploy\ansible\roles\notify\templates\notify.env.j2
+deploy\ansible\roles\predict\tasks\main.yml
+deploy\ansible\roles\runtime\tasks\main.yml
+---
+app_network: ri-p15
+data_volume: ri-notify-data-p15
+notify_image: ri-notify:p15
+predict_image: ri-predict:p15
+notify_name: ri-notify-p15
+predict_name: ri-predict-p15
+notify_host_port: 28081
+predict_host_port: 28080
+data_dir: /app/var
+storage_mode: normal
+log_level: INFO
+
+
+--- stderr ---
+
+
+=== 2: Образ предсказаний ===
+docker build --progress=plain -t ri-predict:p15 .
+--- stdout ---
+
+--- stderr ---
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 606B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 479B 0.0s done
+#3 DONE 0.1s
+
+#4 [1/8] FROM docker.io/library/python:3.11-slim
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 705B 0.1s done
+#5 DONE 0.2s
+
+#6 [6/8] COPY src ./src
+#6 CACHED
+
+#7 [7/8] COPY static ./static
+#7 CACHED
+
+#8 [5/8] COPY app ./app
+#8 CACHED
+
+#9 [4/8] RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt
+#9 CACHED
+
+#10 [2/8] WORKDIR /app
+#10 CACHED
+
+#11 [3/8] COPY requirements.txt ./
+#11 CACHED
+
+#12 [8/8] COPY models/model.pkl ./models/model.pkl
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers done
+#13 writing image sha256:5489be0edc2f6ca56ce52432130c44ca9558ac66dcf95cb76ecd2dcdb312669e 0.1s done
+#13 naming to docker.io/library/ri-predict:p15 0.0s done
+#13 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/cf0fv06krbrlf6s8jv77rrnr9
+
+
+=== 3: Образ уведомлений ===
+py -3.11 -B -c "import os,subprocess; subprocess.run(['docker','build','--progress=plain','-t','ri-notify:p15','.'],cwd=os.environ['CHECK_NOTIFY_REPO'],check=True)"
+--- stdout ---
+
+--- stderr ---
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 486B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 96B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/python:3.11-slim
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 200B done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt ./
+#7 CACHED
+
+#8 [4/5] RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt
+#8 CACHED
+
+#9 [5/5] COPY app ./app
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 writing image sha256:7d40fea26986b964490603498f3767a18d82954aabf533ec1c0e8dc40f655eaa done
+#10 naming to docker.io/library/ri-notify:p15 done
+#10 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/okdq126tuxcnr3wgu92gp5xnu
+
+
+=== 4: Локальные образы ===
+docker image inspect --format "{{.RepoTags}} {{.Id}}" ri-predict:p15 ri-notify:p15
+--- stdout ---
+[ri-predict:p14 ri-predict:p15] sha256:5489be0edc2f6ca56ce52432130c44ca9558ac66dcf95cb76ecd2dcdb312669e
+[ri-notify:p14 ri-notify:p15] sha256:7d40fea26986b964490603498f3767a18d82954aabf533ec1c0e8dc40f655eaa
+
+--- stderr ---
+
+
+=== 5: Первое применение ===
+docker run --rm --memory 256m --cpus 0.75 -v C:\Users\user\AppData\Local\Temp\ri-labs-f392bd6b\project\.verification\practice15-20261225-012805\ansible:/work -v /var/run/docker.sock:/var/run/docker.sock -w /work ansible-lab:7 ansible-playbook -i inventory.ini site.yml
+--- stdout ---
+
+PLAY [Deploy the configured p15 environment] ***********************************
+
+TASK [runtime : Create the application network without detaching existing peers] ***
+ok: [localhost]
+
+TASK [runtime : Create persistent notification storage] ************************
+ok: [localhost]
+
+TASK [notify : Create the generated configuration directory on the controller] ***
+changed: [localhost]
+
+TASK [notify : Render notification settings] ***********************************
+changed: [localhost]
+
+TASK [notify : Start the notification service with the rendered environment] ***
+ok: [localhost]
+
+TASK [predict : Start the prediction service using Docker DNS] *****************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=6    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+--- stderr ---
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Host 'localhost' is using the discovered Python interpreter at '/usr/local/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+
+=== 6: Повторное применение ===
+docker run --rm --memory 256m --cpus 0.75 -v C:\Users\user\AppData\Local\Temp\ri-labs-f392bd6b\project\.verification\practice15-20261225-012805\ansible:/work -v /var/run/docker.sock:/var/run/docker.sock -w /work ansible-lab:7 ansible-playbook -i inventory.ini site.yml
+--- stdout ---
+
+PLAY [Deploy the configured p15 environment] ***********************************
+
+TASK [runtime : Create the application network without detaching existing peers] ***
+ok: [localhost]
+
+TASK [runtime : Create persistent notification storage] ************************
+ok: [localhost]
+
+TASK [notify : Create the generated configuration directory on the controller] ***
+ok: [localhost]
+
+TASK [notify : Render notification settings] ***********************************
+ok: [localhost]
+
+TASK [notify : Start the notification service with the rendered environment] ***
+ok: [localhost]
+
+TASK [predict : Start the prediction service using Docker DNS] *****************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+--- stderr ---
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Host 'localhost' is using the discovered Python interpreter at '/usr/local/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+
+=== 7: Контейнеры стенда ===
+docker ps --filter name=ri-.*-p1[45] --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+--- stdout ---
+NAMES            STATUS          PORTS
+ri-predict-p15   Up 22 minutes   127.0.0.1:28080->8000/tcp
+ri-notify-p15    Up 22 minutes   127.0.0.1:28081->8001/tcp
+ri-predict-p14   Up 32 minutes   127.0.0.1:18080->8000/tcp
+ri-notify-p14    Up 32 minutes   127.0.0.1:18081->8001/tcp
+
+--- stderr ---
+
+
+=== 8: Прогноз — готовность ===
+curl.exe -fsS --max-time 12 --retry 5 --retry-connrefused -w " HTTP %{http_code}" http://127.0.0.1:28080/ready
+--- stdout ---
+{"status":"ready"} HTTP 200
+--- stderr ---
+
+
+=== 9: Уведомления — готовность ===
+curl.exe -fsS --max-time 12 --retry 5 --retry-connrefused -w " HTTP %{http_code}" http://127.0.0.1:28081/ready
+--- stdout ---
+{"status":"ready"} HTTP 200
+--- stderr ---
+
+
+=== 10: Прогноз, создание, повтор и проверка тома ===
+docker run --rm --memory 128m --network ri-p15 -v ri-notify-data-p15:/app/var:ro -v C:\Users\user\AppData\Local\Temp\ri-labs-f392bd6b\project\.verification\practice15-20261225-012805\ansible:/work:ro ansible-lab:7 python /work/verify.py p15 --message-id e1ad1a17-f490-48e8-83c0-eb3d9bb82444
+--- stdout ---
+GET http://ri-predict-p15:8000/ready OK
+GET http://ri-notify-p15:8001/ready OK
+message_id=e1ad1a17-f490-48e8-83c0-eb3d9bb82444
+POST /predict request_id=b11f735d-5f36-46e8-8134-f23b5d2a2258, new file=b52932c0-184a-43f1-9ea0-75073ed88f45.txt
+POST /notifications created e1ad1a17-f490-48e8-83c0-eb3d9bb82444.txt
+Volume contains e1ad1a17-f490-48e8-83c0-eb3d9bb82444.txt and its ID in processed_ids.json
+Volume contains e1ad1a17-f490-48e8-83c0-eb3d9bb82444.txt and its ID in processed_ids.json
+POST /notifications duplicate, files_before=3, files_after=3
+
+--- stderr ---
+
+
+=== 11: Файлы в томе ===
+docker exec ri-notify-p15 ls -1 /app/var/messages
+--- stdout ---
+39e548f9-ac16-4899-aaba-ea002fc88fc6.txt
+b52932c0-184a-43f1-9ea0-75073ed88f45.txt
+e1ad1a17-f490-48e8-83c0-eb3d9bb82444.txt
+
+--- stderr ---
+
+
+=== 12: Шаблон и файл INFO ===
+py -3.11 -B -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); print((p/'roles/notify/templates/notify.env.j2').read_text()); print('generated/notify.env'); print((p/'generated/notify.env').read_text())" .verification\practice15-20261225-012805\ansible
+--- stdout ---
+NOTIFICATION_DATA_DIR={{ data_dir }}
+NOTIFICATION_STORAGE_MODE={{ storage_mode }}
+LOG_LEVEL={{ log_level }}
+
+generated/notify.env
+NOTIFICATION_DATA_DIR=/app/var
+NOTIFICATION_STORAGE_MODE=normal
+LOG_LEVEL=INFO
+
+
+--- stderr ---
+
+
+=== 13: Значение в контейнере INFO ===
+docker exec ri-notify-p15 printenv LOG_LEVEL
+--- stdout ---
+INFO
+
+--- stderr ---
+
+
+=== 14: Идентификатор и хранилище INFO ===
+docker inspect --format "{{.Id}} {{range .Mounts}}{{.Name}} {{.Destination}}{{end}}" ri-notify-p15
+--- stdout ---
+92477ec6759904b65228eb8a19584b68573d28eb4f366f3cfe8e27380388a51b ri-notify-data-p15 /app/var
+
+--- stderr ---
+
+
+=== 15: Изменение переменной в копии group_vars ===
+py -3.11 -B -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); text=p.read_text(); assert 'log_level: INFO' in text; p.write_text(text.replace('log_level: INFO','log_level: DEBUG')); print(p.read_text().splitlines()[-1])" .verification\practice15-20261225-012805\ansible\group_vars\local.yml
+--- stdout ---
+log_level: DEBUG
+
+--- stderr ---
+
+
+=== 16: Применение DEBUG ===
+docker run --rm --memory 256m --cpus 0.75 -v C:\Users\user\AppData\Local\Temp\ri-labs-f392bd6b\project\.verification\practice15-20261225-012805\ansible:/work -v /var/run/docker.sock:/var/run/docker.sock -w /work ansible-lab:7 ansible-playbook -i inventory.ini site.yml
+--- stdout ---
+
+PLAY [Deploy the configured p15 environment] ***********************************
+
+TASK [runtime : Create the application network without detaching existing peers] ***
+ok: [localhost]
+
+TASK [runtime : Create persistent notification storage] ************************
+ok: [localhost]
+
+TASK [notify : Create the generated configuration directory on the controller] ***
+ok: [localhost]
+
+TASK [notify : Render notification settings] ***********************************
+changed: [localhost]
+
+TASK [notify : Start the notification service with the rendered environment] ***
+changed: [localhost]
+
+TASK [predict : Start the prediction service using Docker DNS] *****************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=6    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+--- stderr ---
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Host 'localhost' is using the discovered Python interpreter at '/usr/local/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
+
+=== 17: Шаблон и файл DEBUG ===
+py -3.11 -B -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); print((p/'roles/notify/templates/notify.env.j2').read_text()); print('generated/notify.env'); print((p/'generated/notify.env').read_text())" .verification\practice15-20261225-012805\ansible
+--- stdout ---
+NOTIFICATION_DATA_DIR={{ data_dir }}
+NOTIFICATION_STORAGE_MODE={{ storage_mode }}
+LOG_LEVEL={{ log_level }}
+
+generated/notify.env
+NOTIFICATION_DATA_DIR=/app/var
+NOTIFICATION_STORAGE_MODE=normal
+LOG_LEVEL=DEBUG
+
+
+--- stderr ---
+
+
+=== 18: Значение в контейнере DEBUG ===
+docker exec ri-notify-p15 printenv LOG_LEVEL
+--- stdout ---
+DEBUG
+
+--- stderr ---
+
+
+=== 19: Идентификатор и хранилище DEBUG ===
+docker inspect --format "{{.Id}} {{range .Mounts}}{{.Name}} {{.Destination}}{{end}}" ri-notify-p15
+--- stdout ---
+1c4bfa47731b440827a615a2d653ff3cf16c3efda2f25cae46eaa55012e2351a ri-notify-data-p15 /app/var
+
+--- stderr ---
+
+
+=== 20: Повтор после изменения конфигурации ===
+docker run --rm --memory 128m --network ri-p15 -v ri-notify-data-p15:/app/var:ro -v C:\Users\user\AppData\Local\Temp\ri-labs-f392bd6b\project\.verification\practice15-20261225-012805\ansible:/work:ro ansible-lab:7 python /work/verify.py p15 --resume --message-id e1ad1a17-f490-48e8-83c0-eb3d9bb82444 --expected-count 3
+--- stdout ---
+GET http://ri-predict-p15:8000/ready OK
+GET http://ri-notify-p15:8001/ready OK
+message_id=e1ad1a17-f490-48e8-83c0-eb3d9bb82444
+Volume contains e1ad1a17-f490-48e8-83c0-eb3d9bb82444.txt and its ID in processed_ids.json
+Volume contains e1ad1a17-f490-48e8-83c0-eb3d9bb82444.txt and its ID in processed_ids.json
+POST /notifications duplicate, files_before=3, files_after=3
+
+--- stderr ---
+
+
+=== 21: Сохранённые сообщения ===
+docker exec ri-notify-p15 ls -1 /app/var/messages
+--- stdout ---
+39e548f9-ac16-4899-aaba-ea002fc88fc6.txt
+b52932c0-184a-43f1-9ea0-75073ed88f45.txt
+e1ad1a17-f490-48e8-83c0-eb3d9bb82444.txt
+
+--- stderr ---
+
+
+=== 22: Контрольный повтор DEBUG ===
+docker run --rm --memory 256m --cpus 0.75 -v C:\Users\user\AppData\Local\Temp\ri-labs-f392bd6b\project\.verification\practice15-20261225-012805\ansible:/work -v /var/run/docker.sock:/var/run/docker.sock -w /work ansible-lab:7 ansible-playbook -i inventory.ini site.yml
+--- stdout ---
+
+PLAY [Deploy the configured p15 environment] ***********************************
+
+TASK [runtime : Create the application network without detaching existing peers] ***
+ok: [localhost]
+
+TASK [runtime : Create persistent notification storage] ************************
+ok: [localhost]
+
+TASK [notify : Create the generated configuration directory on the controller] ***
+ok: [localhost]
+
+TASK [notify : Render notification settings] ***********************************
+ok: [localhost]
+
+TASK [notify : Start the notification service with the rendered environment] ***
+ok: [localhost]
+
+TASK [predict : Start the prediction service using Docker DNS] *****************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+--- stderr ---
+/usr/local/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Host 'localhost' is using the discovered Python interpreter at '/usr/local/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+
