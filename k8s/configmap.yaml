@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ri-predict-config
+data:
+  NOTIFICATION_URL: "http://ri-notify:8001"
+  LOG_LEVEL: "INFO"
