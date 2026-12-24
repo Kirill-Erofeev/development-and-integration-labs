@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice18-20261225-014447/practice18-init.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice18-20261225-014447/practice18-init.html",
+  "page_title": "Практика 18 · версия и провайдер",
+  "started_at": "2026-12-25T01:47:48.753343+03:00",
+  "finished_at": "2026-12-25T01:47:49.538800+03:00",
+  "width": 1440,
+  "height": 1126,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice18-init.png",
+  "png_sha256": "b3a764b4cc9032fbd86f347010ded6c3f24c41491c16f2b14295e8470f7e59b5",
+  "provenance_before": {
+    "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "730732ced282205c09eab59661f19a7c38b65747",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice18-20261225-014447/practice18-init.html",
+  "html_sha256": "abc53816724146a6f0b5bd7392d6847f6976e9caf6a26e1d2c568c338008bacb",
+  "labels": [
+    "Версия Terraform",
+    "Инициализация"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": 10
+}

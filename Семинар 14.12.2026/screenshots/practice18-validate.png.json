@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice18-20261225-014447/practice18-validate.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2014.12.2026/evidence/practice18-20261225-014447/practice18-validate.html",
+  "page_title": "Практика 18 · проверка конфигурации",
+  "started_at": "2026-12-25T01:47:49.847125+03:00",
+  "finished_at": "2026-12-25T01:47:50.348662+03:00",
+  "width": 1440,
+  "height": 1000,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice18-validate.png",
+  "png_sha256": "8e150e5b796db68b6aaa55585a77f648ce00a2df7f347bd20bc8fed3c958ff2e",
+  "provenance_before": {
+    "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "730732ced282205c09eab59661f19a7c38b65747",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "730732ced282205c09eab59661f19a7c38b65747",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice18-20261225-014447/practice18-validate.html",
+  "html_sha256": "83cd7c0a60372d23c14d27a94983abd20822f4391e9dc681377bf3f0450d747e",
+  "labels": [
+    "Форматирование",
+    "Валидация"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
