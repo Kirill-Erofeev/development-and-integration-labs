@@ -1,0 +1,117 @@
+
+=== 1: Два процесса Uvicorn ===
+py -3.11 -B -c "import os,pathlib; p=pathlib.Path(os.environ['CHECK_LOGS']); print(*(f'{x}: '+(p/(x+'.log')).read_text(encoding='utf8') for x in ('predict','normal')),sep='\n')"
+--- stdout ---
+predict: INFO:     Started server process [19356]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18100 (Press CTRL+C to quit)
+
+normal: INFO:     Started server process [17804]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18101 (Press CTRL+C to quit)
+
+
+--- stderr ---
+
+
+=== 2: Исходные счётчики ===
+py -3.11 -B -m scripts.labs.check_metrics before dc97b266-d6d2-411a-aac4-5e44154345bf
+--- stdout ---
+GET http://127.0.0.1:18100/metrics 200 predict-before.prom
+GET http://127.0.0.1:18101/metrics 200 notify-before.prom
+notification_requests_total{outcome="created"} 0.0
+notification_requests_total{outcome="duplicate"} 0.0
+notification_requests_total{outcome="conflict"} 0.0
+notification_requests_total{outcome="error"} 0.0
+notification_files_created_total 0.0
+
+--- stderr ---
+
+
+=== 3: Прогноз с X-Request-ID ===
+py -3.11 -B -m scripts.labs.check_metrics predict dc97b266-d6d2-411a-aac4-5e44154345bf
+--- stdout ---
+POST http://127.0.0.1:18100/predict X-Request-ID: dc97b266-d6d2-411a-aac4-5e44154345bf
+200 {'class_id': 0, 'class_name': 'setosa', 'request_id': 'dc97b266-d6d2-411a-aac4-5e44154345bf'}
+Новых файлов: 1
+Файл уведомления: 966c5bd1-7f1d-4efc-a667-f9447d85cc16.txt
+
+--- stderr ---
+
+
+=== 4: Связанные события JSON Lines ===
+py -3.11 -B -m scripts.labs.check_metrics trace dc97b266-d6d2-411a-aac4-5e44154345bf
+--- stdout ---
+{"timestamp": "2026-12-24T21:44:15.206310+00:00", "level": "INFO", "service": "predict", "event": "prediction_completed", "request_id": "dc97b266-d6d2-411a-aac4-5e44154345bf", "class_name": "setosa"}
+{"timestamp": "2026-12-24T21:44:15.212306+00:00", "level": "INFO", "service": "predict", "event": "request_finished", "request_id": "dc97b266-d6d2-411a-aac4-5e44154345bf", "method": "POST", "path": "/predict", "status": 200, "duration_ms": 896.307}
+{"timestamp": "2026-12-24T21:44:15.202313+00:00", "level": "INFO", "service": "notify", "event": "notification_created", "request_id": "dc97b266-d6d2-411a-aac4-5e44154345bf", "method": "POST", "path": "/notifications", "status": 201, "duration_ms": 254.887, "message_id": "966c5bd1-7f1d-4efc-a667-f9447d85cc16"}
+
+--- stderr ---
+
+
+=== 5: Повтор и конфликт ===
+py -3.11 -B -m scripts.labs.check_metrics repeat ba8d8d08-ca40-4690-bccc-47bf2225506e
+--- stdout ---
+POST http://127.0.0.1:18101/notifications 200 {'status': 'duplicate', 'filename': '966c5bd1-7f1d-4efc-a667-f9447d85cc16.txt', 'message_id': '966c5bd1-7f1d-4efc-a667-f9447d85cc16'}
+Файлов: 1, исходное сообщение сохранено
+POST http://127.0.0.1:18101/notifications 409 {'detail': 'Для этого message_id уже сохранён другой текст.'}
+Файлов: 1, исходное сообщение сохранено
+
+--- stderr ---
+
+
+=== 6: Счётчики и гистограммы ===
+py -3.11 -B -m scripts.labs.check_metrics after dc97b266-d6d2-411a-aac4-5e44154345bf
+--- stdout ---
+GET http://127.0.0.1:18100/metrics 200 predict-after.prom
+api_http_requests_total{method="POST",route="/predict",service="predict",status_class="2xx"} 1.0
+api_http_request_duration_seconds_count{method="POST",route="/predict",service="predict"} 1.0
+GET http://127.0.0.1:18101/metrics 200 notify-after.prom
+api_http_requests_total{method="POST",route="/notifications",service="notify",status_class="2xx"} 2.0
+api_http_requests_total{method="POST",route="/notifications",service="notify",status_class="4xx"} 1.0
+api_http_request_duration_seconds_count{method="POST",route="/notifications",service="notify"} 3.0
+notification_requests_total{outcome="created"} 1.0
+notification_requests_total{outcome="duplicate"} 1.0
+notification_requests_total{outcome="conflict"} 1.0
+notification_requests_total{outcome="error"} 0.0
+notification_files_created_total 1.0
+
+--- stderr ---
+
+
+=== 7: Сервис уведомлений ===
+py -3.11 -B -c "import os,subprocess,sys; sys.exit(subprocess.call([sys.executable,'-B','-m','pytest','-v','--no-header','-p','no:cacheprovider'],cwd=os.environ['CHECK_NOTIFY_REPO']))"
+--- stdout ---
+============================= test session starts =============================
+collecting ... collected 12 items
+
+tests/test_notifications.py::test_created_duplicate_conflict_and_restart PASSED [  8%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes0] PASSED [ 16%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes1] PASSED [ 25%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes2] PASSED [ 33%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes3] PASSED [ 41%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes4] PASSED [ 50%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes5] PASSED [ 58%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes6] PASSED [ 66%]
+tests/test_notifications.py::test_concurrent_requests PASSED             [ 75%]
+tests/test_notifications.py::test_recover_after_interrupted_registry_write PASSED [ 83%]
+tests/test_observability.py::test_metrics_logs_and_correlation PASSED    [ 91%]
+tests/test_observability.py::test_reject_remote_metrics_even_with_local_forwarding_header PASSED [100%]
+
+============================= 12 passed in 1.56s ==============================
+
+--- stderr ---
+
+
+=== 8: Сервис предсказаний ===
+py -3.11 -B -m pytest -q -p no:cacheprovider --tb=short
+--- stdout ---
+........................................................................ [ 42%]
+........................................................................ [ 84%]
+..........................                                               [100%]
+170 passed in 33.66s
+
+--- stderr ---
+

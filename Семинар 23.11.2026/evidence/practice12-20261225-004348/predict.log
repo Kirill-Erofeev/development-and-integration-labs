@@ -1,0 +1,8 @@
+INFO:     Started server process [19356]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18100 (Press CTRL+C to quit)
+{"timestamp": "2026-12-24T21:44:09.597300+00:00", "level": "INFO", "service": "predict", "event": "request_finished", "request_id": "a21f5000-8b63-4f82-8ec5-befc32ba66f4", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 4.356}
+{"timestamp": "2026-12-24T21:44:15.206310+00:00", "level": "INFO", "service": "predict", "event": "prediction_completed", "request_id": "dc97b266-d6d2-411a-aac4-5e44154345bf", "class_name": "setosa"}
+{"timestamp": "2026-12-24T21:44:15.212306+00:00", "level": "INFO", "service": "predict", "event": "request_finished", "request_id": "dc97b266-d6d2-411a-aac4-5e44154345bf", "method": "POST", "path": "/predict", "status": 200, "duration_ms": 896.307}
+{"timestamp": "2026-12-24T21:44:21.224264+00:00", "level": "INFO", "service": "predict", "event": "request_finished", "request_id": "5184a49a-4dd1-4585-9ef7-512e779314b4", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 1.73}

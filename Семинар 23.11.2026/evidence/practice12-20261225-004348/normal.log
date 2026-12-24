@@ -1,0 +1,9 @@
+INFO:     Started server process [17804]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18101 (Press CTRL+C to quit)
+{"timestamp": "2026-12-24T21:44:10.208961+00:00", "level": "INFO", "service": "notify", "event": "request_finished", "request_id": "834c94e8-8bb3-49df-b92b-fccb4c778dcb", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 2.107}
+{"timestamp": "2026-12-24T21:44:15.202313+00:00", "level": "INFO", "service": "notify", "event": "notification_created", "request_id": "dc97b266-d6d2-411a-aac4-5e44154345bf", "method": "POST", "path": "/notifications", "status": 201, "duration_ms": 254.887, "message_id": "966c5bd1-7f1d-4efc-a667-f9447d85cc16"}
+{"timestamp": "2026-12-24T21:44:18.764548+00:00", "level": "WARNING", "service": "notify", "event": "notification_duplicate", "request_id": "9c2e498f-83f1-4b74-b018-953ea6f3f193", "method": "POST", "path": "/notifications", "status": 200, "duration_ms": 2.245, "message_id": "966c5bd1-7f1d-4efc-a667-f9447d85cc16"}
+{"timestamp": "2026-12-24T21:44:19.308964+00:00", "level": "ERROR", "service": "notify", "event": "notification_conflict", "request_id": "37cc1e50-06b4-4d15-9084-ac3937905826", "method": "POST", "path": "/notifications", "status": 409, "duration_ms": 3.263, "message_id": "966c5bd1-7f1d-4efc-a667-f9447d85cc16", "error_type": "user", "reason": "message_conflict"}
+{"timestamp": "2026-12-24T21:44:21.699738+00:00", "level": "INFO", "service": "notify", "event": "request_finished", "request_id": "b59eeaa8-580f-4e8d-bbad-4c3ec81cc5c0", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 1.958}

@@ -1,0 +1,4 @@
+# HELP api_http_requests_total Completed HTTP requests.
+# TYPE api_http_requests_total counter
+# HELP api_http_request_duration_seconds HTTP request duration in seconds.
+# TYPE api_http_request_duration_seconds histogram

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2023.11.2026/evidence/practice12-20261225-004348/practice12-tests.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2023.11.2026/evidence/practice12-20261225-004348/practice12-tests.html",
+  "page_title": "Практика 12 · тесты двух сервисов",
+  "started_at": "2026-12-25T00:45:59.529653+03:00",
+  "finished_at": "2026-12-25T00:45:59.916871+03:00",
+  "width": 1440,
+  "height": 1362,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice12-tests.png",
+  "png_sha256": "2088292f96a03a460701c474396848f411e37f9048c62aae96d4488b131bd483",
+  "provenance_before": {
+    "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice12-20261225-004348/practice12-tests.html",
+  "html_sha256": "fdc14c989c0a1e4f2fcc28107181f3bedbb2bc8a2c6c51e2c2a0fefc37de3fbf",
+  "labels": [
+    "Сервис уведомлений",
+    "Сервис предсказаний"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": 10
+}
