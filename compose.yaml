@@ -10,6 +10,11 @@ services:
       - "127.0.0.1:8080:8000"
     environment:
       ML_MODEL_PATH: /app/models/model.pkl
+      NOTIFICATION_URL: http://notify:8001
+      NOTIFICATION_TIMEOUT: "3"
+    depends_on:
+      notify:
+        condition: service_healthy
     cpus: 1.0
     mem_limit: 512m
     healthcheck:
@@ -27,6 +32,26 @@ services:
       retries: 6
     networks:
       - app_net
+
+  notify:
+    build:
+      context: ${NOTIFY_CONTEXT:-../Разработка и интеграция - сервис уведомлений}
+    image: ri-notify:course
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment:
+      NOTIFICATION_DATA_DIR: /app/var
+    volumes:
+      - notify_data:/app/var
+    networks:
+      - app_net
+    cpus: 0.5
+    mem_limit: 192m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/openapi.json',timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
 
   client:
     build:
@@ -50,3 +75,6 @@ services:
 networks:
   app_net:
     driver: bridge
+
+volumes:
+  notify_data:

@@ -18,6 +18,7 @@ from src.request_id import (
 )
 
 from .prediction import predict_and_notify
+from .notification_client import DeliveryError, NotificationClient
 from .schemas import (
     HealthResponse, ModelInfoErrorResponse, ModelInfoResponse,
     PredictErrorResponse, PredictRequest, PredictResponse,
@@ -39,6 +40,11 @@ def create_app(model_path: Path | None = None) -> FastAPI:
     )
 
     notification_dir = Path(os.environ.get("NOTIFICATIONS_DIR") or PROJECT_ROOT / "var" / "notifications")
+
+    mode = os.getenv("NOTIFICATION_MODE", "http")
+    if mode not in {"local", "http"}:
+        raise ValueError("Неизвестный режим доставки")
+    notifications = NotificationClient.from_env() if mode == "http" else None
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
@@ -135,7 +141,10 @@ def create_app(model_path: Path | None = None) -> FastAPI:
             200: {"headers": REQUEST_ID_HEADERS},
             400: {"model": PredictErrorResponse, "description": "Не удалось прочитать тело запроса", "headers": REQUEST_ID_HEADERS},
             422: {"model": PredictErrorResponse, "description": "Неверный запрос", "headers": REQUEST_ID_HEADERS},
-            503: {"model": PredictErrorResponse, "description": "Модель не загружена", "headers": REQUEST_ID_HEADERS},
+            409: {"model": PredictErrorResponse, "description": "Конфликт уведомления", "headers": REQUEST_ID_HEADERS},
+            502: {"model": PredictErrorResponse, "description": "Некорректный ответ уведомлений", "headers": REQUEST_ID_HEADERS},
+            503: {"model": PredictErrorResponse, "description": "Зависимость недоступна", "headers": REQUEST_ID_HEADERS},
+            504: {"model": PredictErrorResponse, "description": "Истекло время ожидания", "headers": REQUEST_ID_HEADERS},
             500: {"model": PredictErrorResponse, "description": "Не удалось выполнить прогноз", "headers": REQUEST_ID_HEADERS},
         },
     )
@@ -152,12 +161,14 @@ def create_app(model_path: Path | None = None) -> FastAPI:
             raise HTTPException(status_code=503, detail="Модель не готова к предсказанию")
         features = [[getattr(payload, column) for column in FEATURE_COLUMNS]]
         try:
-            result = predict_and_notify(service, features, request.state.request_id, notification_dir)
+            result = predict_and_notify(service, features, request.state.request_id, notification_dir, notifications)
             response = PredictResponse(
                 class_id=result["predicted_class"],
                 class_name=result["predicted_name"],
                 request_id=request.state.request_id,
             )
+        except DeliveryError as exc:
+            raise HTTPException(status_code=exc.status, detail=exc.reason) from None
         except Exception:
             # Keep internal estimator errors and input values out of the response and log.
             raise HTTPException(status_code=500, detail="Не удалось выполнить прогноз") from None

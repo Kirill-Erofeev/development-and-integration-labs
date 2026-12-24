@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2016.11.2026/evidence/practice11-20261224-230019/practice11-predict.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2016.11.2026/evidence/practice11-20261224-230019/practice11-predict.html",
+  "page_title": "Практика 11 · прогноз и передача по HTTP",
+  "started_at": "2026-12-24T23:01:14.253286+03:00",
+  "finished_at": "2026-12-24T23:01:14.574457+03:00",
+  "width": 1440,
+  "height": 1000,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice11-predict.png",
+  "png_sha256": "0c622316702dc8649007bf0acf2cf4b2b54ae5607c94983fcce39c92b5c449d0",
+  "provenance_before": {
+    "head_sha": "dbb39c4d0e13d45574d300b272767f4a5f03d4d0",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "dbb39c4d0e13d45574d300b272767f4a5f03d4d0",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "dbb39c4d0e13d45574d300b272767f4a5f03d4d0",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice11-20261224-230019/practice11-predict.html",
+  "html_sha256": "2ec1da3720e07ef8ddad3b0c8ea61c148104ad8bbb5286ab04c0de21cd311e93",
+  "labels": [
+    "Прогноз и передача по http"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

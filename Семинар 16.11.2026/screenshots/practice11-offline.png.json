@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2016.11.2026/evidence/practice11-20261224-230019/practice11-offline.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2016.11.2026/evidence/practice11-20261224-230019/practice11-offline.html",
+  "page_title": "Практика 11 · отказ зависимости",
+  "started_at": "2026-12-24T23:01:14.825746+03:00",
+  "finished_at": "2026-12-24T23:01:15.138198+03:00",
+  "width": 1440,
+  "height": 1000,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice11-offline.png",
+  "png_sha256": "499529e8b5c8ceae45458878940ec5209d01b3e05583fe8e7c817f6170613cd9",
+  "provenance_before": {
+    "head_sha": "dbb39c4d0e13d45574d300b272767f4a5f03d4d0",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "dbb39c4d0e13d45574d300b272767f4a5f03d4d0",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "dbb39c4d0e13d45574d300b272767f4a5f03d4d0",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice11-20261224-230019/practice11-offline.html",
+  "html_sha256": "f809f290eb54500e04b3e74e6416df3ae739b572eaaa1c567d80f14a8e8e943b",
+  "labels": [
+    "Сервис уведомлений остановлен"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

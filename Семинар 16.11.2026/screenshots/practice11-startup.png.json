@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2016.11.2026/evidence/practice11-20261224-230019/practice11-startup.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2016.11.2026/evidence/practice11-20261224-230019/practice11-startup.html",
+  "page_title": "Практика 11 · два HTTP-сервиса",
+  "started_at": "2026-12-24T23:01:12.175250+03:00",
+  "finished_at": "2026-12-24T23:01:12.475676+03:00",
+  "width": 1440,
+  "height": 1000,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice11-startup.png",
+  "png_sha256": "13a434ef039d0959033896e4bc873914b2a895a1b2c29a4cddaa207bc77e086e",
+  "provenance_before": {
+    "head_sha": "dbb39c4d0e13d45574d300b272767f4a5f03d4d0",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "dbb39c4d0e13d45574d300b272767f4a5f03d4d0",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "dbb39c4d0e13d45574d300b272767f4a5f03d4d0",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice11-20261224-230019/practice11-startup.html",
+  "html_sha256": "7cc37d74b4ab0180f70f6787a595598afffb2f525d85cc6183c54529c3411838",
+  "labels": [
+    "Два процесса Uvicorn"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
