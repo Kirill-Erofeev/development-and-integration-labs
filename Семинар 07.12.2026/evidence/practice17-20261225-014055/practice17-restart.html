@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 17 · замена Pod с сохранением файла</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 17 · замена Pod с сохранением файла</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T01:40:55.900489+03:00 — 2026-12-25T01:41:44.208998+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 5 из 26</div><section><h2>До перезапуска</h2><pre>&gt; kubectl -n ri-p16 get pods -l app=ri-notify -o name
+Код завершения: 0; ожидаемый: 0; длительность: 0.156 с
+
+stdout:
+pod/ri-notify-77759b5666-2wl5z
+</pre></section><section><h2>Замена Pod</h2><pre>&gt; kubectl -n ri-p16 rollout restart deployment/ri-notify
+Код завершения: 0; ожидаемый: 0; длительность: 0.235 с
+
+stdout:
+deployment.apps/ri-notify restarted
+</pre></section><section><h2>Готовность notify после перезапуска</h2><pre>&gt; kubectl -n ri-p16 rollout status deployment/ri-notify --timeout=240s
+Код завершения: 0; ожидаемый: 0; длительность: 8.328 с
+
+stdout:
+Waiting for deployment &quot;ri-notify&quot; rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment &quot;ri-notify&quot; rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment &quot;ri-notify&quot; rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment &quot;ri-notify&quot; rollout to finish: 0 of 1 updated replicas are available...
+deployment &quot;ri-notify&quot; successfully rolled out
+</pre></section><section><h2>После перезапуска</h2><pre>&gt; kubectl -n ri-p16 get pvc,pods
+Код завершения: 0; ожидаемый: 0; длительность: 0.172 с
+
+stdout:
+NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/ri-notify-data   Bound    pvc-6a16dadc-4b25-48e7-b2e5-00dafe645dc0   1Gi        RWO            standard       &lt;unset&gt;                 38s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/ri-notify-7f6d5bdc67-f2z9k    1/1     Running   0          9s
+pod/ri-predict-849597dc6d-4p4zd   1/1     Running   0          38s
+</pre></section><section><h2>Файлы до повтора</h2><pre>&gt; kubectl -n ri-p16 exec deployment/ri-notify -- python -c &quot;from pathlib import Path; files=sorted(p.name for p in Path(&#x27;/app/var/messages&#x27;).glob(&#x27;*.txt&#x27;)); print(&#x27;files:&#x27;,len(files),*files,sep=&#x27;\n&#x27;)&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.36 с
+
+stdout:
+files:
+1
+616a9fdc-a854-44f2-bf0f-7c20bac608b0.txt
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>
