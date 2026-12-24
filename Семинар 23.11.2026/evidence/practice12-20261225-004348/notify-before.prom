@@ -1,0 +1,22 @@
+# HELP api_http_requests_total Completed HTTP requests.
+# TYPE api_http_requests_total counter
+# HELP api_http_request_duration_seconds HTTP request duration in seconds.
+# TYPE api_http_request_duration_seconds histogram
+# HELP notification_requests_total Notification processing attempts.
+# TYPE notification_requests_total counter
+notification_requests_total{outcome="created"} 0.0
+notification_requests_total{outcome="duplicate"} 0.0
+notification_requests_total{outcome="conflict"} 0.0
+notification_requests_total{outcome="error"} 0.0
+# HELP notification_requests_created Notification processing attempts.
+# TYPE notification_requests_created gauge
+notification_requests_created{outcome="created"} 1.798148645016393e+09
+notification_requests_created{outcome="duplicate"} 1.798148645016393e+09
+notification_requests_created{outcome="conflict"} 1.798148645016393e+09
+notification_requests_created{outcome="error"} 1.798148645016393e+09
+# HELP notification_files_created_total Published message files.
+# TYPE notification_files_created_total counter
+notification_files_created_total 0.0
+# HELP notification_files_created_created Published message files.
+# TYPE notification_files_created_created gauge
+notification_files_created_created 1.798148645016393e+09

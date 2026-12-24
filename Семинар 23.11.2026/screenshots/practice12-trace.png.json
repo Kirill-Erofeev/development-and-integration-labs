@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2023.11.2026/evidence/practice12-20261225-004348/practice12-trace.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2023.11.2026/evidence/practice12-20261225-004348/practice12-trace.html",
+  "page_title": "Практика 12 · один запрос в двух журналах",
+  "started_at": "2026-12-25T00:45:57.353786+03:00",
+  "finished_at": "2026-12-25T00:45:57.902210+03:00",
+  "width": 1440,
+  "height": 1214,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice12-trace.png",
+  "png_sha256": "4e7cffe58d1b305d5c43c0875d9e9ab9e66aa67ef7b8bc09a1e002de6ebca4e2",
+  "provenance_before": {
+    "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice12-20261225-004348/practice12-trace.html",
+  "html_sha256": "dc5d610457161d029b3fdfbf71ac21bd204ecb07884fdb96fb8adf1865c7609d",
+  "labels": [
+    "Прогноз с X-Request-ID",
+    "Связанные события JSON Lines"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

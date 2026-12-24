@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "title": "Метрики и мониторинг",
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+  "started_at": "2026-12-25T00:43:49.651487+03:00",
+  "finished_at": "2026-12-25T00:45:12.247175+03:00",
+  "status": "succeeded",
+  "log_file": "commands.log",
+  "commands": [
+    {
+      "sequence": 1,
+      "label": "Два процесса Uvicorn",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-c",
+        "import os,pathlib; p=pathlib.Path(os.environ['CHECK_LOGS']); print(*(f'{x}: '+(p/(x+'.log')).read_text(encoding='utf8') for x in ('predict','normal')),sep='\\n')"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T00:44:05.700051+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T00:44:05.893240+03:00",
+      "duration_seconds": 0.187,
+      "provenance_after": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 237,
+        "length": 427,
+        "sha256": "99e37915e7803e509d26ceb62141ab4ebfdb926cd3bd7a028f1efc5b5872e246",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 680,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 2,
+      "label": "Исходные счётчики",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "scripts.labs.check_metrics",
+        "before",
+        "dc97b266-d6d2-411a-aac4-5e44154345bf"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T00:44:06.390187+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T00:44:10.720720+03:00",
+      "duration_seconds": 4.328,
+      "provenance_after": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 828,
+        "length": 366,
+        "sha256": "86afc77d3508968aa53696a9cebe03ae367eb64d048cc92bc8ffaad1b207f2dd",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 1210,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 3,
+      "label": "Прогноз с X-Request-ID",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "scripts.labs.check_metrics",
+        "predict",
+        "dc97b266-d6d2-411a-aac4-5e44154345bf"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T00:44:11.792685+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T00:44:15.343936+03:00",
+      "duration_seconds": 3.547,
+      "provenance_after": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 1356,
+        "length": 290,
+        "sha256": "58889b2576e26135671194188ca7bdc8d54d41ff930952b4a5f6e9d9943b3b56",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 1662,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 4,
+      "label": "Связанные события JSON Lines",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "scripts.labs.check_metrics",
+        "trace",
+        "dc97b266-d6d2-411a-aac4-5e44154345bf"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T00:44:16.128842+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T00:44:16.802778+03:00",
+      "duration_seconds": 0.671,
+      "provenance_after": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 1820,
+        "length": 764,
+        "sha256": "6a45285b1cbc30cbd900b463ee289258bd9f62f7fa308eac6dd73b4d0ecfbc74",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 2600,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 5,
+      "label": "Повтор и конфликт",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "scripts.labs.check_metrics",
+        "repeat",
+        "ba8d8d08-ca40-4690-bccc-47bf2225506e"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T00:44:17.409506+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T00:44:19.403081+03:00",
+      "duration_seconds": 2.0,
+      "provenance_after": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 2747,
+        "length": 466,
+        "sha256": "60fcd74f751225c91508179cb01b62ca0dc6111677e8628657b8421279485baf",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 3229,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 6,
+      "label": "Счётчики и гистограммы",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "scripts.labs.check_metrics",
+        "after",
+        "dc97b266-d6d2-411a-aac4-5e44154345bf"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T00:44:19.874101+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T00:44:21.838438+03:00",
+      "duration_seconds": 1.953,
+      "provenance_after": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 3385,
+        "length": 863,
+        "sha256": "dea7b81d9a51edbe6e33caea03dab1aeef6190751916e9417a44a4862cdb7f48",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 4264,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 7,
+      "label": "Сервис уведомлений",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-c",
+        "import os,subprocess,sys; sys.exit(subprocess.call([sys.executable,'-B','-m','pytest','-v','--no-header','-p','no:cacheprovider'],cwd=os.environ['CHECK_NOTIFY_REPO']))"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T00:44:22.922447+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T00:44:26.159077+03:00",
+      "duration_seconds": 3.235,
+      "provenance_after": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 4513,
+        "length": 1297,
+        "sha256": "b7960c16718ead3082edf0303607f7511bf97c0e3644055581bcd6c4d3664d7f",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 5826,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 8,
+      "label": "Сервис предсказаний",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short"
+      ],
+      "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+      "started_at": "2026-12-25T00:44:26.906553+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-25T00:45:11.877676+03:00",
+      "duration_seconds": 44.969,
+      "provenance_after": {
+        "head_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+        "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "43f91ee0a1ed7870c9591611fe55df5650e529cd",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 5948,
+        "length": 265,
+        "sha256": "29a154bbca450447096feb36d85c60057afe3a5d525413af025cb3ef6077b45f",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 6229,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    }
+  ]
+}

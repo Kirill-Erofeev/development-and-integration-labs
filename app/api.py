@@ -13,12 +13,11 @@ from src.model_service import ModelService
 from src.request_id import (
     configure_prediction_logging,
     log_prediction,
-    log_prediction_error,
-    resolve_request_id,
 )
 
 from .prediction import predict_and_notify
 from .notification_client import DeliveryError, NotificationClient
+from .observability import install_observability
 from .schemas import (
     HealthResponse, ModelInfoErrorResponse, ModelInfoResponse,
     PredictErrorResponse, PredictRequest, PredictResponse,
@@ -69,17 +68,7 @@ def create_app(model_path: Path | None = None) -> FastAPI:
     )
     application.state.model_service = None
 
-    @application.middleware("http")
-    async def request_identity(request: Request, call_next):
-        if request.method != "POST" or request.url.path != "/predict":
-            return await call_next(request)
-        request_id = resolve_request_id(request.headers.get("X-Request-ID"))
-        request.state.request_id = request_id
-        response = await call_next(request)
-        response.headers["X-Request-ID"] = request_id
-        if response.status_code >= 400:
-            log_prediction_error(request_id, response.status_code)
-        return response
+    install_observability(application)
 
     @application.exception_handler(RequestValidationError)
     async def validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
@@ -168,6 +157,7 @@ def create_app(model_path: Path | None = None) -> FastAPI:
                 request_id=request.state.request_id,
             )
         except DeliveryError as exc:
+            request.state.delivery_error = exc.reason
             raise HTTPException(status_code=exc.status, detail=exc.reason) from None
         except Exception:
             # Keep internal estimator errors and input values out of the response and log.
