@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2030.11.2026/evidence/practice14-20261225-005527/practice14-repeat.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2030.11.2026/evidence/practice14-20261225-005527/practice14-repeat.html",
+  "page_title": "Практика 14 · повтор без изменений",
+  "started_at": "2026-12-25T00:56:50.013236+03:00",
+  "finished_at": "2026-12-25T00:56:50.515973+03:00",
+  "width": 1440,
+  "height": 1459,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice14-repeat.png",
+  "png_sha256": "2a3874c169a6bb09f25ab5a9b52cf82b28cd0acde9288d4ec004d93c7aefa351",
+  "provenance_before": {
+    "head_sha": "03c1f78353261b842ec0104f474436602e711263",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "03c1f78353261b842ec0104f474436602e711263",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "03c1f78353261b842ec0104f474436602e711263",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice14-20261225-005527/practice14-repeat.html",
+  "html_sha256": "0b1896e71549dc97d8e9742b0e44f75dee079464fd686eaf2703fc9ab09447ed",
+  "labels": [
+    "Повторное применение"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": 23
+}

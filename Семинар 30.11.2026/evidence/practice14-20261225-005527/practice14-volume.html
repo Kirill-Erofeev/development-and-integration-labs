@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 14 · идемпотентность и данные тома</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 14 · идемпотентность и данные тома</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T00:55:27.857561+03:00 — 2026-12-25T00:56:44.206023+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 2 из 13</div><section><h2>Прогноз, создание, повтор и проверка тома</h2><pre>&gt; docker run --rm --memory 128m --network ri-p14 -v ri-notify-data-p14:/app/var:ro -v .\.verification\practice14-20261225-005527\ansible:/work:ro ansible-lab:7 python /work/verify.py p14 --message-id 08369a58-7791-4bcf-b02c-0391dbd6f46b
+Код завершения: 0; ожидаемый: 0; длительность: 1.625 с
+
+stdout:
+GET http://ri-predict-p14:8000/ready OK
+GET http://ri-notify-p14:8001/ready OK
+message_id=08369a58-7791-4bcf-b02c-0391dbd6f46b
+POST /predict request_id=3a02db2f-ab68-408b-9417-7ba08339168d, new file=ebb4aba1-a2e1-4076-9883-bc442141bba8.txt
+POST /notifications created 08369a58-7791-4bcf-b02c-0391dbd6f46b.txt
+Volume contains 08369a58-7791-4bcf-b02c-0391dbd6f46b.txt and its ID in processed_ids.json
+Volume contains 08369a58-7791-4bcf-b02c-0391dbd6f46b.txt and its ID in processed_ids.json
+POST /notifications duplicate, files_before=2, files_after=2
+</pre></section><section><h2>Файлы в томе</h2><pre>&gt; docker exec ri-notify-p14 ls -1 /app/var/messages
+Код завершения: 0; ожидаемый: 0; длительность: 0.188 с
+
+stdout:
+08369a58-7791-4bcf-b02c-0391dbd6f46b.txt
+ebb4aba1-a2e1-4076-9883-bc442141bba8.txt
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>
