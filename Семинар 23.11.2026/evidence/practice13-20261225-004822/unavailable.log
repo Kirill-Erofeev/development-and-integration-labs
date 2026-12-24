@@ -1,0 +1,10 @@
+{"timestamp": "2026-12-24T21:48:40.044267+00:00", "level": "INFO", "service": "notify", "event": "service_started", "request_id": "4d083af7-846b-473e-b13d-2eae81463752", "log_level": "INFO"}
+INFO:     Started server process [24080]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18101 (Press CTRL+C to quit)
+{"timestamp": "2026-12-24T21:48:42.895494+00:00", "level": "ERROR", "service": "notify", "event": "request_finished", "request_id": "45871c52-d7d7-48b6-8eef-78ff917cb002", "method": "GET", "path": "/ready", "status": 503, "duration_ms": 1.627, "error_type": "system", "reason": "storage_unavailable"}
+{"timestamp": "2026-12-24T21:48:43.345504+00:00", "level": "INFO", "service": "notify", "event": "request_finished", "request_id": "45871c52-d7d7-48b6-8eef-78ff917cb002", "method": "GET", "path": "/health", "status": 200, "duration_ms": 0.711}
+{"timestamp": "2026-12-24T21:48:43.798218+00:00", "level": "ERROR", "service": "notify", "event": "request_finished", "request_id": "45871c52-d7d7-48b6-8eef-78ff917cb002", "method": "GET", "path": "/ready", "status": 503, "duration_ms": 0.634, "error_type": "system", "reason": "storage_unavailable"}
+{"timestamp": "2026-12-24T21:48:45.842079+00:00", "level": "ERROR", "service": "notify", "event": "notification_error", "request_id": "9e37f476-b279-478f-b5ec-3810ca038d35", "method": "POST", "path": "/notifications", "status": 503, "duration_ms": 2.352, "message_id": "8351654a-12be-4eb0-a0a7-dde44734cd69", "error_type": "system", "reason": "storage_unavailable"}
+{"timestamp": "2026-12-24T21:48:49.114292+00:00", "level": "INFO", "service": "notify", "event": "request_finished", "request_id": "403dcc0b-91fb-4501-8731-8f0261e3d60d", "method": "GET", "path": "/metrics", "status": 200, "duration_ms": 1.713}

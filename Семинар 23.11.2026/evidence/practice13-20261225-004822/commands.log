@@ -1,0 +1,123 @@
+
+=== 1: Штатный режим ===
+py -3.11 -B -m scripts.labs.check_metrics health 8ae96368-d0e7-4b97-8753-cbfa66b776f3
+--- stdout ---
+GET http://127.0.0.1:18100/health 200 {'status': 'ok', 'model_loaded': True}
+GET http://127.0.0.1:18100/ready 200 {'status': 'ready'}
+GET http://127.0.0.1:18101/health 200 {'status': 'ok'}
+GET http://127.0.0.1:18101/ready 200 {'status': 'ready'}
+
+--- stderr ---
+
+
+=== 2: Прогноз с X-Request-ID ===
+py -3.11 -B -m scripts.labs.check_metrics predict 18287fb4-e827-46e7-a197-1ef85f0a4758
+--- stdout ---
+POST http://127.0.0.1:18100/predict X-Request-ID: 18287fb4-e827-46e7-a197-1ef85f0a4758
+200 {'class_id': 0, 'class_name': 'setosa', 'request_id': '18287fb4-e827-46e7-a197-1ef85f0a4758'}
+Новых файлов: 1
+Файл уведомления: 6423c31e-5981-48a8-8103-2e8092911127.txt
+
+--- stderr ---
+
+
+=== 3: Идемпотентность ===
+py -3.11 -B -m scripts.labs.check_metrics repeat d7c61366-0df7-4837-8c70-2521081fd555
+--- stdout ---
+POST http://127.0.0.1:18101/notifications 200 {'status': 'duplicate', 'filename': '6423c31e-5981-48a8-8103-2e8092911127.txt', 'message_id': '6423c31e-5981-48a8-8103-2e8092911127'}
+Файлов: 1, исходное сообщение сохранено
+POST http://127.0.0.1:18101/notifications 409 {'detail': 'Для этого message_id уже сохранён другой текст.'}
+Файлов: 1, исходное сообщение сохранено
+
+--- stderr ---
+
+
+=== 4: NOTIFICATION_STORAGE_MODE=unavailable ===
+py -3.11 -B -m scripts.labs.check_metrics down 45871c52-d7d7-48b6-8eef-78ff917cb002
+--- stdout ---
+GET http://127.0.0.1:18100/health 200 {'status': 'ok', 'model_loaded': True}
+GET http://127.0.0.1:18100/ready 503 {'status': 'not_ready', 'reason': 'notification_service_unavailable'}
+GET http://127.0.0.1:18101/health 200 {'status': 'ok'}
+GET http://127.0.0.1:18101/ready 503 {'status': 'not_ready', 'reason': 'storage_unavailable'}
+
+--- stderr ---
+
+
+=== 5: Ошибка зависимости ===
+py -3.11 -B -m scripts.labs.check_metrics rejected 9e37f476-b279-478f-b5ec-3810ca038d35
+--- stdout ---
+POST http://127.0.0.1:18100/predict X-Request-ID: 9e37f476-b279-478f-b5ec-3810ca038d35
+503 {'detail': 'notification_service_unavailable', 'request_id': '9e37f476-b279-478f-b5ec-3810ca038d35'}
+Новых файлов: 0
+
+--- stderr ---
+
+
+=== 6: Связанные ошибки в журналах ===
+py -3.11 -B -m scripts.labs.check_metrics error 9e37f476-b279-478f-b5ec-3810ca038d35
+--- stdout ---
+{"timestamp": "2026-12-24T21:48:45.844077+00:00", "level": "ERROR", "service": "predict", "event": "prediction_failed", "request_id": "9e37f476-b279-478f-b5ec-3810ca038d35", "status_code": 503, "error_type": "system", "reason": "prediction_failed"}
+{"timestamp": "2026-12-24T21:48:45.844077+00:00", "level": "ERROR", "service": "predict", "event": "request_finished", "request_id": "9e37f476-b279-478f-b5ec-3810ca038d35", "method": "POST", "path": "/predict", "status": 503, "duration_ms": 501.554, "error_type": "integration", "reason": "notification_service_unavailable"}
+{"timestamp": "2026-12-24T21:48:45.842079+00:00", "level": "ERROR", "service": "notify", "event": "notification_error", "request_id": "9e37f476-b279-478f-b5ec-3810ca038d35", "method": "POST", "path": "/notifications", "status": 503, "duration_ms": 2.352, "message_id": "8351654a-12be-4eb0-a0a7-dde44734cd69", "error_type": "system", "reason": "storage_unavailable"}
+
+--- stderr ---
+
+
+=== 7: Счётчики ошибок и созданных файлов ===
+py -3.11 -B -m scripts.labs.check_metrics failure 9e37f476-b279-478f-b5ec-3810ca038d35
+--- stdout ---
+GET http://127.0.0.1:18100/metrics 200 predict-failure.prom
+api_http_requests_total{method="POST",route="/predict",service="predict",status_class="2xx"} 1.0
+api_http_requests_total{method="POST",route="/predict",service="predict",status_class="5xx"} 1.0
+api_http_request_duration_seconds_count{method="POST",route="/predict",service="predict"} 2.0
+GET http://127.0.0.1:18101/metrics 200 notify-failure.prom
+api_http_requests_total{method="POST",route="/notifications",service="notify",status_class="5xx"} 1.0
+api_http_request_duration_seconds_count{method="POST",route="/notifications",service="notify"} 1.0
+notification_requests_total{outcome="created"} 0.0
+notification_requests_total{outcome="duplicate"} 0.0
+notification_requests_total{outcome="conflict"} 0.0
+notification_requests_total{outcome="error"} 1.0
+notification_files_created_total 0.0
+
+--- stderr ---
+
+
+=== 8: Сервис уведомлений ===
+py -3.11 -B -c "import os,subprocess,sys; sys.exit(subprocess.call([sys.executable,'-B','-m','pytest','-v','--no-header','-p','no:cacheprovider'],cwd=os.environ['CHECK_NOTIFY_REPO']))"
+--- stdout ---
+============================= test session starts =============================
+collecting ... collected 17 items
+
+tests/test_health.py::test_probes_have_no_side_effects PASSED            [  5%]
+tests/test_health.py::test_storage_damage_is_detected_without_repair[messages] PASSED [ 11%]
+tests/test_health.py::test_storage_damage_is_detected_without_repair[processed_ids.json] PASSED [ 17%]
+tests/test_health.py::test_storage_damage_is_detected_without_repair[.write.lock] PASSED [ 23%]
+tests/test_health.py::test_simulated_storage_outage PASSED               [ 29%]
+tests/test_notifications.py::test_created_duplicate_conflict_and_restart PASSED [ 35%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes0] PASSED [ 41%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes1] PASSED [ 47%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes2] PASSED [ 52%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes3] PASSED [ 58%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes4] PASSED [ 64%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes5] PASSED [ 70%]
+tests/test_notifications.py::test_reject_bad_payload_before_storage[changes6] PASSED [ 76%]
+tests/test_notifications.py::test_concurrent_requests PASSED             [ 82%]
+tests/test_notifications.py::test_recover_after_interrupted_registry_write PASSED [ 88%]
+tests/test_observability.py::test_metrics_logs_and_correlation PASSED    [ 94%]
+tests/test_observability.py::test_reject_remote_metrics_even_with_local_forwarding_header PASSED [100%]
+
+============================= 17 passed in 1.14s ==============================
+
+--- stderr ---
+
+
+=== 9: Сервис предсказаний ===
+py -3.11 -B -m pytest -q -p no:cacheprovider --tb=short
+--- stdout ---
+........................................................................ [ 41%]
+........................................................................ [ 82%]
+...............................                                          [100%]
+175 passed in 16.63s
+
+--- stderr ---
+

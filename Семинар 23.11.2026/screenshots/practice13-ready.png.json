@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2023.11.2026/evidence/practice13-20261225-004822/practice13-ready.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2023.11.2026/evidence/practice13-20261225-004822/practice13-ready.html",
+  "page_title": "Практика 13 · штатная готовность и прогноз",
+  "started_at": "2026-12-25T00:49:16.106450+03:00",
+  "finished_at": "2026-12-25T00:49:19.063348+03:00",
+  "width": 1440,
+  "height": 1097,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice13-ready.png",
+  "png_sha256": "5b2610bfab3e99b0e1dc3fc495ac78c79be3ef5c21b8a14264f2c2d98c17a44a",
+  "provenance_before": {
+    "head_sha": "e6af0b1eb905f1ec1b329eb5dc320e196e92383f",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "e6af0b1eb905f1ec1b329eb5dc320e196e92383f",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "e6af0b1eb905f1ec1b329eb5dc320e196e92383f",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice13-20261225-004822/practice13-ready.html",
+  "html_sha256": "6547d4d1b53c096babe0a7e1c09f9aabac4545f1a8fd55d78b139927c9d12463",
+  "labels": [
+    "Штатный режим",
+    "Прогноз с X-Request-ID"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
