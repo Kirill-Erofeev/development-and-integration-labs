@@ -27,6 +27,18 @@ class NotificationClient:
             raise ValueError("NOTIFICATION_TIMEOUT должен быть конечным положительным числом")
         return cls(url, timeout)
 
+    def ready(self, request_id: str) -> bool:
+        """Readiness never submits a notification or retries the dependency."""
+        try:
+            response = httpx.get(
+                self.base_url + "/ready", headers={"X-Request-ID": request_id},
+                timeout=min(self.timeout, 1.0), trust_env=False,
+            )
+            body = response.json()
+            return response.status_code == 200 and isinstance(body, dict) and body.get("status") == "ready"
+        except (httpx.RequestError, ValueError):
+            return False
+
     def send(self, message_id: str, text: str, request_id: str) -> str:
         """A successful HTTP code alone does not confirm the requested file."""
         try:
