@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice21-20261225-120109/practice21-recover.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice21-20261225-120109/practice21-recover.html",
+  "page_title": "Практика 21 · доставка после восстановления",
+  "started_at": "2026-12-25T12:03:52.517652+03:00",
+  "finished_at": "2026-12-25T12:03:52.976915+03:00",
+  "width": 1440,
+  "height": 1912,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice21-recover.png",
+  "png_sha256": "3aeea0a16f7dd183da066f526f00f1cbcd2c083f44263772c40e26a8b007fcd2",
+  "provenance_before": {
+    "head_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice21-20261225-120109/practice21-recover.html",
+  "html_sha256": "3960f82d100b31bb5ce2bb6650822e77d9c4cc42259026aa5a2e56fb2e043fb2",
+  "labels": [
+    "Файлы до отправки 1",
+    "Отправка 1",
+    "Файлы после отправки 1"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

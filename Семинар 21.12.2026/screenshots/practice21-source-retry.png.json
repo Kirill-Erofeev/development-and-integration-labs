@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice21-20261225-120109/practice21-source-retry.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice21-20261225-120109/practice21-source-retry.html",
+  "page_title": "Практика 21 · данные для повтора и именованный том",
+  "started_at": "2026-12-25T12:03:44.635809+03:00",
+  "finished_at": "2026-12-25T12:03:45.145168+03:00",
+  "width": 1440,
+  "height": 1479,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice21-source-retry.png",
+  "png_sha256": "bd274d09a09c8c0604f5299301e2cb73228247534b1d0ff66cdc1f6224b2628f",
+  "provenance_before": {
+    "head_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice21-20261225-120109/practice21-source-retry.html",
+  "html_sha256": "41bfdf047edac8b8dfcad1a31d5e4b1dd63f2f741a58462a3d3729a37960afea",
+  "labels": [
+    "Ответ при сбое",
+    "Том и параметры Compose"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
