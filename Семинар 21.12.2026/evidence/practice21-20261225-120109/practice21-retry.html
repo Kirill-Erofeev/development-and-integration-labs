@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 21 · повтор после таймаута</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 21 · повтор после таймаута</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T12:01:09.650718+03:00 — 2026-12-25T12:03:39.478405+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 3 из 50</div><section><h2>Файлы до отправки 3</h2><pre>&gt; docker compose -p ri-practice21 exec -T notify python -c &quot;from pathlib import Path; d=Path(&#x27;/app/var&#x27;); names=sorted(x.name for x in (d/&#x27;messages&#x27;).glob(&#x27;*.txt&#x27;)); print(&#x27;files:&#x27;,len(names),*names,sep=&#x27;\n&#x27;); k=&#x27;b9ed2e62-b8e2-484f-bf68-bae52c74bb45&#x27;; import json,hashlib; record=json.loads((d/&#x27;processed_ids.json&#x27;).read_text())[k]; assert record==hashlib.sha256((d/&#x27;messages&#x27;/(k+&#x27;.txt&#x27;)).read_bytes()).hexdigest(); print(&#x27;copies:&#x27;,names.count(k+&#x27;.txt&#x27;),&#x27;processed:&#x27;,True,&#x27;digest:&#x27;,record)&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.734 с
+
+stdout:
+files:
+3
+a2fb725d-7884-445f-ac55-2330f4cdbd2e.txt
+b9ed2e62-b8e2-484f-bf68-bae52c74bb45.txt
+be8d54f1-6b10-4a73-900d-57760049ca6b.txt
+copies: 1 processed: True digest: 3278d708e304bf8623de62fbfb10f1307e30dc5165eb6499df6c82d0b38b9906
+</pre></section><section><h2>Отправка 3</h2><pre>&gt; curl.exe -sS -i --max-time 18 -H &quot;Content-Type: application/json&quot; -H &quot;X-Request-ID: 11574b80-9825-41d6-a5b2-0599477476f1&quot; --data-binary &quot;{\&quot;message_id\&quot;:\&quot;b9ed2e62-b8e2-484f-bf68-bae52c74bb45\&quot;,\&quot;text\&quot;:\&quot;\u041f\u0440\u043e\u0433\u043d\u043e\u0437 Iris \u2014 setosa.\&quot;}&quot; -w &quot;\nHTTP %{http_code}, %{time_total} s&quot; http://127.0.0.1:8001/notifications
+Код завершения: 0; ожидаемый: 0; длительность: 0.11 с
+
+stdout:
+HTTP/1.1 200 OK
+date: Fri, 25 Dec 2026 09:03:26 GMT
+server: uvicorn
+content-length: 128
+content-type: application/json
+x-request-id: 11574b80-9825-41d6-a5b2-0599477476f1
+
+{&quot;status&quot;:&quot;duplicate&quot;,&quot;filename&quot;:&quot;b9ed2e62-b8e2-484f-bf68-bae52c74bb45.txt&quot;,&quot;message_id&quot;:&quot;b9ed2e62-b8e2-484f-bf68-bae52c74bb45&quot;}
+HTTP 200, 0.027704 s</pre></section><section><h2>Файлы после отправки 3</h2><pre>&gt; docker compose -p ri-practice21 exec -T notify python -c &quot;from pathlib import Path; d=Path(&#x27;/app/var&#x27;); names=sorted(x.name for x in (d/&#x27;messages&#x27;).glob(&#x27;*.txt&#x27;)); print(&#x27;files:&#x27;,len(names),*names,sep=&#x27;\n&#x27;); k=&#x27;b9ed2e62-b8e2-484f-bf68-bae52c74bb45&#x27;; import json,hashlib; record=json.loads((d/&#x27;processed_ids.json&#x27;).read_text())[k]; assert record==hashlib.sha256((d/&#x27;messages&#x27;/(k+&#x27;.txt&#x27;)).read_bytes()).hexdigest(); print(&#x27;copies:&#x27;,names.count(k+&#x27;.txt&#x27;),&#x27;processed:&#x27;,True,&#x27;digest:&#x27;,record)&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.594 с
+
+stdout:
+files:
+3
+a2fb725d-7884-445f-ac55-2330f4cdbd2e.txt
+b9ed2e62-b8e2-484f-bf68-bae52c74bb45.txt
+be8d54f1-6b10-4a73-900d-57760049ca6b.txt
+copies: 1 processed: True digest: 3278d708e304bf8623de62fbfb10f1307e30dc5165eb6499df6c82d0b38b9906
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>
