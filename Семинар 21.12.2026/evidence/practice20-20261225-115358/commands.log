@@ -1,0 +1,417 @@
+
+=== 1: Тесты основного проекта ===
+py -3.11 -B -m pytest -q -p no:cacheprovider --tb=short
+--- stdout ---
+........................................................................ [ 39%]
+........................................................................ [ 79%]
+.....................................                                    [100%]
+181 passed in 16.03s
+
+--- stderr ---
+
+
+=== 2: Тесты уведомлений ===
+py -3.11 -B -c "import subprocess as sp,sys,os; sp.run([sys.executable,'-B','-m','pytest','-q','-p','no:cacheprovider'],cwd=os.environ['NOTIFY_CONTEXT'],check=True)"
+--- stdout ---
+.........................                                                [100%]
+25 passed in 2.09s
+
+--- stderr ---
+
+
+=== 3: События прогноза ===
+py -3.11 -B -c "from pathlib import Path; text=Path('app/prediction.py').read_text(); print(text[text.index('def predict_and_notify'):])"
+--- stdout ---
+def predict_and_notify(service: ModelService, features: list[list[float]],
+                       request_id: str, directory: Path, client: NotificationClient | None) -> tuple[dict, str]:
+    """Repeated requests may share a trace ID but must not overwrite a notification."""
+    result = service.predict(features)[0]
+    message_id = str(uuid4())
+    text = f"Прогноз Iris — {result['predicted_name']}."
+    if client is None:
+        create_notification(directory, message_id, f"Запрос {request_id}. {text}")
+    else:
+        emit(logging.INFO, "notify_call", request_id, message_id=message_id)
+        try:
+            outcome = client.send(message_id, text, request_id)
+        except DeliveryError as exc:
+            emit(logging.ERROR, "notify_error", request_id, message_id=message_id,
+                 status=exc.status, error_type="integration", reason=exc.reason)
+            raise
+        emit(logging.INFO, "notify_result", request_id, message_id=message_id, outcome=outcome)
+    return result, message_id
+
+
+--- stderr ---
+
+
+=== 4: Передача X-Request-ID ===
+py -3.11 -B -c "from pathlib import Path; print(*[s for s in Path('app/notification_client.py').read_text().splitlines() if 'X-Request-ID' in s])"
+--- stdout ---
+                self.base_url + "/ready", headers={"X-Request-ID": request_id},                 headers={"X-Request-ID": request_id}, timeout=self.timeout, trust_env=False,
+
+--- stderr ---
+
+
+=== 5: Обработчик уведомлений ===
+py -3.11 -B -c "import os; from pathlib import Path; text=(Path(os.environ['NOTIFY_CONTEXT'])/'app/main.py').read_text(); print(text[text.index('    @api.post'):text.index('    return api',text.index('    @api.post'))])"
+--- stdout ---
+    @api.post("/notifications", status_code=201, responses={200: {}, 409: {}, 503: {}})
+    def notify(data: Notification, request: Request, response: Response):
+        request.state.message_id = str(data.message_id)
+        emit(logging.INFO, "notification_received", request.state.request_id,
+             message_id=request.state.message_id)
+        if mode == "unavailable":
+            raise HTTPException(503, "storage_unavailable")
+        try:
+            outcome = storage.save(data.message_id, data.text)
+        except Conflict:
+            raise HTTPException(409, "Для этого message_id уже сохранён другой текст.") from None
+        except (OSError, UnicodeError):
+            raise HTTPException(503, "storage_unavailable") from None
+        if outcome == "duplicate":
+            response.status_code = 200
+        return {
+            "status": outcome,
+            "filename": f"{data.message_id}.txt",
+            "message_id": str(data.message_id),
+        }
+
+
+
+--- stderr ---
+
+
+=== 6: Службы проекта ===
+docker compose -p ri-practice20 config --services
+--- stdout ---
+notify
+api
+
+--- stderr ---
+
+
+=== 7: Сборка и запуск ===
+docker compose -p ri-practice20 up -d --build --wait --wait-timeout 180 api notify
+--- stdout ---
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [notify internal] load build definition from Dockerfile
+#1 transferring dockerfile: 486B 0.0s done
+#1 DONE 0.1s
+
+#2 [notify internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.0s
+
+#3 [notify internal] load .dockerignore
+#3 transferring context: 96B 0.0s done
+#3 DONE 0.0s
+
+#4 [notify 1/5] FROM docker.io/library/python:3.11-slim
+#4 DONE 0.0s
+
+#5 [notify internal] load build context
+#5 transferring context: 13.02kB 0.0s done
+#5 DONE 0.0s
+
+#6 [notify 3/5] COPY requirements.txt ./
+#6 CACHED
+
+#7 [notify 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [notify 4/5] RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt
+#8 CACHED
+
+#9 [notify 5/5] COPY app ./app
+#9 DONE 0.1s
+
+#10 [notify] exporting to image
+#10 exporting layers
+#10 exporting layers 0.2s done
+#10 writing image sha256:0e67a9c48b2381c25ea353537d092b56a98c43ffa0a02a8c3ab9831534cc10ea 0.0s done
+#10 naming to docker.io/library/ri-notify:practice20 0.0s done
+#10 DONE 0.3s
+
+#11 [notify] resolving provenance for metadata file
+#11 DONE 0.1s
+
+#12 [api internal] load build definition from Dockerfile
+#12 transferring dockerfile: 606B done
+#12 DONE 0.0s
+
+#2 [api internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.0s
+
+#13 [api internal] load .dockerignore
+#13 transferring context: 479B 0.0s done
+#13 DONE 0.0s
+
+#4 [api 1/8] FROM docker.io/library/python:3.11-slim
+#4 DONE 0.0s
+
+#14 [api internal] load build context
+#14 transferring context: 17.54kB 0.0s done
+#14 DONE 0.0s
+
+#7 [api 2/8] WORKDIR /app
+#7 CACHED
+
+#15 [api 3/8] COPY requirements.txt ./
+#15 CACHED
+
+#16 [api 4/8] RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt
+#16 CACHED
+
+#17 [api 5/8] COPY app ./app
+#17 DONE 0.1s
+
+#18 [api 6/8] COPY src ./src
+#18 DONE 0.1s
+
+#19 [api 7/8] COPY static ./static
+#19 DONE 0.2s
+
+#20 [api 8/8] COPY models/model.pkl ./models/model.pkl
+#20 DONE 0.1s
+
+#21 [api] exporting to image
+#21 exporting layers 0.3s done
+#21 writing image sha256:e9df8b090b1b5221adcce09efc7ee329c27a2eca6f850167fc908334daf87c82 done
+#21 naming to docker.io/library/ri-predict:practice20 0.0s done
+#21 DONE 0.4s
+
+#22 [api] resolving provenance for metadata file
+#22 DONE 0.0s
+
+--- stderr ---
+ Network ri-practice20_app_net  Creating
+ Network ri-practice20_app_net  Created
+ Volume "ri-practice20_notify_data"  Creating
+ Volume "ri-practice20_notify_data"  Created
+ Container ri-practice20-notify-1  Creating
+ Container ri-practice20-notify-1  Created
+ Container ri-practice20-api-1  Creating
+ Container ri-practice20-api-1  Created
+ Container ri-practice20-notify-1  Starting
+ Container ri-practice20-notify-1  Started
+ Container ri-practice20-notify-1  Waiting
+ Container ri-practice20-notify-1  Healthy
+ Container ri-practice20-api-1  Starting
+ Container ri-practice20-api-1  Started
+ Container ri-practice20-notify-1  Waiting
+ Container ri-practice20-api-1  Waiting
+ Container ri-practice20-notify-1  Healthy
+ Container ri-practice20-api-1  Healthy
+
+
+=== 8: Контейнеры стенда ===
+docker compose -p ri-practice20 ps -a --format "table {{.Service}}	{{.State}}	{{.Health}}	{{.Ports}}"
+--- stdout ---
+SERVICE   STATE     <no value>   PORTS
+api       running   healthy      127.0.0.1:8080->8000/tcp
+notify    running   healthy      127.0.0.1:8001->8001/tcp
+
+--- stderr ---
+
+
+=== 9: Готовность — Контейнеры стенда ===
+curl.exe -fsS -w " HTTP %{http_code}" http://127.0.0.1:8001/ready
+--- stdout ---
+{"status":"ready"} HTTP 200
+--- stderr ---
+
+
+=== 10: Готовность модели ===
+curl.exe -fsS -w " HTTP %{http_code}" http://127.0.0.1:8080/ready
+--- stdout ---
+{"status":"ready"} HTTP 200
+--- stderr ---
+
+
+=== 11: Параметры вызова ===
+docker compose -p ri-practice20 exec -T api printenv NOTIFICATION_URL NOTIFICATION_TIMEOUT
+--- stdout ---
+http://notify:8001
+3
+
+--- stderr ---
+
+
+=== 12: До первого запроса ===
+docker compose -p ri-practice20 exec -T notify python -c "from pathlib import Path; d=Path('/app/var'); names=sorted(x.name for x in (d/'messages').glob('*.txt')); print('files:',len(names),*names,sep='\n')"
+--- stdout ---
+files:
+0
+
+--- stderr ---
+
+
+=== 13: Успешный прогноз ===
+curl.exe -sS -i --max-time 18 -H "Content-Type: application/json" -H "X-Request-ID: dde17434-307d-4753-b991-3e21090cfb65" --data-binary {\"sepal_length\":5.1,\"sepal_width\":3.5,\"petal_length\":1.4,\"petal_width\":0.2} -w "\nHTTP %{http_code}, %{time_total} s" http://127.0.0.1:8080/predict
+--- stdout ---
+HTTP/1.1 200 OK
+date: Fri, 25 Dec 2026 08:55:19 GMT
+server: uvicorn
+content-length: 88
+content-type: application/json
+x-message-id: 3a9ec621-d236-49cf-8ef1-d23493631c56
+x-request-id: dde17434-307d-4753-b991-3e21090cfb65
+
+{"class_id":0,"class_name":"setosa","request_id":"dde17434-307d-4753-b991-3e21090cfb65"}
+HTTP 200, 0.121620 s
+--- stderr ---
+
+
+=== 14: После первого запроса ===
+docker compose -p ri-practice20 exec -T notify python -c "from pathlib import Path; d=Path('/app/var'); names=sorted(x.name for x in (d/'messages').glob('*.txt')); print('files:',len(names),*names,sep='\n'); k='3a9ec621-d236-49cf-8ef1-d23493631c56'; import json,hashlib; record=json.loads((d/'processed_ids.json').read_text())[k]; assert record==hashlib.sha256((d/'messages'/(k+'.txt')).read_bytes()).hexdigest(); print('copies:',names.count(k+'.txt'),'processed:',True,'digest:',record)"
+--- stdout ---
+files:
+1
+3a9ec621-d236-49cf-8ef1-d23493631c56.txt
+copies: 1 processed: True digest: 3278d708e304bf8623de62fbfb10f1307e30dc5165eb6499df6c82d0b38b9906
+
+--- stderr ---
+
+
+=== 15: Обработка прогноза · api ===
+py -3.11 -B -c "import subprocess as sp; lines=sp.check_output(['docker', 'compose', '-p', 'ri-practice20']+['logs','--no-color','--no-log-prefix','api'],stderr=sp.STDOUT).decode().splitlines(); matches=[v for v in lines if 'dde17434-307d-4753-b991-3e21090cfb65' in v]; print(*matches,sep='\n'); print('matches:',len(matches))"
+--- stdout ---
+{"timestamp": "2026-12-25T08:55:19.391254+00:00", "level": "INFO", "service": "predict", "event": "request_started", "request_id": "dde17434-307d-4753-b991-3e21090cfb65", "method": "POST", "path": "/predict"}
+{"timestamp": "2026-12-25T08:55:19.433126+00:00", "level": "INFO", "service": "predict", "event": "notify_call", "request_id": "dde17434-307d-4753-b991-3e21090cfb65", "message_id": "3a9ec621-d236-49cf-8ef1-d23493631c56"}
+{"timestamp": "2026-12-25T08:55:19.497702+00:00", "level": "INFO", "service": "predict", "event": "notify_result", "request_id": "dde17434-307d-4753-b991-3e21090cfb65", "message_id": "3a9ec621-d236-49cf-8ef1-d23493631c56", "outcome": "created"}
+{"timestamp": "2026-12-25T08:55:19.498455+00:00", "level": "INFO", "service": "predict", "event": "prediction_completed", "request_id": "dde17434-307d-4753-b991-3e21090cfb65", "class_name": "setosa"}
+{"timestamp": "2026-12-25T08:55:19.499649+00:00", "level": "INFO", "service": "predict", "event": "request_finished", "request_id": "dde17434-307d-4753-b991-3e21090cfb65", "method": "POST", "path": "/predict", "status": 200, "duration_ms": 108.785}
+matches: 5
+
+--- stderr ---
+
+
+=== 16: Обработка прогноза · notify ===
+py -3.11 -B -c "import subprocess as sp; lines=sp.check_output(['docker', 'compose', '-p', 'ri-practice20']+['logs','--no-color','--no-log-prefix','notify'],stderr=sp.STDOUT).decode().splitlines(); matches=[v for v in lines if 'dde17434-307d-4753-b991-3e21090cfb65' in v]; print(*matches,sep='\n'); print('matches:',len(matches))"
+--- stdout ---
+{"timestamp": "2026-12-25T08:55:19.473080+00:00", "level": "INFO", "service": "notify", "event": "notification_received", "request_id": "dde17434-307d-4753-b991-3e21090cfb65", "message_id": "3a9ec621-d236-49cf-8ef1-d23493631c56"}
+{"timestamp": "2026-12-25T08:55:19.496758+00:00", "level": "INFO", "service": "notify", "event": "notification_created", "request_id": "dde17434-307d-4753-b991-3e21090cfb65", "method": "POST", "path": "/notifications", "status": 201, "duration_ms": 52.952, "message_id": "3a9ec621-d236-49cf-8ef1-d23493631c56"}
+matches: 2
+
+--- stderr ---
+
+
+=== 17: Успешный прогноз 2 ===
+curl.exe -sS -i --max-time 18 -H "Content-Type: application/json" -H "X-Request-ID: 599044d1-3397-4c69-bc5f-44f8103a4920" --data-binary {\"sepal_length\":5.1,\"sepal_width\":3.5,\"petal_length\":1.4,\"petal_width\":0.2} -w "\nHTTP %{http_code}, %{time_total} s" http://127.0.0.1:8080/predict
+--- stdout ---
+HTTP/1.1 200 OK
+date: Fri, 25 Dec 2026 08:55:26 GMT
+server: uvicorn
+content-length: 88
+content-type: application/json
+x-message-id: 7269a9ef-c670-4184-ad67-1cd4d70c8fc5
+x-request-id: 599044d1-3397-4c69-bc5f-44f8103a4920
+
+{"class_id":0,"class_name":"setosa","request_id":"599044d1-3397-4c69-bc5f-44f8103a4920"}
+HTTP 200, 0.059040 s
+--- stderr ---
+
+
+=== 18: Успешный прогноз 3 ===
+curl.exe -sS -i --max-time 18 -H "Content-Type: application/json" -H "X-Request-ID: 8fbac584-e931-4294-bcf7-00c387ec2965" --data-binary {\"sepal_length\":5.1,\"sepal_width\":3.5,\"petal_length\":1.4,\"petal_width\":0.2} -w "\nHTTP %{http_code}, %{time_total} s" http://127.0.0.1:8080/predict
+--- stdout ---
+HTTP/1.1 200 OK
+date: Fri, 25 Dec 2026 08:55:26 GMT
+server: uvicorn
+content-length: 88
+content-type: application/json
+x-message-id: db841ae6-8464-4904-ade8-3b31d171cba1
+x-request-id: 8fbac584-e931-4294-bcf7-00c387ec2965
+
+{"class_id":0,"class_name":"setosa","request_id":"8fbac584-e931-4294-bcf7-00c387ec2965"}
+HTTP 200, 0.106623 s
+--- stderr ---
+
+
+=== 19: Без входного X-Request-ID ===
+curl.exe -sS -i --max-time 18 -H "Content-Type: application/json" --data-binary {\"sepal_length\":5.1,\"sepal_width\":3.5,\"petal_length\":1.4,\"petal_width\":0.2} -w "\nHTTP %{http_code}, %{time_total} s" http://127.0.0.1:8080/predict
+--- stdout ---
+HTTP/1.1 200 OK
+date: Fri, 25 Dec 2026 08:55:27 GMT
+server: uvicorn
+content-length: 88
+content-type: application/json
+x-message-id: f592e3e7-4762-449b-b1d4-73fc14f59101
+x-request-id: 8369f37e-3af0-4a9f-8c01-57daf181f8f9
+
+{"class_id":0,"class_name":"setosa","request_id":"8369f37e-3af0-4a9f-8c01-57daf181f8f9"}
+HTTP 200, 0.049273 s
+--- stderr ---
+
+
+=== 20: Автоматический ID · notify ===
+py -3.11 -B -c "import subprocess as sp; lines=sp.check_output(['docker', 'compose', '-p', 'ri-practice20']+['logs','--no-color','--no-log-prefix','notify'],stderr=sp.STDOUT).decode().splitlines(); matches=[v for v in lines if '8369f37e-3af0-4a9f-8c01-57daf181f8f9' in v]; print(*matches,sep='\n'); print('matches:',len(matches))"
+--- stdout ---
+{"timestamp": "2026-12-25T08:55:27.550525+00:00", "level": "INFO", "service": "notify", "event": "notification_received", "request_id": "8369f37e-3af0-4a9f-8c01-57daf181f8f9", "message_id": "f592e3e7-4762-449b-b1d4-73fc14f59101"}
+{"timestamp": "2026-12-25T08:55:27.565991+00:00", "level": "INFO", "service": "notify", "event": "notification_created", "request_id": "8369f37e-3af0-4a9f-8c01-57daf181f8f9", "method": "POST", "path": "/notifications", "status": 201, "duration_ms": 16.222, "message_id": "f592e3e7-4762-449b-b1d4-73fc14f59101"}
+matches: 2
+
+--- stderr ---
+
+
+=== 21: До неверного запроса ===
+docker compose -p ri-practice20 exec -T notify python -c "from pathlib import Path; d=Path('/app/var'); names=sorted(x.name for x in (d/'messages').glob('*.txt')); print('files:',len(names),*names,sep='\n')"
+--- stdout ---
+files:
+4
+3a9ec621-d236-49cf-8ef1-d23493631c56.txt
+7269a9ef-c670-4184-ad67-1cd4d70c8fc5.txt
+db841ae6-8464-4904-ade8-3b31d171cba1.txt
+f592e3e7-4762-449b-b1d4-73fc14f59101.txt
+
+--- stderr ---
+
+
+=== 22: Запрос без petal_width ===
+curl.exe -sS -i --max-time 18 -H "Content-Type: application/json" -H "X-Request-ID: d198f7f7-44e8-406b-b850-0ffdaf298097" --data-binary {\"sepal_length\":5.1,\"sepal_width\":3.5,\"petal_length\":1.4} -w "\nHTTP %{http_code}, %{time_total} s" http://127.0.0.1:8080/predict
+--- stdout ---
+HTTP/1.1 422 Unprocessable Entity
+date: Fri, 25 Dec 2026 08:55:30 GMT
+server: uvicorn
+content-length: 135
+content-type: application/json
+x-request-id: d198f7f7-44e8-406b-b850-0ffdaf298097
+
+{"detail":[{"loc":["body","petal_width"],"msg":"Field required","type":"missing"}],"request_id":"d198f7f7-44e8-406b-b850-0ffdaf298097"}
+HTTP 422, 0.007450 s
+--- stderr ---
+
+
+=== 23: После неверного запроса ===
+docker compose -p ri-practice20 exec -T notify python -c "from pathlib import Path; d=Path('/app/var'); names=sorted(x.name for x in (d/'messages').glob('*.txt')); print('files:',len(names),*names,sep='\n')"
+--- stdout ---
+files:
+4
+3a9ec621-d236-49cf-8ef1-d23493631c56.txt
+7269a9ef-c670-4184-ad67-1cd4d70c8fc5.txt
+db841ae6-8464-4904-ade8-3b31d171cba1.txt
+f592e3e7-4762-449b-b1d4-73fc14f59101.txt
+
+--- stderr ---
+
+
+=== 24: Отклонённый запрос · api ===
+py -3.11 -B -c "import subprocess as sp; lines=sp.check_output(['docker', 'compose', '-p', 'ri-practice20']+['logs','--no-color','--no-log-prefix','api'],stderr=sp.STDOUT).decode().splitlines(); matches=[v for v in lines if 'd198f7f7-44e8-406b-b850-0ffdaf298097' in v]; print(*matches,sep='\n'); print('matches:',len(matches))"
+--- stdout ---
+{"timestamp": "2026-12-25T08:55:30.589156+00:00", "level": "INFO", "service": "predict", "event": "request_started", "request_id": "d198f7f7-44e8-406b-b850-0ffdaf298097", "method": "POST", "path": "/predict"}
+{"timestamp": "2026-12-25T08:55:30.591396+00:00", "level": "ERROR", "service": "predict", "event": "prediction_rejected", "request_id": "d198f7f7-44e8-406b-b850-0ffdaf298097", "status_code": 422, "error_type": "user", "reason": "prediction_rejected"}
+{"timestamp": "2026-12-25T08:55:30.591510+00:00", "level": "ERROR", "service": "predict", "event": "request_finished", "request_id": "d198f7f7-44e8-406b-b850-0ffdaf298097", "method": "POST", "path": "/predict", "status": 422, "duration_ms": 2.184, "error_type": "user", "reason": "invalid_input"}
+matches: 3
+
+--- stderr ---
+
+
+=== 25: Отклонённый запрос · notify ===
+py -3.11 -B -c "import subprocess as sp; lines=sp.check_output(['docker', 'compose', '-p', 'ri-practice20']+['logs','--no-color','--no-log-prefix','notify'],stderr=sp.STDOUT).decode().splitlines(); matches=[v for v in lines if 'd198f7f7-44e8-406b-b850-0ffdaf298097' in v]; print(*matches,sep='\n'); print('matches:',len(matches))"
+--- stdout ---
+
+matches: 0
+
+--- stderr ---
+
