@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice21-20261225-120109/practice21-delayed.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice21-20261225-120109/practice21-delayed.html",
+  "page_title": "Практика 21 · сопоставление журналов после задержки",
+  "started_at": "2026-12-25T12:03:51.161640+03:00",
+  "finished_at": "2026-12-25T12:03:51.693218+03:00",
+  "width": 1440,
+  "height": 1744,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice21-delayed.png",
+  "png_sha256": "4afdfd800055fd6d1347fa9e9757c5a86151d17d0e1837344829598d69fe5adb",
+  "provenance_before": {
+    "head_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice21-20261225-120109/practice21-delayed.html",
+  "html_sha256": "958ff750cb0467fd124f6b2be42d5246ee94ba425ca877d1072cb899f159ea44",
+  "labels": [
+    "Превышение таймаута · api",
+    "Превышение таймаута · notify"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

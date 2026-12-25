@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 21 · журнал уведомлений · попытка 3</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 21 · журнал уведомлений · попытка 3</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T12:01:09.650718+03:00 — 2026-12-25T12:03:39.478405+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 1 из 50</div><section><h2>Результат отправки 3 · notify</h2><pre>&gt; py -3.11 -B -c &quot;import subprocess as sp; lines=sp.check_output([&#x27;docker&#x27;, &#x27;compose&#x27;, &#x27;-p&#x27;, &#x27;ri-practice21&#x27;]+[&#x27;logs&#x27;,&#x27;--no-color&#x27;,&#x27;--no-log-prefix&#x27;,&#x27;notify&#x27;],stderr=sp.STDOUT).decode().splitlines(); matches=[v for v in lines if &#x27;11574b80-9825-41d6-a5b2-0599477476f1&#x27; in v]; print(*matches,sep=&#x27;\n&#x27;); print(&#x27;matches:&#x27;,len(matches))&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.516 с
+
+stdout:
+{&quot;timestamp&quot;: &quot;2026-12-25T09:03:26.497286+00:00&quot;, &quot;level&quot;: &quot;INFO&quot;, &quot;service&quot;: &quot;notify&quot;, &quot;event&quot;: &quot;notification_received&quot;, &quot;request_id&quot;: &quot;11574b80-9825-41d6-a5b2-0599477476f1&quot;, &quot;message_id&quot;: &quot;b9ed2e62-b8e2-484f-bf68-bae52c74bb45&quot;}
+{&quot;timestamp&quot;: &quot;2026-12-25T09:03:26.498225+00:00&quot;, &quot;level&quot;: &quot;WARNING&quot;, &quot;service&quot;: &quot;notify&quot;, &quot;event&quot;: &quot;notification_duplicate&quot;, &quot;request_id&quot;: &quot;11574b80-9825-41d6-a5b2-0599477476f1&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;path&quot;: &quot;/notifications&quot;, &quot;status&quot;: 200, &quot;duration_ms&quot;: 1.718, &quot;message_id&quot;: &quot;b9ed2e62-b8e2-484f-bf68-bae52c74bb45&quot;}
+matches: 2
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

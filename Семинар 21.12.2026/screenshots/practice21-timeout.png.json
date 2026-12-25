@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice21-20261225-120109/practice21-timeout.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice21-20261225-120109/practice21-timeout.html",
+  "page_title": "Практика 21 · ответ при превышении таймаута",
+  "started_at": "2026-12-25T12:03:49.978054+03:00",
+  "finished_at": "2026-12-25T12:03:50.884876+03:00",
+  "width": 1440,
+  "height": 2307,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice21-timeout.png",
+  "png_sha256": "dc619332e36cd4fb0f64e2b27ff436860a363c76c6b924363bdecdec3145f02d",
+  "provenance_before": {
+    "head_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice21-20261225-120109/practice21-timeout.html",
+  "html_sha256": "10e4cda993d4d35925a9a5725f629d83c7bb9a631fdc62d67fa097f4cd13ab03",
+  "labels": [
+    "Запуск остановленной службы",
+    "До проверки таймаута",
+    "Задержка ответа",
+    "Задержка в секундах",
+    "Прогноз с задержкой"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": 8
+}
