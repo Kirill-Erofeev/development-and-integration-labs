@@ -19,12 +19,15 @@ def predict_and_notify(service: ModelService, features: list[list[float]],
     if client is None:
         create_notification(directory, message_id, f"Запрос {request_id}. {text}")
     else:
-        emit(logging.INFO, "notify_call", request_id, message_id=message_id)
+        destination = client.public_endpoint
+        emit(logging.INFO, "notify_call", request_id, message_id=message_id,
+             dependency=destination, timeout_seconds=client.timeout)
         try:
             outcome = client.send(message_id, text, request_id)
         except DeliveryError as exc:
             emit(logging.ERROR, "notify_error", request_id, message_id=message_id,
-                 status=exc.status, error_type="integration", reason=exc.reason)
+                 dependency=destination, status=exc.status, reason=exc.reason,
+                 error_type="integration" if exc.status >= 500 else "user")
             raise
         emit(logging.INFO, "notify_result", request_id, message_id=message_id, outcome=outcome)
     return result, message_id

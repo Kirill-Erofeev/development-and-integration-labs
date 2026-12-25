@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice21-20261225-120109/practice21-trace.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice21-20261225-120109/practice21-trace.html",
+  "page_title": "Практика 21 · события обоих сервисов по одному ID",
+  "started_at": "2026-12-25T12:03:47.449744+03:00",
+  "finished_at": "2026-12-25T12:03:47.948082+03:00",
+  "width": 1440,
+  "height": 1597,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice21-trace.png",
+  "png_sha256": "92a627beae93697510882a7b35f26dd1959851ff459c5347f2d0806eadb67f1f",
+  "provenance_before": {
+    "head_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "4b1881dff327ba09f91667b643018e0b78521ad2",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice21-20261225-120109/practice21-trace.html",
+  "html_sha256": "29fdfe7db51eed23f03e35164f1667389fcd1f41d59d5f499c70a5aac42aa8c3",
+  "labels": [
+    "Обработка прогноза · api",
+    "Обработка прогноза · notify"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
