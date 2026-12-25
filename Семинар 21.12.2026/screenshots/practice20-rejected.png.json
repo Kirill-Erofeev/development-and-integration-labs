@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice20-20261225-115358/practice20-rejected.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice20-20261225-115358/practice20-rejected.html",
+  "page_title": "Практика 20 · проверка отсутствия вызова уведомлений",
+  "started_at": "2026-12-25T11:55:56.769548+03:00",
+  "finished_at": "2026-12-25T11:55:57.464892+03:00",
+  "width": 1440,
+  "height": 1303,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice20-rejected.png",
+  "png_sha256": "268615c6d057ceeec0d54ee7c023fb8829a64e12a60c7cafcf3bc2d751a9a7d6",
+  "provenance_before": {
+    "head_sha": "fdba7c2ae12b55efcf8962a08b3eaa32b903f035",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "fdba7c2ae12b55efcf8962a08b3eaa32b903f035",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "fdba7c2ae12b55efcf8962a08b3eaa32b903f035",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice20-20261225-115358/practice20-rejected.html",
+  "html_sha256": "192b9293459c33163765b95033f2d93309eb4f11170eb8392c3bd978ac0fe1f2",
+  "labels": [
+    "Отклонённый запрос · api",
+    "Отклонённый запрос · notify"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
