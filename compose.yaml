@@ -1,13 +1,13 @@
-name: ml-integration-labs
+name: ri-practice20
 
 services:
   api:
     build:
       context: .
       dockerfile: Dockerfile
-    image: ml-api:practice6
+    image: ri-predict:practice20
     ports:
-      - "127.0.0.1:8080:8000"
+      - "127.0.0.1:${PREDICT_PORT:-8080}:8000"
     environment:
       ML_MODEL_PATH: /app/models/model.pkl
       NOTIFICATION_URL: http://notify:8001
@@ -36,9 +36,9 @@ services:
   notify:
     build:
       context: ${NOTIFY_CONTEXT:-../Разработка и интеграция - сервис уведомлений}
-    image: ri-notify:course
+    image: ri-notify:practice20
     ports:
-      - "127.0.0.1:8001:8001"
+      - "127.0.0.1:${NOTIFY_PORT:-8001}:8001"
     environment:
       NOTIFICATION_DATA_DIR: /app/var
       NOTIFICATION_STORAGE_MODE: ${NOTIFICATION_STORAGE_MODE:-normal}
@@ -55,10 +55,11 @@ services:
       retries: 12
 
   client:
+    profiles: ["client"]
     build:
       context: ./client
       dockerfile: Dockerfile
-    image: ml-client:practice6
+    image: ri-client:practice20
     environment:
       API_URL: http://api:8000
       RESULT_PATH: /results/prediction.json
