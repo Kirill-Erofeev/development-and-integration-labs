@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -28,6 +28,13 @@ REQUEST_ID_HEADERS = {"X-Request-ID": {
     "description": "UUID запроса из ответа и лога",
     "schema": {"type": "string", "format": "uuid"},
 }}
+DELIVERY_HEADERS = {
+    **REQUEST_ID_HEADERS,
+    "X-Message-ID": {
+        "description": "UUID уведомления, совпадает с именем файла без расширения",
+        "schema": {"type": "string", "format": "uuid"},
+    },
+}
 
 
 def create_app(model_path: Path | None = None) -> FastAPI:
@@ -139,7 +146,7 @@ def create_app(model_path: Path | None = None) -> FastAPI:
         response_model=PredictResponse,
         summary="Предсказать класс одного ириса",
         responses={
-            200: {"headers": REQUEST_ID_HEADERS},
+            200: {"headers": DELIVERY_HEADERS},
             400: {"model": PredictErrorResponse, "description": "Не удалось прочитать тело запроса", "headers": REQUEST_ID_HEADERS},
             422: {"model": PredictErrorResponse, "description": "Неверный запрос", "headers": REQUEST_ID_HEADERS},
             409: {"model": PredictErrorResponse, "description": "Конфликт уведомления", "headers": REQUEST_ID_HEADERS},
@@ -152,9 +159,10 @@ def create_app(model_path: Path | None = None) -> FastAPI:
     def predict(
         payload: PredictRequest,
         request: Request,
+        response: Response,
         x_request_id: str | None = Header(
             default=None,
-            description="Корректный UUID сохраняется; иначе сервер создаёт новый UUID",
+            description="Один UUID длиной до 45 символов приводится к канонической записи. Иначе создаётся UUIDv4.",
         ),
     ) -> PredictResponse:
         service = application.state.model_service
@@ -162,8 +170,10 @@ def create_app(model_path: Path | None = None) -> FastAPI:
             raise HTTPException(status_code=503, detail="Модель не готова к предсказанию")
         features = [[getattr(payload, column) for column in FEATURE_COLUMNS]]
         try:
-            result = predict_and_notify(service, features, request.state.request_id, notification_dir, notifications)
-            response = PredictResponse(
+            result, message_id = predict_and_notify(
+                service, features, request.state.request_id, notification_dir, notifications,
+            )
+            prediction = PredictResponse(
                 class_id=result["predicted_class"],
                 class_name=result["predicted_name"],
                 request_id=request.state.request_id,
@@ -175,7 +185,8 @@ def create_app(model_path: Path | None = None) -> FastAPI:
             # Keep internal estimator errors and input values out of the response and log.
             raise HTTPException(status_code=500, detail="Не удалось выполнить прогноз") from None
         log_prediction(request.state.request_id, result["predicted_name"])
-        return response
+        response.headers["X-Message-ID"] = message_id
+        return prediction
 
     return application
 
