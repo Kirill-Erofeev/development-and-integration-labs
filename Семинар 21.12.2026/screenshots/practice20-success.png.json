@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice20-20261225-115358/practice20-success.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice20-20261225-115358/practice20-success.html",
+  "page_title": "Практика 20 · прогноз и созданный файл",
+  "started_at": "2026-12-25T11:55:52.761430+03:00",
+  "finished_at": "2026-12-25T11:55:53.270468+03:00",
+  "width": 1440,
+  "height": 1765,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice20-success.png",
+  "png_sha256": "a6fbcb276a430967ab070c17d7d000dd81d8c951fe0d804385a4f66287ce1926",
+  "provenance_before": {
+    "head_sha": "fdba7c2ae12b55efcf8962a08b3eaa32b903f035",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "fdba7c2ae12b55efcf8962a08b3eaa32b903f035",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "fdba7c2ae12b55efcf8962a08b3eaa32b903f035",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice20-20261225-115358/practice20-success.html",
+  "html_sha256": "0ebe1fee39bc7e9b23eb1e8c5cb9516710cea5fd7b65ef8607710b794431171e",
+  "labels": [
+    "До первого запроса",
+    "Успешный прогноз",
+    "После первого запроса"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

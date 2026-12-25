@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice20-20261225-115358/practice20-invalid.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice20-20261225-115358/practice20-invalid.html",
+  "page_title": "Практика 20 · ошибка ввода без нового файла",
+  "started_at": "2026-12-25T11:55:55.932880+03:00",
+  "finished_at": "2026-12-25T11:55:56.432009+03:00",
+  "width": 1440,
+  "height": 1853,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice20-invalid.png",
+  "png_sha256": "177949079cac73c89332bc8d24ffa418c9ebffb14b28f96167fbeb74b47c736e",
+  "provenance_before": {
+    "head_sha": "fdba7c2ae12b55efcf8962a08b3eaa32b903f035",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "fdba7c2ae12b55efcf8962a08b3eaa32b903f035",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "fdba7c2ae12b55efcf8962a08b3eaa32b903f035",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice20-20261225-115358/practice20-invalid.html",
+  "html_sha256": "b1f0e0e1d3dbb40dd540c885946928940f22a710569d569d60334c4ca027c395",
+  "labels": [
+    "До неверного запроса",
+    "Запрос без petal_width",
+    "После неверного запроса"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}
