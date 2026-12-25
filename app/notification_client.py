@@ -8,10 +8,11 @@ import httpx
 
 
 class DeliveryError(Exception):
-    def __init__(self, status: int, reason: str):
+    def __init__(self, status: int, reason: str, notification: dict[str, str]):
         super().__init__(reason)
         self.status = status
         self.reason = reason
+        self.notification = notification
 
 
 @dataclass(frozen=True)
@@ -39,22 +40,31 @@ class NotificationClient:
         except (httpx.RequestError, ValueError):
             return False
 
+    @property
+    def public_endpoint(self) -> str:
+        """Only expose the origin and the fixed operation name in logs."""
+        url = httpx.URL(self.base_url)
+        return str(url.copy_with(userinfo=b"", path="/notifications", query=None, fragment=None))
+
     def send(self, message_id: str, text: str, request_id: str) -> str:
         """A successful HTTP code alone does not confirm the requested file."""
+        # Preserve the exact outgoing body even if the acknowledgement never arrives.
+        notification = {"message_id": message_id, "text": text}
         try:
             response = httpx.post(
                 self.base_url + "/notifications",
-                json={"message_id": message_id, "text": text},
-                headers={"X-Request-ID": request_id}, timeout=self.timeout, trust_env=False,
+                json=notification,
+                headers={"X-Request-ID": request_id},
+                timeout=self.timeout, trust_env=False,
             )
         except httpx.TimeoutException:
-            raise DeliveryError(504, "notification_timeout") from None
+            raise DeliveryError(504, "notification_timeout", notification) from None
         except httpx.RequestError:
-            raise DeliveryError(503, "notification_unreachable") from None
+            raise DeliveryError(503, "notification_unreachable", notification) from None
         if response.status_code == 503:
-            raise DeliveryError(503, "notification_service_unavailable")
+            raise DeliveryError(503, "notification_service_unavailable", notification)
         if response.status_code == 409:
-            raise DeliveryError(409, "message_conflict")
+            raise DeliveryError(409, "message_conflict", notification)
         expected = {200: "duplicate", 201: "created"}.get(response.status_code)
         try:
             body = response.json()
@@ -62,5 +72,5 @@ class NotificationClient:
             body = None
         if (not expected or not isinstance(body, dict) or body.get("status") != expected
                 or body.get("filename") != f"{message_id}.txt" or body.get("message_id") != message_id):
-            raise DeliveryError(502, "notification_invalid_response")
+            raise DeliveryError(502, "notification_invalid_response", notification)
         return expected

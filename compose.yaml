@@ -1,17 +1,18 @@
-name: ri-practice20
+name: ri-practice21
 
 services:
   api:
     build:
       context: .
       dockerfile: Dockerfile
-    image: ri-predict:practice20
+    image: ri-predict:practice21
     ports:
       - "127.0.0.1:${PREDICT_PORT:-8080}:8000"
     environment:
       ML_MODEL_PATH: /app/models/model.pkl
       NOTIFICATION_URL: http://notify:8001
-      NOTIFICATION_TIMEOUT: "3"
+      NOTIFICATION_TIMEOUT: "${NOTIFICATION_TIMEOUT:-3}"
+    dns_opt: ["timeout:1", "attempts:1"]
     depends_on:
       notify:
         condition: service_healthy
@@ -36,11 +37,12 @@ services:
   notify:
     build:
       context: ${NOTIFY_CONTEXT:-../Разработка и интеграция - сервис уведомлений}
-    image: ri-notify:practice20
+    image: ri-notify:practice21
     ports:
       - "127.0.0.1:${NOTIFY_PORT:-8001}:8001"
     environment:
       NOTIFICATION_DATA_DIR: /app/var
+      NOTIFICATION_DELAY_SECONDS: "${NOTIFICATION_DELAY_SECONDS:-0}"
       NOTIFICATION_STORAGE_MODE: ${NOTIFICATION_STORAGE_MODE:-normal}
     volumes:
       - notify_data:/app/var
@@ -59,7 +61,7 @@ services:
     build:
       context: ./client
       dockerfile: Dockerfile
-    image: ri-client:practice20
+    image: ri-client:practice21
     environment:
       API_URL: http://api:8000
       RESULT_PATH: /results/prediction.json

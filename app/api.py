@@ -31,7 +31,7 @@ REQUEST_ID_HEADERS = {"X-Request-ID": {
 DELIVERY_HEADERS = {
     **REQUEST_ID_HEADERS,
     "X-Message-ID": {
-        "description": "UUID уведомления, совпадает с именем файла без расширения",
+        "description": "UUID при попытке отправки. Наличие заголовка не подтверждает доставку.",
         "schema": {"type": "string", "format": "uuid"},
     },
 }
@@ -149,10 +149,10 @@ def create_app(model_path: Path | None = None) -> FastAPI:
             200: {"headers": DELIVERY_HEADERS},
             400: {"model": PredictErrorResponse, "description": "Не удалось прочитать тело запроса", "headers": REQUEST_ID_HEADERS},
             422: {"model": PredictErrorResponse, "description": "Неверный запрос", "headers": REQUEST_ID_HEADERS},
-            409: {"model": PredictErrorResponse, "description": "Конфликт уведомления", "headers": REQUEST_ID_HEADERS},
-            502: {"model": PredictErrorResponse, "description": "Некорректный ответ уведомлений", "headers": REQUEST_ID_HEADERS},
-            503: {"model": PredictErrorResponse, "description": "Зависимость недоступна", "headers": REQUEST_ID_HEADERS},
-            504: {"model": PredictErrorResponse, "description": "Истекло время ожидания", "headers": REQUEST_ID_HEADERS},
+            409: {"model": PredictErrorResponse, "description": "Конфликт уведомления", "headers": DELIVERY_HEADERS},
+            502: {"model": PredictErrorResponse, "description": "Некорректный ответ уведомлений", "headers": DELIVERY_HEADERS},
+            503: {"model": PredictErrorResponse, "description": "Зависимость недоступна", "headers": DELIVERY_HEADERS},
+            504: {"model": PredictErrorResponse, "description": "Истекло время ожидания", "headers": DELIVERY_HEADERS},
             500: {"model": PredictErrorResponse, "description": "Не удалось выполнить прогноз", "headers": REQUEST_ID_HEADERS},
         },
     )
@@ -164,7 +164,7 @@ def create_app(model_path: Path | None = None) -> FastAPI:
             default=None,
             description="Один UUID длиной до 45 символов приводится к канонической записи. Иначе создаётся UUIDv4.",
         ),
-    ) -> PredictResponse:
+    ) -> PredictResponse | JSONResponse:
         service = application.state.model_service
         if service is None:
             raise HTTPException(status_code=503, detail="Модель не готова к предсказанию")
@@ -180,7 +180,15 @@ def create_app(model_path: Path | None = None) -> FastAPI:
             )
         except DeliveryError as exc:
             request.state.delivery_error = exc.reason
-            raise HTTPException(status_code=exc.status, detail=exc.reason) from None
+            return JSONResponse(
+                status_code=exc.status,
+                headers={"X-Message-ID": exc.notification["message_id"]},
+                content={
+                    "detail": exc.reason,
+                    "request_id": request.state.request_id,
+                    "notification": exc.notification,
+                },
+            )
         except Exception:
             # Keep internal estimator errors and input values out of the response and log.
             raise HTTPException(status_code=500, detail="Не удалось выполнить прогноз") from None

@@ -45,11 +45,22 @@ class ValidationIssue(BaseModel):
     type: str
 
 
+class RetryNotification(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    message_id: UUID
+    text: str
+
+
 class PredictErrorResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     detail: str | list[ValidationIssue]
     request_id: UUID
+    notification: RetryNotification | None = Field(
+        default=None,
+        description="Исходное тело POST /notifications при ошибке доставки. Текст содержит класс Iris.",
+    )
 
 
 class ModelInfoErrorResponse(BaseModel):
