@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice20-20261225-115358/practice20-different.html",
+  "final_url": "file:///C:/Users/user/AppData/Local/Temp/ri-labs-f392bd6b/project/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2021.12.2026/evidence/practice20-20261225-115358/practice20-different.html",
+  "page_title": "Практика 20 · разные идентификаторы запросов",
+  "started_at": "2026-12-25T11:55:54.326777+03:00",
+  "finished_at": "2026-12-25T11:55:54.780388+03:00",
+  "width": 1440,
+  "height": 1568,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice20-different.png",
+  "png_sha256": "b83ae24a2f7f681bec0275bb4bfa59b85586e237b1a910137670fd94ca82194a",
+  "provenance_before": {
+    "head_sha": "fdba7c2ae12b55efcf8962a08b3eaa32b903f035",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "fdba7c2ae12b55efcf8962a08b3eaa32b903f035",
+    "repository": "C:\\Users\\user\\AppData\\Local\\Temp\\ri-labs-f392bd6b\\project",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "fdba7c2ae12b55efcf8962a08b3eaa32b903f035",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice20-20261225-115358/practice20-different.html",
+  "html_sha256": "f9b08f159f2492fd5c74a4877e252026b6fdaae5200041a1d2f140fa5500998c",
+  "labels": [
+    "Успешный прогноз 2",
+    "Успешный прогноз 3"
+  ],
+  "description": "Фактические результаты выполненных команд.",
+  "tail": null
+}

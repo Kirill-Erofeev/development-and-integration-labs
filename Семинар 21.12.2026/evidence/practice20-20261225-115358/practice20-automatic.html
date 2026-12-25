@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 20 · идентификатор, созданный приложением</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 20 · идентификатор, созданный приложением</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T11:53:59.030692+03:00 — 2026-12-25T11:55:35.653822+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 2 из 25</div><section><h2>Без входного X-Request-ID</h2><pre>&gt; curl.exe -sS -i --max-time 18 -H &quot;Content-Type: application/json&quot; --data-binary {\&quot;sepal_length\&quot;:5.1,\&quot;sepal_width\&quot;:3.5,\&quot;petal_length\&quot;:1.4,\&quot;petal_width\&quot;:0.2} -w &quot;\nHTTP %{http_code}, %{time_total} s&quot; http://127.0.0.1:8080/predict
+Код завершения: 0; ожидаемый: 0; длительность: 0.094 с
+
+stdout:
+HTTP/1.1 200 OK
+date: Fri, 25 Dec 2026 08:55:27 GMT
+server: uvicorn
+content-length: 88
+content-type: application/json
+x-message-id: f592e3e7-4762-449b-b1d4-73fc14f59101
+x-request-id: 8369f37e-3af0-4a9f-8c01-57daf181f8f9
+
+{&quot;class_id&quot;:0,&quot;class_name&quot;:&quot;setosa&quot;,&quot;request_id&quot;:&quot;8369f37e-3af0-4a9f-8c01-57daf181f8f9&quot;}
+HTTP 200, 0.049273 s</pre></section><section><h2>Автоматический ID · notify</h2><pre>&gt; py -3.11 -B -c &quot;import subprocess as sp; lines=sp.check_output([&#x27;docker&#x27;, &#x27;compose&#x27;, &#x27;-p&#x27;, &#x27;ri-practice20&#x27;]+[&#x27;logs&#x27;,&#x27;--no-color&#x27;,&#x27;--no-log-prefix&#x27;,&#x27;notify&#x27;],stderr=sp.STDOUT).decode().splitlines(); matches=[v for v in lines if &#x27;8369f37e-3af0-4a9f-8c01-57daf181f8f9&#x27; in v]; print(*matches,sep=&#x27;\n&#x27;); print(&#x27;matches:&#x27;,len(matches))&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.875 с
+
+stdout:
+{&quot;timestamp&quot;: &quot;2026-12-25T08:55:27.550525+00:00&quot;, &quot;level&quot;: &quot;INFO&quot;, &quot;service&quot;: &quot;notify&quot;, &quot;event&quot;: &quot;notification_received&quot;, &quot;request_id&quot;: &quot;8369f37e-3af0-4a9f-8c01-57daf181f8f9&quot;, &quot;message_id&quot;: &quot;f592e3e7-4762-449b-b1d4-73fc14f59101&quot;}
+{&quot;timestamp&quot;: &quot;2026-12-25T08:55:27.565991+00:00&quot;, &quot;level&quot;: &quot;INFO&quot;, &quot;service&quot;: &quot;notify&quot;, &quot;event&quot;: &quot;notification_created&quot;, &quot;request_id&quot;: &quot;8369f37e-3af0-4a9f-8c01-57daf181f8f9&quot;, &quot;method&quot;: &quot;POST&quot;, &quot;path&quot;: &quot;/notifications&quot;, &quot;status&quot;: 201, &quot;duration_ms&quot;: 16.222, &quot;message_id&quot;: &quot;f592e3e7-4762-449b-b1d4-73fc14f59101&quot;}
+matches: 2
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

@@ -34,9 +34,13 @@ def configure_prediction_logging() -> None:
 
 def resolve_request_id(value: str | None = None) -> str:
     """Canonicalize a UUID or generate a new UUID for absent or invalid input."""
-    if value is not None:
+    # The longest supported representation is a 45-character UUID URN.
+    if isinstance(value, str) and len(value) <= 45 and value.isascii() and value.isprintable():
         try:
-            return str(UUID(value))
+            parsed = UUID(value)
+            canonical = str(parsed)
+            if value.lower() in {canonical, parsed.hex, "{" + canonical + "}", parsed.urn}:
+                return canonical
         except (ValueError, AttributeError, TypeError):
             pass
     return str(uuid4())

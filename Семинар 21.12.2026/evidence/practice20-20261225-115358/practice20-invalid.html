@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 20 · ошибка ввода без нового файла</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 20 · ошибка ввода без нового файла</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-25T11:53:59.030692+03:00 — 2026-12-25T11:55:35.653822+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 3 из 25</div><section><h2>До неверного запроса</h2><pre>&gt; docker compose -p ri-practice20 exec -T notify python -c &quot;from pathlib import Path; d=Path(&#x27;/app/var&#x27;); names=sorted(x.name for x in (d/&#x27;messages&#x27;).glob(&#x27;*.txt&#x27;)); print(&#x27;files:&#x27;,len(names),*names,sep=&#x27;\n&#x27;)&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.828 с
+
+stdout:
+files:
+4
+3a9ec621-d236-49cf-8ef1-d23493631c56.txt
+7269a9ef-c670-4184-ad67-1cd4d70c8fc5.txt
+db841ae6-8464-4904-ade8-3b31d171cba1.txt
+f592e3e7-4762-449b-b1d4-73fc14f59101.txt
+</pre></section><section><h2>Запрос без petal_width</h2><pre>&gt; curl.exe -sS -i --max-time 18 -H &quot;Content-Type: application/json&quot; -H &quot;X-Request-ID: d198f7f7-44e8-406b-b850-0ffdaf298097&quot; --data-binary {\&quot;sepal_length\&quot;:5.1,\&quot;sepal_width\&quot;:3.5,\&quot;petal_length\&quot;:1.4} -w &quot;\nHTTP %{http_code}, %{time_total} s&quot; http://127.0.0.1:8080/predict
+Код завершения: 0; ожидаемый: 0; длительность: 0.062 с
+
+stdout:
+HTTP/1.1 422 Unprocessable Entity
+date: Fri, 25 Dec 2026 08:55:30 GMT
+server: uvicorn
+content-length: 135
+content-type: application/json
+x-request-id: d198f7f7-44e8-406b-b850-0ffdaf298097
+
+{&quot;detail&quot;:[{&quot;loc&quot;:[&quot;body&quot;,&quot;petal_width&quot;],&quot;msg&quot;:&quot;Field required&quot;,&quot;type&quot;:&quot;missing&quot;}],&quot;request_id&quot;:&quot;d198f7f7-44e8-406b-b850-0ffdaf298097&quot;}
+HTTP 422, 0.007450 s</pre></section><section><h2>После неверного запроса</h2><pre>&gt; docker compose -p ri-practice20 exec -T notify python -c &quot;from pathlib import Path; d=Path(&#x27;/app/var&#x27;); names=sorted(x.name for x in (d/&#x27;messages&#x27;).glob(&#x27;*.txt&#x27;)); print(&#x27;files:&#x27;,len(names),*names,sep=&#x27;\n&#x27;)&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 2.75 с
+
+stdout:
+files:
+4
+3a9ec621-d236-49cf-8ef1-d23493631c56.txt
+7269a9ef-c670-4184-ad67-1cd4d70c8fc5.txt
+db841ae6-8464-4904-ade8-3b31d171cba1.txt
+f592e3e7-4762-449b-b1d4-73fc14f59101.txt
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

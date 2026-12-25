@@ -49,11 +49,13 @@ def install_observability(api: FastAPI) -> None:
     @api.middleware("http")
     async def observe(request: Request, call_next):
         started = perf_counter()
-        trace = resolve_request_id(request.headers.get("X-Request-ID"))
+        incoming = request.headers.getlist("X-Request-ID")
+        trace = resolve_request_id(incoming[0] if len(incoming) == 1 else None)
         predict = request.method == "POST" and request.url.path == "/predict"
         request.state.trace = trace
         if predict:
             request.state.request_id = trace
+            emit(logging.INFO, "request_started", trace, method="POST", path="/predict")
         method = request.method if request.method in METHODS else "OTHER"
         try:
             response = await call_next(request)
