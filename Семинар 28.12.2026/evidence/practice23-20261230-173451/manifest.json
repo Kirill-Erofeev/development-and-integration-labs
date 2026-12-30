@@ -1,0 +1,1854 @@
+{
+  "schema_version": 1,
+  "title": "Практика 23",
+  "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+  "started_at": "2026-12-30T17:34:51.668729+03:00",
+  "finished_at": "2026-12-30T17:36:07.688974+03:00",
+  "status": "succeeded",
+  "log_file": "commands.log",
+  "commands": [
+    {
+      "sequence": 1,
+      "label": "Исходные версии",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "config",
+        "--images"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:34:52.053743+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:34:52.332552+03:00",
+      "duration_seconds": 0.281,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 147,
+        "length": 46,
+        "sha256": "b16e882623c4868bd4aa1818f93c2ebd14a2efc9725400f6c0bc3f189c376d2d",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 209,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 2,
+      "label": "Запуск выпуска",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "up",
+        "-d",
+        "--wait",
+        "--no-build"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:34:52.760677+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:34:54.122463+03:00",
+      "duration_seconds": 1.359,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 363,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 379,
+        "length": 327,
+        "sha256": "397e61a08d0b132d4940fcf5f4149af0b7cb6bdb627818a0cf7f439c8a8dbd6c",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 3,
+      "label": "Состояние сервисов",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "ps",
+        "--format",
+        "{{.Service}} {{.Image}} {{.Status}} {{.Ports}}"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:34:54.489290+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:34:54.714323+03:00",
+      "duration_seconds": 0.219,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 905,
+        "length": 154,
+        "sha256": "ac8cef834ba51e45f3c239c00636bf483f88a817ea317064c606dd6efa0cb2a2",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 1075,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 4,
+      "label": "Готовность до замены",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-c",
+        "import httpx; r=httpx.get('http://127.0.0.1:8080/ready',trust_env=False); print('GET /ready',r.status_code,r.json()); r.raise_for_status()"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:34:55.101892+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:34:56.203900+03:00",
+      "duration_seconds": 1.109,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 1298,
+        "length": 36,
+        "sha256": "89add79df71279b5438744de1269dc73fc073d097cdb661e9734d480224a3a5f",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 1350,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 5,
+      "label": "Используемые образы",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "images"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:34:56.604547+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:34:56.843573+03:00",
+      "duration_seconds": 0.234,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 1497,
+        "length": 269,
+        "sha256": "8c4af1589a4bc8e337fe69280678600402084b8e30cb1aded07fd2399c5ad6e9",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 1782,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 6,
+      "label": "Идентификаторы до замены",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "inspect",
+        "ri-release22-api-1",
+        "ri-release22-notify-1",
+        "--format",
+        "{{.Name}} {{.Id}} {{.Image}}"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:34:57.226831+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:34:57.424556+03:00",
+      "duration_seconds": 0.203,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 2012,
+        "length": 317,
+        "sha256": "97b4255bfd87ac6dee7341386410e1381516f9e51e08dedf32dc31ac2c97332e",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 2345,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 7,
+      "label": "Хранилище до замены",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "inspect",
+        "ri-release22-notify-1",
+        "--format",
+        "{{range .Mounts}}{{.Name}} -> {{.Destination}}{{end}}"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:34:57.788829+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:34:57.988640+03:00",
+      "duration_seconds": 0.203,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 2571,
+        "length": 37,
+        "sha256": "acf64170f2c288f6a4a2d7d574fd25c56e526784df24974427863694d5fc024b",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 2624,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 8,
+      "label": "Сохранение сообщения",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "scripts.labs.check_release",
+        "predict"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:34:59.077934+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:02.334288+03:00",
+      "duration_seconds": 3.266,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 2742,
+        "length": 829,
+        "sha256": "fe20aa910c096d83c9642eccbdf429bbb485260960fe2c9c517a7f0690aa47fa",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 3587,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 9,
+      "label": "До замены — список",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "exec",
+        "-T",
+        "notify",
+        "ls",
+        "-l",
+        "/app/var/messages"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:03.742367+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:04.066180+03:00",
+      "duration_seconds": 0.328,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 3763,
+        "length": 168,
+        "sha256": "8a51bfb285166031a1765f9aa080c7cb180b2b9f5033323c144be97bd25399b8",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 3947,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 10,
+      "label": "До замены — текст",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "exec",
+        "-T",
+        "notify",
+        "cat",
+        "/app/var/messages/69724f94-9d6e-43ee-8e00-4418419c966e.txt"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:04.464864+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:04.765032+03:00",
+      "duration_seconds": 0.297,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 4161,
+        "length": 31,
+        "sha256": "3278d708e304bf8623de62fbfb10f1307e30dc5165eb6499df6c82d0b38b9906",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 4208,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 11,
+      "label": "До замены — реестр",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "exec",
+        "-T",
+        "notify",
+        "cat",
+        "/app/var/processed_ids.json"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:05.141590+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:05.449206+03:00",
+      "duration_seconds": 0.296,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 4393,
+        "length": 216,
+        "sha256": "582e4d64030eeccf51f13a1d4b7557e6020d1413a04206c63f9752a3198c87bc",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 4625,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 12,
+      "label": "Сборка отдельной версии",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "build",
+        "--progress=plain",
+        "-f",
+        "../Разработка и интеграция - сервис уведомлений/Dockerfile.training-fail",
+        "-t",
+        "ri-notify:release23-bad",
+        "../Разработка и интеграция - сервис уведомлений"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:05.810577+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:06.652980+03:00",
+      "duration_seconds": 0.844,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 5019,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 5035,
+        "length": 637,
+        "sha256": "825b869182bb794c4986ad7c43d1e44eeb70ca2d4cd76b7d4d9d5ead215fdafa",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 13,
+      "label": "Рабочий и учебный образы",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "image",
+        "inspect",
+        "ri-notify:release22-good",
+        "ri-notify:release23-bad",
+        "--format",
+        "{{index .RepoTags 0}} {{.Id}}"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:07.041713+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:07.228508+03:00",
+      "duration_seconds": 0.188,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 5917,
+        "length": 193,
+        "sha256": "ea2941bda4aa45169147d6f0f17383d1dffe4346a32982feb5047bc121676839",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 6126,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 14,
+      "label": "Команда учебной версии",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "image",
+        "inspect",
+        "ri-notify:release23-bad",
+        "--format",
+        "{{.Config.Entrypoint}} {{.Config.Cmd}}"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:07.609254+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:07.804390+03:00",
+      "duration_seconds": 0.203,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 6352,
+        "length": 73,
+        "sha256": "14fa50779892c16186c873d74b3443f0836604fbc57bd9ac20f7386e12805583",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 6441,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 15,
+      "label": "Выбор учебного тега",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "config",
+        "--images"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:08.591944+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:08.819314+03:00",
+      "duration_seconds": 0.234,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 6597,
+        "length": 45,
+        "sha256": "02a46d238f80d6ea49fa74ed427e758b4ee6d608f048e08aaa06e5ed08e60485",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 6658,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 16,
+      "label": "Замена без пересборки",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "up",
+        "-d",
+        "--no-build",
+        "--no-deps",
+        "--force-recreate",
+        "notify"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:09.208993+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:10.390727+03:00",
+      "duration_seconds": 1.172,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 6853,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 6869,
+        "length": 236,
+        "sha256": "d70757eb57217f9d2e215d300bf582731702c9e1c167344cf7d755a798fa48a9",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 17,
+      "label": "Образы после замены",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "images"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:10.770230+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:10.998756+03:00",
+      "duration_seconds": 0.218,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 7252,
+        "length": 269,
+        "sha256": "d1735b504a3f2339720ed1a7234db37b7e941656da54a2c328e691cd74067be7",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 7537,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 18,
+      "label": "Статус контейнеров",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "ps",
+        "--format",
+        "{{.Service}} {{.Image}} {{.Status}} {{.Ports}}"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:11.369252+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:11.583252+03:00",
+      "duration_seconds": 0.219,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 7737,
+        "length": 161,
+        "sha256": "9867fdda455c56d4b51a881a999192928ad688d9b108d6e9b6cea442c9b463da",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 7914,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 19,
+      "label": "Состояние процесса",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "inspect",
+        "ri-release22-notify-1",
+        "--format",
+        "{{.State.Status}} {{.State.Running}}"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:11.947510+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:12.134577+03:00",
+      "duration_seconds": 0.188,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 8123,
+        "length": 13,
+        "sha256": "40fb460b8628699ba3591a9560e9becd0961f6217c8cdfd8371c0c17e3e63a90",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 8152,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 20,
+      "label": "Журнал учебной версии",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "logs",
+        "--no-color",
+        "--tail",
+        "30",
+        "notify"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:12.509078+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:12.737537+03:00",
+      "duration_seconds": 0.234,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 8329,
+        "length": 29,
+        "sha256": "6d6d0dd01a7ef8f5895fc57196047a7f956c65a521d7565054ba25539fc611c6",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 8374,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 21,
+      "label": "Прямой POST к уведомлениям",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "scripts.labs.check_release",
+        "broken"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:13.744995+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:16.664214+03:00",
+      "duration_seconds": 2.922,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 8498,
+        "length": 933,
+        "sha256": "facc8814f7bcd68df349ed79a3c5729ee29fc3d9db58f696ced17c4b3e7eeeec",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 9447,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 22,
+      "label": "Первая попытка доставки",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "scripts.labs.check_release",
+        "offline"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:17.031895+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:19.863301+03:00",
+      "duration_seconds": 2.843,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 9571,
+        "length": 919,
+        "sha256": "049404270dde3a3140893e30245f9e18568a33682d8a8f99b3e94dbb7125b378",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 10506,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 23,
+      "label": "Вторая попытка доставки",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "scripts.labs.check_release",
+        "offline"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:20.328115+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:23.163809+03:00",
+      "duration_seconds": 2.844,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 10630,
+        "length": 919,
+        "sha256": "3920987fee5722b78c3f3884f2adacc70311e4bc0b789c0d7d31e90037c32464",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 11565,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 24,
+      "label": "Журнал второй попытки",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-c",
+        "import os,json,subprocess; log=subprocess.check_output([*json.loads(os.environ['RELEASE_DOCKER']),'compose','logs','--no-color','--tail','80'], encoding='utf8'); rows=[s for s in log.splitlines() if '662ce313-0309-4047-98fa-ccc0558609c2' in s]; print(*rows,sep='\\n'); assert len(rows)>=2"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:23.545184+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:23.848184+03:00",
+      "duration_seconds": 0.313,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 11940,
+        "length": 1488,
+        "sha256": "33748fda9709c67a9904902404c11d0ff33709a26081663358bc6dd8646c10dd",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 13444,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 25,
+      "label": "Возврат исходного тега",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "config",
+        "--images"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:25.326908+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:25.543603+03:00",
+      "duration_seconds": 0.219,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 13606,
+        "length": 46,
+        "sha256": "b16e882623c4868bd4aa1818f93c2ebd14a2efc9725400f6c0bc3f189c376d2d",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 13668,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 26,
+      "label": "Восстановление только уведомлений",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "up",
+        "-d",
+        "--no-build",
+        "--no-deps",
+        "--force-recreate",
+        "--wait",
+        "notify"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:25.906457+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:43.781499+03:00",
+      "duration_seconds": 17.875,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 13894,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 13910,
+        "length": 320,
+        "sha256": "98f660be4cda6631a9cda8c0211f71ad808b1cd2295ec2723f5028a33471d9d5",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 27,
+      "label": "Образы после возврата",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "images"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:44.166752+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:44.392376+03:00",
+      "duration_seconds": 0.235,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 14381,
+        "length": 269,
+        "sha256": "8c4af1589a4bc8e337fe69280678600402084b8e30cb1aded07fd2399c5ad6e9",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 14666,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 28,
+      "label": "Рабочие сервисы",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "ps",
+        "--format",
+        "{{.Service}} {{.Image}} {{.Status}} {{.Ports}}"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:46.233164+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:46.463612+03:00",
+      "duration_seconds": 0.234,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 14860,
+        "length": 154,
+        "sha256": "bbdefff9683b8a038c5ac18b7a1509b3db5da6c334c1916d4a297d2c0c802bd2",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 15030,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 29,
+      "label": "Идентификаторы после возврата",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "inspect",
+        "ri-release22-api-1",
+        "ri-release22-notify-1",
+        "--format",
+        "{{.Name}} {{.Id}} {{.Image}}"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:46.820066+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:47.011456+03:00",
+      "duration_seconds": 0.188,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 15271,
+        "length": 317,
+        "sha256": "970e73dd70b2296413ea5b19c8e4d0c1952a62adab9672f6ba82e6a699e2a689",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 15604,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 30,
+      "label": "Хранилище после возврата",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "inspect",
+        "ri-release22-notify-1",
+        "--format",
+        "{{range .Mounts}}{{.Name}} -> {{.Destination}}{{end}}"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:47.374779+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:47.562787+03:00",
+      "duration_seconds": 0.188,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 15841,
+        "length": 37,
+        "sha256": "acf64170f2c288f6a4a2d7d574fd25c56e526784df24974427863694d5fc024b",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 15894,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 31,
+      "label": "Готовность после возврата",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-c",
+        "import httpx; r=httpx.get('http://127.0.0.1:8080/ready',trust_env=False); print('GET /ready',r.status_code,r.json()); r.raise_for_status()"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:47.945271+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:49.029064+03:00",
+      "duration_seconds": 1.079,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 16128,
+        "length": 36,
+        "sha256": "89add79df71279b5438744de1269dc73fc073d097cdb661e9734d480224a3a5f",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 16180,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 32,
+      "label": "Журнал рабочего сервиса",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "logs",
+        "--no-color",
+        "--tail",
+        "30",
+        "notify"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:49.449240+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:49.689738+03:00",
+      "duration_seconds": 0.25,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 16361,
+        "length": 953,
+        "sha256": "68b60a5f2e0407ced81789e80f0873224214ea5172aebdf19e7d6f554de15fdd",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 17330,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 33,
+      "label": "После возврата — список",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "exec",
+        "-T",
+        "notify",
+        "ls",
+        "-l",
+        "/app/var/messages"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:50.075018+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:50.385753+03:00",
+      "duration_seconds": 0.313,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 17517,
+        "length": 168,
+        "sha256": "8a51bfb285166031a1765f9aa080c7cb180b2b9f5033323c144be97bd25399b8",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 17701,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 34,
+      "label": "После возврата — текст",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "exec",
+        "-T",
+        "notify",
+        "cat",
+        "/app/var/messages/69724f94-9d6e-43ee-8e00-4418419c966e.txt"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:50.774983+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:51.096326+03:00",
+      "duration_seconds": 0.328,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 17925,
+        "length": 31,
+        "sha256": "3278d708e304bf8623de62fbfb10f1307e30dc5165eb6499df6c82d0b38b9906",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 17972,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 35,
+      "label": "После возврата — реестр",
+      "argv": [
+        "C:\\Users\\user\\AppData\\Local\\Temp\\ri-28dec-mpy5p6ee\\docker-wsl.cmd",
+        "compose",
+        "exec",
+        "-T",
+        "notify",
+        "cat",
+        "/app/var/processed_ids.json"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:51.486257+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:51.814349+03:00",
+      "duration_seconds": 0.328,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 18167,
+        "length": 216,
+        "sha256": "582e4d64030eeccf51f13a1d4b7557e6020d1413a04206c63f9752a3198c87bc",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 18399,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 36,
+      "label": "Сохранённый идентификатор",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "scripts.labs.check_release",
+        "repeat",
+        "69724f94-9d6e-43ee-8e00-4418419c966e"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:52.180484+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:54.956073+03:00",
+      "duration_seconds": 2.781,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 18564,
+        "length": 866,
+        "sha256": "a737c20b97eb40aed32d4db6b10a95b7e948d687f9e6f078b8422fdbd4db1da9",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 19446,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 37,
+      "label": "Новый идентификатор",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "scripts.labs.check_release",
+        "new"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:56.189724+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:35:58.977215+03:00",
+      "duration_seconds": 2.782,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 19559,
+        "length": 944,
+        "sha256": "db9bb03b6e5eaef3293391891d2b3ff19de4909bf3bb9ac66e2512763333d4d5",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 20519,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 38,
+      "label": "Предсказание после восстановления",
+      "argv": [
+        "py",
+        "-3.11",
+        "-B",
+        "-m",
+        "scripts.labs.check_release",
+        "predict"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:35:59.348248+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:36:02.371226+03:00",
+      "duration_seconds": 3.015,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 20663,
+        "length": 1005,
+        "sha256": "c084e43217fad9f7d7feb6c2e2d4da70e8bda534fcf7383ffc522b04da726643",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 21684,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 39,
+      "label": "Проверки практики 23",
+      "argv": [
+        "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция\\.verification\\tools\\gh\\bin\\gh.exe",
+        "run",
+        "view",
+        "52771952077",
+        "--repo",
+        "Kirill-Erofeev/development-and-integration-labs",
+        "--json",
+        "conclusion,jobs,url",
+        "--jq",
+        ".url,.conclusion, (.jobs[] | .name, (.steps[] | [.conclusion,.name] | @tsv))"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:36:03.570438+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:36:05.415228+03:00",
+      "duration_seconds": 1.844,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 22082,
+        "length": 510,
+        "sha256": "8259e34fc7691c55f576836bf6366c3a8aa08d6512eaf548e1d5af284c113a74",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 22608,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    },
+    {
+      "sequence": 40,
+      "label": "Проверки сервиса уведомлений",
+      "argv": [
+        "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция\\.verification\\tools\\gh\\bin\\gh.exe",
+        "run",
+        "view",
+        "52771736545",
+        "--repo",
+        "Kirill-Erofeev/development-and-integration-notifications",
+        "--json",
+        "conclusion,jobs,url",
+        "--jq",
+        ".url,.conclusion, (.jobs[] | .name, (.steps[] | [.conclusion,.name] | @tsv))"
+      ],
+      "cwd": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+      "started_at": "2026-12-30T17:36:05.766799+03:00",
+      "expected_returncode": 0,
+      "timed_out": false,
+      "launch_error": null,
+      "returncode": 0,
+      "provenance_before": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "finished_at": "2026-12-30T17:36:07.498798+03:00",
+      "duration_seconds": 1.718,
+      "provenance_after": {
+        "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+        "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+        "status_porcelain": "",
+        "tracked_clean": true
+      },
+      "verified_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+      "status": "succeeded",
+      "stdout": {
+        "offset": 23033,
+        "length": 501,
+        "sha256": "eaedf669b637c39410c0b1925888509033dcc56ee0365a5a3b65799e1d754054",
+        "utf8_lossless": true
+      },
+      "stderr": {
+        "offset": 23550,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "utf8_lossless": true
+      }
+    }
+  ]
+}
