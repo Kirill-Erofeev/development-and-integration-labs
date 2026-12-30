@@ -40,6 +40,7 @@ GitHub используется по решению владельца: pull req
 - [Практика 19. Контейнер и том в Terraform](<Семинар 14.12.2026/PRACTICE_19.md>).
 - [Практика 20. Прослеживание запроса между сервисами](<Семинар 21.12.2026/PRACTICE_20.md>).
 - [Практика 21. Восстановление доставки уведомлений](<Семинар 21.12.2026/PRACTICE_21.md>).
+- [Практика 22. Подготовка выпуска двух сервисов](<Семинар 28.12.2026/PRACTICE_22.md>).
 
 Лекции и организационные материалы сохранены в своих исходных папках.
 Word-отчёты пользователь оформляет отдельно; они не подменяются этим README.
@@ -129,8 +130,20 @@ py -3.11 scripts/check_api.py --base-url http://127.0.0.1:8000
 
 ## Контейнеры
 
+Для выпуска 22 сначала соберите оба образа по [инструкции](docs/release-22.md).
+После `docker compose up -d --wait --no-build` выполните
+`py -3.11 -m scripts.labs.check_release predict`. Ожидаются HTTP 200 и один
+файл с именем из `X-Message-ID`. Команда
+`py -3.11 -m scripts.labs.check_release repeat UUID` с этим UUID возвращает
+`duplicate`. Команда `py -3.11 -m scripts.labs.check_release invalid`
+проверяет ответ 422. Оба сценария сохраняют файлы и реестр без изменений.
+Команды для отказа зависимости и возврата сервиса приведены в инструкции.
+
+Для разового клиента используйте профиль `client`.
+
 ```powershell
-docker compose up --build -d
+docker compose up --no-build -d --wait
+docker compose run --build client
 docker compose ps -a
 docker compose logs api client
 py -3.11 scripts/check_api.py --base-url http://127.0.0.1:8080
