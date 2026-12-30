@@ -64,3 +64,94 @@
 ![отказ сервиса уведомлений](screenshots/practice22-offline.png)
 
 ![восстановление сервиса уведомлений](screenshots/practice22-restore.png)
+
+## Практика 23 — Диагностика и возврат рабочей версии
+
+Начало проверки — 2026-12-30T17:34:51.668729+03:00.
+
+| Проверка | Код | Результат |
+| --- | --- | --- |
+| Исходные версии | 0 | succeeded |
+| Запуск выпуска | 0 | succeeded |
+| Состояние сервисов | 0 | succeeded |
+| Готовность до замены | 0 | succeeded |
+| Используемые образы | 0 | succeeded |
+| Идентификаторы до замены | 0 | succeeded |
+| Хранилище до замены | 0 | succeeded |
+| Сохранение сообщения | 0 | succeeded |
+| До замены — список | 0 | succeeded |
+| До замены — текст | 0 | succeeded |
+| До замены — реестр | 0 | succeeded |
+| Сборка отдельной версии | 0 | succeeded |
+| Рабочий и учебный образы | 0 | succeeded |
+| Команда учебной версии | 0 | succeeded |
+| Выбор учебного тега | 0 | succeeded |
+| Замена без пересборки | 0 | succeeded |
+| Образы после замены | 0 | succeeded |
+| Статус контейнеров | 0 | succeeded |
+| Состояние процесса | 0 | succeeded |
+| Журнал учебной версии | 0 | succeeded |
+| Прямой POST к уведомлениям | 0 | succeeded |
+| Первая попытка доставки | 0 | succeeded |
+| Вторая попытка доставки | 0 | succeeded |
+| Журнал второй попытки | 0 | succeeded |
+| Возврат исходного тега | 0 | succeeded |
+| Восстановление только уведомлений | 0 | succeeded |
+| Образы после возврата | 0 | succeeded |
+| Рабочие сервисы | 0 | succeeded |
+| Идентификаторы после возврата | 0 | succeeded |
+| Хранилище после возврата | 0 | succeeded |
+| Готовность после возврата | 0 | succeeded |
+| Журнал рабочего сервиса | 0 | succeeded |
+| После возврата — список | 0 | succeeded |
+| После возврата — текст | 0 | succeeded |
+| После возврата — реестр | 0 | succeeded |
+| Сохранённый идентификатор | 0 | succeeded |
+| Новый идентификатор | 0 | succeeded |
+| Предсказание после восстановления | 0 | succeeded |
+| Проверки практики 23 | 0 | succeeded |
+| Проверки сервиса уведомлений | 0 | succeeded |
+
+[Журнал](evidence/practice23-20261230-173451/commands.log), [манифест](evidence/practice23-20261230-173451/manifest.json).
+
+![состояние выпуска до замены](screenshots/practice23-start.png)
+
+![образы и том до замены](screenshots/practice23-baseline.png)
+
+![контрольный прогноз до замены](screenshots/practice23-predict.png)
+
+![файлы и реестр до замены](screenshots/practice23-before.png)
+
+![сборка учебного образа](screenshots/practice23-build.png)
+
+![два тега и команда учебного запуска](screenshots/practice23-versions.png)
+
+![замена контейнера уведомлений](screenshots/practice23-replace.png)
+
+![состояние процесса и журнал отказа](screenshots/practice23-diagnosis.png)
+
+![обращение к недоступному HTTP-сервису](screenshots/practice23-direct.png)
+
+![ошибка доставки через API](screenshots/practice23-offline.png)
+
+![повторный запрос при отказе](screenshots/practice23-retry.png)
+
+![события API при отказе уведомлений](screenshots/practice23-trace.png)
+
+![возврат сохранённого образа](screenshots/practice23-rollback.png)
+
+![контейнеры и том после возврата](screenshots/practice23-restored.png)
+
+![запуск HTTP-сервера после возврата](screenshots/practice23-logs.png)
+
+![файлы и реестр после возврата](screenshots/practice23-after.png)
+
+![повтор исходного сообщения](screenshots/practice23-repeat.png)
+
+![создание сообщения с новым идентификатором](screenshots/practice23-new.png)
+
+![совместная работа сервисов после возврата](screenshots/practice23-final.png)
+
+![проверки GitHub Actions основного проекта](screenshots/practice23-ci-api.png)
+
+![проверки GitHub Actions сервиса уведомлений](screenshots/practice23-ci-notify.png)

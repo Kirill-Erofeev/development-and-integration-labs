@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 23 · образы и том до замены</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 23 · образы и том до замены</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-30T17:34:51.668729+03:00 — 2026-12-30T17:36:07.688974+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 3 из 40</div><section><h2>Используемые образы</h2><pre>&gt; docker-wsl.cmd compose images
+Код завершения: 0; ожидаемый: 0; длительность: 0.234 с
+
+stdout:
+CONTAINER               REPOSITORY          TAG                 IMAGE ID            SIZE
+ri-release22-api-1      ri-predict          release22           f69948588204        421MB
+ri-release22-notify-1   ri-notify           release22-good      95a19fcc0553        154MB
+</pre></section><section><h2>Идентификаторы до замены</h2><pre>&gt; docker-wsl.cmd inspect ri-release22-api-1 ri-release22-notify-1 --format &quot;{{.Name}} {{.Id}} {{.Image}}&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.203 с
+
+stdout:
+/ri-release22-api-1 f3c983bf16ad5518bb87f21928b9002dded55ee9c1d7356537a095656563e261 sha256:f6994858820481f2b511a31907d8a206268ffe1dc55ff7ba8ba6d3068864ced6
+/ri-release22-notify-1 17bd81cbf7ba830b784507da0becd7f9cdadb96c31de9326d8fcebac9cd59cc1 sha256:95a19fcc0553f9e883e34a920b2671e9188d29097c4585bddccdc2ee380cec22
+</pre></section><section><h2>Хранилище до замены</h2><pre>&gt; docker-wsl.cmd inspect ri-release22-notify-1 --format &quot;{{range .Mounts}}{{.Name}} -&gt; {{.Destination}}{{end}}&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.203 с
+
+stdout:
+ri-release22_notify_data -&gt; /app/var
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

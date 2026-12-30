@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 23 · контейнеры и том после возврата</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 23 · контейнеры и том после возврата</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-30T17:34:51.668729+03:00 — 2026-12-30T17:36:07.688974+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 4 из 40</div><section><h2>Рабочие сервисы</h2><pre>&gt; docker-wsl.cmd compose ps --format &quot;{{.Service}} {{.Image}} {{.Status}} {{.Ports}}&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.234 с
+
+stdout:
+api ri-predict:release22 Up 13 minutes (healthy) 127.0.0.1:8080-&gt;8000/tcp
+notify ri-notify:release22-good Up 8 seconds (healthy) 127.0.0.1:8001-&gt;8001/tcp
+</pre></section><section><h2>Идентификаторы после возврата</h2><pre>&gt; docker-wsl.cmd inspect ri-release22-api-1 ri-release22-notify-1 --format &quot;{{.Name}} {{.Id}} {{.Image}}&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.188 с
+
+stdout:
+/ri-release22-api-1 f3c983bf16ad5518bb87f21928b9002dded55ee9c1d7356537a095656563e261 sha256:f6994858820481f2b511a31907d8a206268ffe1dc55ff7ba8ba6d3068864ced6
+/ri-release22-notify-1 98afcf6f29aff8e729652c8feae34ddd6429f5fd25ec1dff321c6cf9d0a42089 sha256:95a19fcc0553f9e883e34a920b2671e9188d29097c4585bddccdc2ee380cec22
+</pre></section><section><h2>Хранилище после возврата</h2><pre>&gt; docker-wsl.cmd inspect ri-release22-notify-1 --format &quot;{{range .Mounts}}{{.Name}} -&gt; {{.Destination}}{{end}}&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.188 с
+
+stdout:
+ri-release22_notify_data -&gt; /app/var
+</pre></section><section><h2>Готовность после возврата</h2><pre>&gt; py -3.11 -B -c &quot;import httpx; r=httpx.get(&#x27;http://127.0.0.1:8080/ready&#x27;,trust_env=False); print(&#x27;GET /ready&#x27;,r.status_code,r.json()); r.raise_for_status()&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 1.079 с
+
+stdout:
+GET /ready 200 {&#x27;status&#x27;: &#x27;ready&#x27;}
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

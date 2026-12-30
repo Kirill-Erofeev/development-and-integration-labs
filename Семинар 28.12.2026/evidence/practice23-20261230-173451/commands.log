@@ -1,0 +1,468 @@
+
+=== 1: Исходные версии ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose config --images
+--- stdout ---
+ri-notify:release22-good
+ri-predict:release22
+
+--- stderr ---
+
+
+=== 2: Запуск выпуска ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose up -d --wait --no-build
+--- stdout ---
+
+--- stderr ---
+ Container ri-release22-notify-1  Running
+ Container ri-release22-api-1  Running
+ Container ri-release22-notify-1  Waiting
+ Container ri-release22-notify-1  Healthy
+ Container ri-release22-api-1  Waiting
+ Container ri-release22-notify-1  Waiting
+ Container ri-release22-notify-1  Healthy
+ Container ri-release22-api-1  Healthy
+
+
+=== 3: Состояние сервисов ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose ps --format "{{.Service}} {{.Image}} {{.Status}} {{.Ports}}"
+--- stdout ---
+api ri-predict:release22 Up 13 minutes (healthy) 127.0.0.1:8080->8000/tcp
+notify ri-notify:release22-good Up 8 minutes (healthy) 127.0.0.1:8001->8001/tcp
+
+--- stderr ---
+
+
+=== 4: Готовность до замены ===
+py -3.11 -B -c "import httpx; r=httpx.get('http://127.0.0.1:8080/ready',trust_env=False); print('GET /ready',r.status_code,r.json()); r.raise_for_status()"
+--- stdout ---
+GET /ready 200 {'status': 'ready'}
+
+--- stderr ---
+
+
+=== 5: Используемые образы ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose images
+--- stdout ---
+CONTAINER               REPOSITORY          TAG                 IMAGE ID            SIZE
+ri-release22-api-1      ri-predict          release22           f69948588204        421MB
+ri-release22-notify-1   ri-notify           release22-good      95a19fcc0553        154MB
+
+--- stderr ---
+
+
+=== 6: Идентификаторы до замены ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd inspect ri-release22-api-1 ri-release22-notify-1 --format "{{.Name}} {{.Id}} {{.Image}}"
+--- stdout ---
+/ri-release22-api-1 f3c983bf16ad5518bb87f21928b9002dded55ee9c1d7356537a095656563e261 sha256:f6994858820481f2b511a31907d8a206268ffe1dc55ff7ba8ba6d3068864ced6
+/ri-release22-notify-1 17bd81cbf7ba830b784507da0becd7f9cdadb96c31de9326d8fcebac9cd59cc1 sha256:95a19fcc0553f9e883e34a920b2671e9188d29097c4585bddccdc2ee380cec22
+
+--- stderr ---
+
+
+=== 7: Хранилище до замены ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd inspect ri-release22-notify-1 --format "{{range .Mounts}}{{.Name}} -> {{.Destination}}{{end}}"
+--- stdout ---
+ri-release22_notify_data -> /app/var
+
+--- stderr ---
+
+
+=== 8: Сохранение сообщения ===
+py -3.11 -B -m scripts.labs.check_release predict
+--- stdout ---
+Файлы до запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt']
+processed_ids.json, SHA-256: 9b1b4413d400a5fadec9448c9e027069706dae03f679bc521a665e9223898db1
+POST http://127.0.0.1:8080/predict X-Request-ID: 9f89534e-8111-4f4d-b6df-7920e07d6ffc
+{"sepal_length": 5.1, "sepal_width": 3.5, "petal_length": 1.4, "petal_width": 0.2}
+HTTP 200 {"class_id": 0, "class_name": "setosa", "request_id": "9f89534e-8111-4f4d-b6df-7920e07d6ffc"}
+X-Message-ID: 69724f94-9d6e-43ee-8e00-4418419c966e
+Файлы после запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt']
+processed_ids.json, SHA-256: 582e4d64030eeccf51f13a1d4b7557e6020d1413a04206c63f9752a3198c87bc
+Создан один файл: 69724f94-9d6e-43ee-8e00-4418419c966e.txt Прогноз Iris — setosa.
+
+--- stderr ---
+
+
+=== 9: До замены — список ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose exec -T notify ls -l /app/var/messages
+--- stdout ---
+total 8
+-rw------- 1 root root 31 Dec 30 14:31 37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt
+-rw------- 1 root root 31 Dec 30 14:40 69724f94-9d6e-43ee-8e00-4418419c966e.txt
+
+--- stderr ---
+
+
+=== 10: До замены — текст ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose exec -T notify cat /app/var/messages/69724f94-9d6e-43ee-8e00-4418419c966e.txt
+--- stdout ---
+Прогноз Iris — setosa.
+--- stderr ---
+
+
+=== 11: До замены — реестр ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose exec -T notify cat /app/var/processed_ids.json
+--- stdout ---
+{"37e0cf8e-f42f-44f1-ac57-23880bbfc25f": "3278d708e304bf8623de62fbfb10f1307e30dc5165eb6499df6c82d0b38b9906", "69724f94-9d6e-43ee-8e00-4418419c966e": "3278d708e304bf8623de62fbfb10f1307e30dc5165eb6499df6c82d0b38b9906"}
+--- stderr ---
+
+
+=== 12: Сборка отдельной версии ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd build --progress=plain -f "../Разработка и интеграция - сервис уведомлений/Dockerfile.training-fail" -t ri-notify:release23-bad "../Разработка и интеграция - сервис уведомлений"
+--- stdout ---
+
+--- stderr ---
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.training-fail
+#1 transferring dockerfile: 183B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/ri-notify:release22-good
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 96B 0.0s done
+#3 DONE 0.1s
+
+#4 [1/1] FROM docker.io/library/ri-notify:release22-good
+#4 CACHED
+
+#5 exporting to image
+#5 exporting layers done
+#5 writing image sha256:c436a1a6ff0864d3cba783b8b6c632b6ee5ba9d100c76eb6528748bc6e20edb1 done
+#5 naming to docker.io/library/ri-notify:release23-bad done
+#5 DONE 0.0s
+
+
+=== 13: Рабочий и учебный образы ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd image inspect ri-notify:release22-good ri-notify:release23-bad --format "{{index .RepoTags 0}} {{.Id}}"
+--- stdout ---
+ri-notify:release22-good sha256:95a19fcc0553f9e883e34a920b2671e9188d29097c4585bddccdc2ee380cec22
+ri-notify:release23-bad sha256:c436a1a6ff0864d3cba783b8b6c632b6ee5ba9d100c76eb6528748bc6e20edb1
+
+--- stderr ---
+
+
+=== 14: Команда учебной версии ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd image inspect ri-notify:release23-bad --format "{{.Config.Entrypoint}} {{.Config.Cmd}}"
+--- stdout ---
+[python -u -c] [import time; print("TRAINING FAILURE"); time.sleep(600)]
+
+--- stderr ---
+
+
+=== 15: Выбор учебного тега ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose config --images
+--- stdout ---
+ri-predict:release22
+ri-notify:release23-bad
+
+--- stderr ---
+
+
+=== 16: Замена без пересборки ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose up -d --no-build --no-deps --force-recreate notify
+--- stdout ---
+
+--- stderr ---
+ Container ri-release22-notify-1  Recreate
+ notify IPv4 forwarding is disabled. Networking will not work. 
+ Container ri-release22-notify-1  Recreated
+ Container ri-release22-notify-1  Starting
+ Container ri-release22-notify-1  Started
+
+
+=== 17: Образы после замены ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose images
+--- stdout ---
+CONTAINER               REPOSITORY          TAG                 IMAGE ID            SIZE
+ri-release22-api-1      ri-predict          release22           f69948588204        421MB
+ri-release22-notify-1   ri-notify           release23-bad       c436a1a6ff08        154MB
+
+--- stderr ---
+
+
+=== 18: Статус контейнеров ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose ps --format "{{.Service}} {{.Image}} {{.Status}} {{.Ports}}"
+--- stdout ---
+api ri-predict:release22 Up 13 minutes (healthy) 127.0.0.1:8080->8000/tcp
+notify ri-notify:release23-bad Up 1 second (health: starting) 127.0.0.1:8001->8001/tcp
+
+--- stderr ---
+
+
+=== 19: Состояние процесса ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd inspect ri-release22-notify-1 --format "{{.State.Status}} {{.State.Running}}"
+--- stdout ---
+running true
+
+--- stderr ---
+
+
+=== 20: Журнал учебной версии ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose logs --no-color --tail 30 notify
+--- stdout ---
+notify-1  | TRAINING FAILURE
+
+--- stderr ---
+
+
+=== 21: Прямой POST к уведомлениям ===
+py -3.11 -B -m scripts.labs.check_release broken
+--- stdout ---
+Файлы до запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt']
+processed_ids.json, SHA-256: 582e4d64030eeccf51f13a1d4b7557e6020d1413a04206c63f9752a3198c87bc
+POST http://127.0.0.1:8001/notifications X-Request-ID: bd25ca10-3bdf-4652-8655-41db246da27c
+{"message_id": "999d2233-b866-4e39-8b67-bfef838708f0", "text": "Контрольное сообщение"}
+HTTP-сервис не ответил: ReadError [WinError 10053] Программа на вашем хост-компьютере разорвала установленное подключение
+Файлы после запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt']
+processed_ids.json, SHA-256: 582e4d64030eeccf51f13a1d4b7557e6020d1413a04206c63f9752a3198c87bc
+Имена, содержимое файлов и реестр не изменились.
+
+--- stderr ---
+
+
+=== 22: Первая попытка доставки ===
+py -3.11 -B -m scripts.labs.check_release offline
+--- stdout ---
+Файлы до запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt']
+processed_ids.json, SHA-256: 582e4d64030eeccf51f13a1d4b7557e6020d1413a04206c63f9752a3198c87bc
+POST http://127.0.0.1:8080/predict X-Request-ID: 9617a6aa-4527-48f4-8271-91fd64c1b018
+{"sepal_length": 5.1, "sepal_width": 3.5, "petal_length": 1.4, "petal_width": 0.2}
+HTTP 503 {"detail": "notification_unreachable", "request_id": "9617a6aa-4527-48f4-8271-91fd64c1b018", "notification": {"message_id": "4c5564cf-2b44-48da-add1-0e5667119742", "text": "Прогноз Iris — setosa."}}
+Файлы после запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt']
+processed_ids.json, SHA-256: 582e4d64030eeccf51f13a1d4b7557e6020d1413a04206c63f9752a3198c87bc
+Имена, содержимое файлов и реестр не изменились.
+
+--- stderr ---
+
+
+=== 23: Вторая попытка доставки ===
+py -3.11 -B -m scripts.labs.check_release offline
+--- stdout ---
+Файлы до запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt']
+processed_ids.json, SHA-256: 582e4d64030eeccf51f13a1d4b7557e6020d1413a04206c63f9752a3198c87bc
+POST http://127.0.0.1:8080/predict X-Request-ID: 662ce313-0309-4047-98fa-ccc0558609c2
+{"sepal_length": 5.1, "sepal_width": 3.5, "petal_length": 1.4, "petal_width": 0.2}
+HTTP 503 {"detail": "notification_unreachable", "request_id": "662ce313-0309-4047-98fa-ccc0558609c2", "notification": {"message_id": "d5f1c2ae-3671-467a-940e-a4d2ca98defe", "text": "Прогноз Iris — setosa."}}
+Файлы после запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt']
+processed_ids.json, SHA-256: 582e4d64030eeccf51f13a1d4b7557e6020d1413a04206c63f9752a3198c87bc
+Имена, содержимое файлов и реестр не изменились.
+
+--- stderr ---
+
+
+=== 24: Журнал второй попытки ===
+py -3.11 -B -c "import os,json,subprocess; log=subprocess.check_output([*json.loads(os.environ['RELEASE_DOCKER']),'compose','logs','--no-color','--tail','80'], encoding='utf8'); rows=[s for s in log.splitlines() if '662ce313-0309-4047-98fa-ccc0558609c2' in s]; print(*rows,sep='\n'); assert len(rows)>=2"
+--- stdout ---
+api-1     | {"timestamp": "2026-12-30T14:40:43.869315+00:00", "level": "INFO", "service": "predict", "event": "request_started", "request_id": "662ce313-0309-4047-98fa-ccc0558609c2", "method": "POST", "path": "/predict"}
+api-1     | {"timestamp": "2026-12-30T14:40:43.870571+00:00", "level": "INFO", "service": "predict", "event": "notify_call", "request_id": "662ce313-0309-4047-98fa-ccc0558609c2", "message_id": "d5f1c2ae-3671-467a-940e-a4d2ca98defe", "dependency": "http://notify:8001/notifications", "timeout_seconds": 3.0}
+api-1     | {"timestamp": "2026-12-30T14:40:43.878970+00:00", "level": "ERROR", "service": "predict", "event": "notify_error", "request_id": "662ce313-0309-4047-98fa-ccc0558609c2", "message_id": "d5f1c2ae-3671-467a-940e-a4d2ca98defe", "dependency": "http://notify:8001/notifications", "status": 503, "reason": "notification_unreachable", "error_type": "integration"}
+api-1     | {"timestamp": "2026-12-30T14:40:43.879956+00:00", "level": "ERROR", "service": "predict", "event": "prediction_failed", "request_id": "662ce313-0309-4047-98fa-ccc0558609c2", "status_code": 503, "error_type": "system", "reason": "prediction_failed"}
+api-1     | {"timestamp": "2026-12-30T14:40:43.880036+00:00", "level": "ERROR", "service": "predict", "event": "request_finished", "request_id": "662ce313-0309-4047-98fa-ccc0558609c2", "method": "POST", "path": "/predict", "status": 503, "duration_ms": 10.65, "error_type": "integration", "reason": "notification_unreachable"}
+
+--- stderr ---
+
+
+=== 25: Возврат исходного тега ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose config --images
+--- stdout ---
+ri-notify:release22-good
+ri-predict:release22
+
+--- stderr ---
+
+
+=== 26: Восстановление только уведомлений ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose up -d --no-build --no-deps --force-recreate --wait notify
+--- stdout ---
+
+--- stderr ---
+ Container ri-release22-notify-1  Recreate
+ notify IPv4 forwarding is disabled. Networking will not work. 
+ Container ri-release22-notify-1  Recreated
+ Container ri-release22-notify-1  Starting
+ Container ri-release22-notify-1  Started
+ Container ri-release22-notify-1  Waiting
+ Container ri-release22-notify-1  Healthy
+
+
+=== 27: Образы после возврата ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose images
+--- stdout ---
+CONTAINER               REPOSITORY          TAG                 IMAGE ID            SIZE
+ri-release22-api-1      ri-predict          release22           f69948588204        421MB
+ri-release22-notify-1   ri-notify           release22-good      95a19fcc0553        154MB
+
+--- stderr ---
+
+
+=== 28: Рабочие сервисы ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose ps --format "{{.Service}} {{.Image}} {{.Status}} {{.Ports}}"
+--- stdout ---
+api ri-predict:release22 Up 13 minutes (healthy) 127.0.0.1:8080->8000/tcp
+notify ri-notify:release22-good Up 8 seconds (healthy) 127.0.0.1:8001->8001/tcp
+
+--- stderr ---
+
+
+=== 29: Идентификаторы после возврата ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd inspect ri-release22-api-1 ri-release22-notify-1 --format "{{.Name}} {{.Id}} {{.Image}}"
+--- stdout ---
+/ri-release22-api-1 f3c983bf16ad5518bb87f21928b9002dded55ee9c1d7356537a095656563e261 sha256:f6994858820481f2b511a31907d8a206268ffe1dc55ff7ba8ba6d3068864ced6
+/ri-release22-notify-1 98afcf6f29aff8e729652c8feae34ddd6429f5fd25ec1dff321c6cf9d0a42089 sha256:95a19fcc0553f9e883e34a920b2671e9188d29097c4585bddccdc2ee380cec22
+
+--- stderr ---
+
+
+=== 30: Хранилище после возврата ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd inspect ri-release22-notify-1 --format "{{range .Mounts}}{{.Name}} -> {{.Destination}}{{end}}"
+--- stdout ---
+ri-release22_notify_data -> /app/var
+
+--- stderr ---
+
+
+=== 31: Готовность после возврата ===
+py -3.11 -B -c "import httpx; r=httpx.get('http://127.0.0.1:8080/ready',trust_env=False); print('GET /ready',r.status_code,r.json()); r.raise_for_status()"
+--- stdout ---
+GET /ready 200 {'status': 'ready'}
+
+--- stderr ---
+
+
+=== 32: Журнал рабочего сервиса ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose logs --no-color --tail 30 notify
+--- stdout ---
+notify-1  | {"timestamp": "2026-12-30T14:41:00.085509+00:00", "level": "INFO", "service": "notify", "event": "service_started", "request_id": "c54a8123-813b-4672-a0f4-45b2ce2bb2e8", "log_level": "INFO"}
+notify-1  | INFO:     Started server process [1]
+notify-1  | INFO:     Waiting for application startup.
+notify-1  | INFO:     Application startup complete.
+notify-1  | INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+notify-1  | {"timestamp": "2026-12-30T14:41:03.572979+00:00", "level": "INFO", "service": "notify", "event": "request_finished", "request_id": "96f970e7-54ff-4933-b829-58316a0a69fa", "method": "GET", "path": "/ready", "status": 200, "duration_ms": 1.107}
+notify-1  | {"timestamp": "2026-12-30T14:41:08.386369+00:00", "level": "INFO", "service": "notify", "event": "request_finished", "request_id": "993ff24e-ae41-4c5f-b092-eff1e11e4cbf", "method": "GET", "path": "/ready", "status": 200, "duration_ms": 1.136}
+
+--- stderr ---
+
+
+=== 33: После возврата — список ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose exec -T notify ls -l /app/var/messages
+--- stdout ---
+total 8
+-rw------- 1 root root 31 Dec 30 14:31 37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt
+-rw------- 1 root root 31 Dec 30 14:40 69724f94-9d6e-43ee-8e00-4418419c966e.txt
+
+--- stderr ---
+
+
+=== 34: После возврата — текст ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose exec -T notify cat /app/var/messages/69724f94-9d6e-43ee-8e00-4418419c966e.txt
+--- stdout ---
+Прогноз Iris — setosa.
+--- stderr ---
+
+
+=== 35: После возврата — реестр ===
+C:\Users\user\AppData\Local\Temp\ri-28dec-mpy5p6ee\docker-wsl.cmd compose exec -T notify cat /app/var/processed_ids.json
+--- stdout ---
+{"37e0cf8e-f42f-44f1-ac57-23880bbfc25f": "3278d708e304bf8623de62fbfb10f1307e30dc5165eb6499df6c82d0b38b9906", "69724f94-9d6e-43ee-8e00-4418419c966e": "3278d708e304bf8623de62fbfb10f1307e30dc5165eb6499df6c82d0b38b9906"}
+--- stderr ---
+
+
+=== 36: Сохранённый идентификатор ===
+py -3.11 -B -m scripts.labs.check_release repeat 69724f94-9d6e-43ee-8e00-4418419c966e
+--- stdout ---
+Файлы до запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt']
+processed_ids.json, SHA-256: 582e4d64030eeccf51f13a1d4b7557e6020d1413a04206c63f9752a3198c87bc
+POST http://127.0.0.1:8001/notifications X-Request-ID: 3803502d-1aff-41fa-8ad4-f011a1c9bb91
+{"message_id": "69724f94-9d6e-43ee-8e00-4418419c966e", "text": "Прогноз Iris — setosa."}
+HTTP 200 {"status": "duplicate", "filename": "69724f94-9d6e-43ee-8e00-4418419c966e.txt", "message_id": "69724f94-9d6e-43ee-8e00-4418419c966e"}
+Файлы после запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt']
+processed_ids.json, SHA-256: 582e4d64030eeccf51f13a1d4b7557e6020d1413a04206c63f9752a3198c87bc
+Имена, содержимое файлов и реестр не изменились.
+
+--- stderr ---
+
+
+=== 37: Новый идентификатор ===
+py -3.11 -B -m scripts.labs.check_release new
+--- stdout ---
+Файлы до запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt']
+processed_ids.json, SHA-256: 582e4d64030eeccf51f13a1d4b7557e6020d1413a04206c63f9752a3198c87bc
+POST http://127.0.0.1:8001/notifications X-Request-ID: 8e4155ca-ffd9-4bf3-8d1c-4d32de300631
+{"message_id": "abdd2447-19c0-4450-98ae-b4cbb9825a82", "text": "Контрольное сообщение"}
+HTTP 201 {"status": "created", "filename": "abdd2447-19c0-4450-98ae-b4cbb9825a82.txt", "message_id": "abdd2447-19c0-4450-98ae-b4cbb9825a82"}
+Файлы после запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt', 'abdd2447-19c0-4450-98ae-b4cbb9825a82.txt']
+processed_ids.json, SHA-256: e5cedebe7d3eff09373f91b5aadb03022acb056733b81c31b4abf1a77fec8b01
+Создан один файл: abdd2447-19c0-4450-98ae-b4cbb9825a82.txt Контрольное сообщение
+
+--- stderr ---
+
+
+=== 38: Предсказание после восстановления ===
+py -3.11 -B -m scripts.labs.check_release predict
+--- stdout ---
+Файлы до запроса: ['37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt', 'abdd2447-19c0-4450-98ae-b4cbb9825a82.txt']
+processed_ids.json, SHA-256: e5cedebe7d3eff09373f91b5aadb03022acb056733b81c31b4abf1a77fec8b01
+POST http://127.0.0.1:8080/predict X-Request-ID: 972546fa-06eb-4175-aaf5-9a627fdea7d0
+{"sepal_length": 5.1, "sepal_width": 3.5, "petal_length": 1.4, "petal_width": 0.2}
+HTTP 200 {"class_id": 0, "class_name": "setosa", "request_id": "972546fa-06eb-4175-aaf5-9a627fdea7d0"}
+X-Message-ID: 28bdb6ee-aea4-4091-8060-b06256c80461
+Файлы после запроса: ['28bdb6ee-aea4-4091-8060-b06256c80461.txt', '37e0cf8e-f42f-44f1-ac57-23880bbfc25f.txt', '69724f94-9d6e-43ee-8e00-4418419c966e.txt', 'abdd2447-19c0-4450-98ae-b4cbb9825a82.txt']
+processed_ids.json, SHA-256: e02beb5cf70c41d81cf6ca8f6d08fe3685c42aa32c9c513923aeb897885d57b2
+Создан один файл: 28bdb6ee-aea4-4091-8060-b06256c80461.txt Прогноз Iris — setosa.
+
+--- stderr ---
+
+
+=== 39: Проверки практики 23 ===
+"C:\Users\user\Desktop\Институт\Магистратура\Разработка и интеграция\.verification\tools\gh\bin\gh.exe" run view 52771952077 --repo Kirill-Erofeev/development-and-integration-labs --json conclusion,jobs,url --jq ".url,.conclusion, (.jobs[] | .name, (.steps[] | [.conclusion,.name] | @tsv))"
+--- stdout ---
+https://github.com/Kirill-Erofeev/development-and-integration-labs/actions/runs/52771952077
+success
+check
+success	Set up job
+success	Check out repository
+success	Set up Python
+success	Install pinned dependencies
+success	Check Python syntax
+success	Run all tests
+success	Post Set up Python
+success	Post Check out repository
+success	Complete job
+build-image
+success	Set up job
+success	Check out repository
+success	Build API image
+success	Build client image
+success	Post Check out repository
+success	Complete job
+
+--- stderr ---
+
+
+=== 40: Проверки сервиса уведомлений ===
+"C:\Users\user\Desktop\Институт\Магистратура\Разработка и интеграция\.verification\tools\gh\bin\gh.exe" run view 52771736545 --repo Kirill-Erofeev/development-and-integration-notifications --json conclusion,jobs,url --jq ".url,.conclusion, (.jobs[] | .name, (.steps[] | [.conclusion,.name] | @tsv))"
+--- stdout ---
+https://github.com/Kirill-Erofeev/development-and-integration-notifications/actions/runs/52771736545
+success
+check
+success	Set up job
+success	Check out repository
+success	Set up Python
+success	Install pinned dependencies
+success	Check Python syntax
+success	Run all tests
+success	Post Set up Python
+success	Post Check out repository
+success	Complete job
+build-image
+success	Set up job
+success	Check out repository
+success	Build notification image
+success	Post Check out repository
+success	Complete job
+
+--- stderr ---
+

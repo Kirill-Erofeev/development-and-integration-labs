@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 23 · запуск HTTP-сервера после возврата</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 23 · запуск HTTP-сервера после возврата</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-30T17:34:51.668729+03:00 — 2026-12-30T17:36:07.688974+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 1 из 40</div><section><h2>Журнал рабочего сервиса</h2><pre>&gt; docker-wsl.cmd compose logs --no-color --tail 30 notify
+Код завершения: 0; ожидаемый: 0; длительность: 0.25 с
+
+stdout:
+notify-1  | {&quot;timestamp&quot;: &quot;2026-12-30T14:41:00.085509+00:00&quot;, &quot;level&quot;: &quot;INFO&quot;, &quot;service&quot;: &quot;notify&quot;, &quot;event&quot;: &quot;service_started&quot;, &quot;request_id&quot;: &quot;c54a8123-813b-4672-a0f4-45b2ce2bb2e8&quot;, &quot;log_level&quot;: &quot;INFO&quot;}
+notify-1  | INFO:     Started server process [1]
+notify-1  | INFO:     Waiting for application startup.
+notify-1  | INFO:     Application startup complete.
+notify-1  | INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+notify-1  | {&quot;timestamp&quot;: &quot;2026-12-30T14:41:03.572979+00:00&quot;, &quot;level&quot;: &quot;INFO&quot;, &quot;service&quot;: &quot;notify&quot;, &quot;event&quot;: &quot;request_finished&quot;, &quot;request_id&quot;: &quot;96f970e7-54ff-4933-b829-58316a0a69fa&quot;, &quot;method&quot;: &quot;GET&quot;, &quot;path&quot;: &quot;/ready&quot;, &quot;status&quot;: 200, &quot;duration_ms&quot;: 1.107}
+notify-1  | {&quot;timestamp&quot;: &quot;2026-12-30T14:41:08.386369+00:00&quot;, &quot;level&quot;: &quot;INFO&quot;, &quot;service&quot;: &quot;notify&quot;, &quot;event&quot;: &quot;request_finished&quot;, &quot;request_id&quot;: &quot;993ff24e-ae41-4c5f-b092-eff1e11e4cbf&quot;, &quot;method&quot;: &quot;GET&quot;, &quot;path&quot;: &quot;/ready&quot;, &quot;status&quot;: 200, &quot;duration_ms&quot;: 1.136}
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

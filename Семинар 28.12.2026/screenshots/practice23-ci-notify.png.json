@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/Desktop/%D0%98%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82/%D0%9C%D0%B0%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0/%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%20%D0%B8%20%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D1%8F/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2028.12.2026/evidence/practice23-20261230-173451/practice23-ci-notify.html",
+  "final_url": "file:///C:/Users/user/Desktop/%D0%98%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82/%D0%9C%D0%B0%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0/%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%20%D0%B8%20%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D1%8F/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2028.12.2026/evidence/practice23-20261230-173451/practice23-ci-notify.html",
+  "page_title": "Практика 23 · проверки GitHub Actions сервиса уведомлений",
+  "started_at": "2026-12-30T17:36:36.248243+03:00",
+  "finished_at": "2026-12-30T17:36:36.607096+03:00",
+  "width": 1440,
+  "height": 1194,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice23-ci-notify.png",
+  "png_sha256": "beb6bcb2ed3face244511ab8755a0d03d6e6a0dd90241524be231627dabc75c4",
+  "provenance_before": {
+    "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+    "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+    "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "b0eb8416f6d9266682fa6607ee41e3bfc225d23d",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice23-20261230-173451/practice23-ci-notify.html",
+  "html_sha256": "567c8ca775f96e504c1e857fd5faf01ef9222d26071ed2e781cd5d893ae2a91b",
+  "description": "Фактические результаты выполненных команд.",
+  "labels": [
+    "Проверки сервиса уведомлений"
+  ],
+  "tail": null
+}
