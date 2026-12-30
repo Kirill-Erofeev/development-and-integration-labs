@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Практика 22 · контракт двух сервисов</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152536;font-family:Segoe UI,Arial,sans-serif}
+main{max-width:1360px;margin:36px auto;padding:36px 42px;background:#fff;border-top:8px solid #245f90;border-radius:10px}
+.label{font-size:18px;font-weight:600;letter-spacing:1px;color:#245f90}h1{font-size:34px;margin:14px 0 16px}
+.description{font-size:21px;line-height:1.5;margin-bottom:20px}.metadata{font-size:17px;color:#45576a;line-height:1.55}
+h2{font-size:22px;margin:25px 0 12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 22px;
+font:19px/1.55 Consolas,monospace;background:#f3f6f9;border:1px solid #cbd5df;border-radius:6px}
+footer{font-size:17px;margin-top:26px;line-height:1.5;color:#45576a}</style></head><body><main><div class="label">РАЗРАБОТКА И ИНТЕГРАЦИЯ · ФАКТИЧЕСКАЯ ПРОВЕРКА</div><h1>Практика 22 · контракт двух сервисов</h1><div class="description">Фактические результаты выполненных команд.</div><div class="metadata">Проверка: 2026-12-30T17:25:54.276850+03:00 — 2026-12-30T17:27:00.163564+03:00<br>Статус всего прогона: Код завершения соответствует ожидаемому: 0. Выбрано команд: 1 из 24</div><section><h2>Репозитории, образы и адреса</h2><pre>&gt; py -3.11 -B -c &quot;from pathlib import Path; print(*Path(&#x27;docs/release-22.md&#x27;).read_text(encoding=&#x27;utf8&#x27;).splitlines()[:14],sep=&#x27;\n&#x27;)&quot;
+Код завершения: 0; ожидаемый: 0; длительность: 0.094 с
+
+stdout:
+# Выпуск 22. Контракт двух сервисов
+
+[Сервис предсказаний](https://github.com/Kirill-Erofeev/development-and-integration-labs) · [Сервис уведомлений](https://github.com/Kirill-Erofeev/development-and-integration-notifications)
+
+## Состав выпуска
+
+Клиент обращается к `http://127.0.0.1:8080/predict`. Контейнер `api` с образом
+`ri-predict:release22` определяет класс Iris и вызывает `http://notify:8001/notifications`
+в сети `app_net`. В контейнере `notify` запущен `ri-notify:release22-good`.
+Хост также обращается к уведомлениям по адресу `http://127.0.0.1:8001`.
+
+Том `ri-release22_notify_data` подключён к `/app/var`. Файлы хранятся в
+`messages/&lt;message_id&gt;.txt`. В `processed_ids.json` каждому UUID соответствует
+SHA-256 текста в UTF-8. Прямой вызов уведомлений и доставка после прогноза
+</pre></section><footer>Источник: manifest.json и commands.log. Локальные пути сокращены. Полный вывод сохранён в журнале.</footer></main></body></html>

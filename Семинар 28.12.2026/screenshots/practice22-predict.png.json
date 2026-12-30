@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "report_capture",
+  "url": "file:///C:/Users/user/Desktop/%D0%98%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82/%D0%9C%D0%B0%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0/%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%20%D0%B8%20%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D1%8F/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2028.12.2026/evidence/practice22-20261230-172554/practice22-predict.html",
+  "final_url": "file:///C:/Users/user/Desktop/%D0%98%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82/%D0%9C%D0%B0%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%B0/%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0%20%D0%B8%20%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D1%8F/%D0%A1%D0%B5%D0%BC%D0%B8%D0%BD%D0%B0%D1%80%2028.12.2026/evidence/practice22-20261230-172554/practice22-predict.html",
+  "page_title": "Практика 22 · предсказание и запись уведомления",
+  "started_at": "2026-12-30T17:27:38.812261+03:00",
+  "finished_at": "2026-12-30T17:27:39.194702+03:00",
+  "width": 1440,
+  "height": 1000,
+  "device_scale_factor": 1,
+  "wait_selector": "footer",
+  "png_file": "practice22-predict.png",
+  "png_sha256": "f60246938bea17403f7420366abe3e9499a02606b80b301086527d26da472183",
+  "provenance_before": {
+    "head_sha": "b97ff2b26545f77df3ddf9de64aacf69bc49eced",
+    "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "provenance_after": {
+    "head_sha": "b97ff2b26545f77df3ddf9de64aacf69bc49eced",
+    "repository": "C:\\Users\\user\\Desktop\\Институт\\Магистратура\\Разработка и интеграция",
+    "status_porcelain": "",
+    "tracked_clean": true
+  },
+  "verified_worktree_sha": "b97ff2b26545f77df3ddf9de64aacf69bc49eced",
+  "source_note": "SHA характеризует рабочее дерево; соответствие запущенного сервера этому дереву проверяется отдельно.",
+  "source_html": "evidence/practice22-20261230-172554/practice22-predict.html",
+  "html_sha256": "36f8eeeba83e2cae3946aaa045bfc1b0315cfa743de5099a7bb73284c8ccb14c",
+  "description": "Фактические результаты выполненных команд.",
+  "labels": [
+    "Первый запрос"
+  ],
+  "tail": null
+}
